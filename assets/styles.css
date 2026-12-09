@@ -1291,45 +1291,6 @@ body.nav-open {
   }
 }
 
-.sum-preview {
-  display: grid;
-  gap: 10px;
-  justify-items: center;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.sum-preview canvas {
-  display: block;
-  width: min(280px, 100%);
-  height: auto;
-  aspect-ratio: 1080 / 1600;
-  cursor: pointer;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--paper);
-}
-
-.sum-download {
-  justify-self: start;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color 0.2s ease;
-}
-
-.sum-download:hover {
-  color: var(--ink);
-}
-
-.sum-preview .sum-label {
-  justify-self: start;
-}
-
 .builder-sum .btn.is-disabled {
   opacity: 0.45;
   pointer-events: none;

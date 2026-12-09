@@ -1172,6 +1172,12 @@ body.nav-open {
   outline-offset: 2px;
 }
 
+.sum-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .builder-sum .btn.is-disabled {
   opacity: 0.45;
   pointer-events: none;

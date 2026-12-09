@@ -222,6 +222,7 @@
   window.webnexOrderCard = {
     plans: PLANS,
     readOrder: readOrder,
+    makeOrderId: makeOrderId,
     draw: function (canvas, order, logo) {
       draw(canvas, {
         name: order.name,

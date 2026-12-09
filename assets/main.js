@@ -70,4 +70,29 @@
   document.querySelectorAll("[data-year]").forEach(function (node) {
     node.textContent = String(new Date().getFullYear());
   });
+
+  var progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+
+  var ticking = false;
+
+  function updateProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var value = max > 0 ? window.scrollY / max : 0;
+    var safe = Math.min(1, Math.max(0, value));
+    progress.style.transform = "scaleX(" + safe + ")";
+    ticking = false;
+  }
+
+  function requestProgress() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateProgress);
+  }
+
+  window.addEventListener("scroll", requestProgress, { passive: true });
+  window.addEventListener("resize", requestProgress);
+  updateProgress();
 })();

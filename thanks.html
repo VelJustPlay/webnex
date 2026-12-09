@@ -91,8 +91,7 @@
         <div class="order-card-wrap" data-order-wrap hidden>
           <p class="order-card-label">Your confirmation</p>
           <canvas class="order-card" data-order-canvas width="1080" height="1600" role="img" aria-label="Order card with the WebNex logo"></canvas>
-          <p class="order-card-note">Keep this picture. It shows your order and our name. To change it, go back to the packages.</p>
-          <a class="sum-download" href="#" download data-thanks-link>Save the file</a>
+          <p class="order-card-note">Keep this picture. It shows your order and our name. If the button does not save it, press and hold the picture and save it.</p>
           <a class="btn btn--wide order-card-btn" href="#" download data-order-download>
             Show and save the picture
             <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg>
@@ -159,7 +158,11 @@
       if (!plan) return;
 
       var extras = (params.get("extras") || "").trim();
-      var total = Number(params.get("total")) || plan.price;
+
+      // The shown total comes from the plan and the listed extras, never from the address bar.
+      var lib = window.webnexOrderCard;
+      var parsed = lib ? lib.readOrder(window.location.search) : null;
+      var total = parsed ? parsed.total : plan.price;
       var priceText = "€" + plan.price + " · " + plan.meta;
 
       document.querySelector("[data-plan-name]").textContent = plan.name;
@@ -185,13 +188,6 @@
       if (extras) body.push("Extras: " + extras);
       body.push("Average total: €" + total);
       body.push("The price is negotiable.");
-      if (!wish) {
-        try { wish = (window.sessionStorage.getItem("webnex-wish") || "").trim(); } catch (error) {}
-        if (wish) {
-          document.querySelector("[data-plan-wish]").textContent = "Your wish: " + wish;
-          document.querySelector("[data-plan-wish]").hidden = false;
-        }
-      }
       if (wish) body.push("My wish: " + wish);
       body.push("");
       body.push("My business: ");
@@ -212,17 +208,16 @@
       mailLink.href = mailHref;
       document.title = "Thank you — " + plan.name + " — WebNex";
 
-      var card = window.webnexOrderCard;
-      var order = card.readOrder(window.location.search);
+      var card = lib;
+      var order = parsed;
       var canvas = document.querySelector("[data-order-canvas]");
       var download = document.querySelector("[data-order-download]");
+      var painted = false;
+
       function paint() {
+        if (painted) return;
+        painted = true;
         card.draw(canvas, order);
-        var link = document.querySelector("[data-thanks-link]");
-        if (link) {
-          link.setAttribute("download", card.fileName(order));
-          link.setAttribute("href", card.pictureURL(order));
-        }
         download.download = card.fileName(order);
       }
 
@@ -237,12 +232,15 @@
       if (fonts) fonts.then(paint);
       if (card.whenReady) card.whenReady(paint);
 
-      if (canvas && download) {
+      if (canvas && download && card) {
         download.addEventListener("click", function (event) {
-          if (!card || !order) return;
+          if (!order) return;
           event.preventDefault();
           card.save(card.makePicture(order), card.fileName(order), function (ok) {
             download.textContent = ok ? "Saved. Save it again" : "Try again";
+            document.querySelector(".order-card-note").textContent = ok
+              ? "The file is on its way to your downloads. If it is not there, press and hold the picture and save it."
+              : "Your browser did not start the file. Press and hold the picture, then save it.";
           });
         });
       }

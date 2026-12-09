@@ -135,6 +135,9 @@
 
     <section class="section" id="customize">
       <div class="wrap">
+        <noscript>
+          <p class="section-note">This page builds the order with JavaScript. Turn it on, or <a href="mailto:webnex@gmail.com?subject=Website%20order">send us an email</a> with your package and the services you want.</p>
+        </noscript>
         <div class="section-head">
           <div class="reveal">
             <p class="eyebrow"><span class="num">02</span> Make it yours</p>
@@ -422,6 +425,21 @@
         return wish ? wish.value.trim() : "";
       }
 
+      var linkTimer = null;
+
+      function refreshLink() {
+        var link = document.querySelector("[data-preview-link]");
+        if (!link || !current || !window.webnexOrderCard) return;
+        link.setAttribute("download", window.webnexOrderCard.fileName(current));
+        link.setAttribute("href", window.webnexOrderCard.pictureURL(current));
+      }
+
+      // Encoding the picture is not free, so typing waits a moment before it runs.
+      function scheduleLink() {
+        if (linkTimer) window.clearTimeout(linkTimer);
+        linkTimer = window.setTimeout(refreshLink, 400);
+      }
+
       function paintPreview() {
         if (!preview || !previewWrap || !window.webnexOrderCard) return;
 
@@ -432,12 +450,7 @@
 
         window.webnexOrderCard.draw(preview, current);
         previewWrap.hidden = false;
-
-        var link = document.querySelector("[data-preview-link]");
-        if (link) {
-          link.setAttribute("download", window.webnexOrderCard.fileName(current));
-          link.setAttribute("href", window.webnexOrderCard.pictureURL(current));
-        }
+        scheduleLink();
       }
 
       continueBtn.addEventListener("click", function (event) {
@@ -452,8 +465,8 @@
             if (saveNote) {
               saveNote.hidden = false;
               saveNote.textContent = ok
-                ? "Picture saved. If your browser did not save it, press and hold the picture above, then save it."
-                : "Your browser blocked the download. Press and hold the picture above, then save it.";
+                ? "The picture is on its way to your downloads. If it is not there, use Save this file."
+                : "Your browser did not start the file. Use Save this file instead.";
             }
             window.setTimeout(function () {
               window.location.href = continueBtn.getAttribute("href");

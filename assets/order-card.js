@@ -4,9 +4,9 @@
   "use strict";
 
   var PLANS = {
-    starter: { name: "Starter", price: 149, meta: "1–3 pages", serves: "A small business with a few pages" },
-    business: { name: "Business", price: 249, meta: "4–6 pages", serves: "A business with services and photos" },
-    premium: { name: "Premium", price: 399, meta: "7–10 pages", serves: "A larger site with room for extras" }
+    starter: { name: "Starter", price: 149, meta: "1–3 pages" },
+    business: { name: "Business", price: 249, meta: "4–6 pages" },
+    premium: { name: "Premium", price: 399, meta: "7–10 pages" }
   };
 
   var EMAIL = "webnex@gmail.com";
@@ -20,7 +20,7 @@
   var FONT = 'Archivo, "Helvetica Neue", Arial, sans-serif';
   var MONO = '"JetBrains Mono", "Courier New", monospace';
 
-  // The WebNex mark as a path, so it draws without an outside picture file.
+  // The real logo file, carried inside this script, so the picture always has it.
   var LOGO_DATA = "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";
   var logo = new Image();
   logo.src = LOGO_DATA;
@@ -48,15 +48,35 @@
     var lines = [];
     var line = "";
 
-    words.forEach(function (word) {
+    function pushWord(word) {
       var next = line ? line + " " + word : word;
-      if (ctx.measureText(next).width > maxWidth && line) {
-        lines.push(line);
-        line = word;
-      } else {
+
+      if (ctx.measureText(next).width <= maxWidth) {
         line = next;
+        return;
       }
-    });
+
+      if (line) lines.push(line);
+      line = "";
+
+      // A word that is wider than the line breaks letter by letter.
+      var part = "";
+      String(word).split("").forEach(function (letter) {
+        if (paintedWidth(part + letter) > maxWidth) {
+          lines.push(part);
+          part = letter;
+        } else {
+          part += letter;
+        }
+      });
+      line = part;
+    }
+
+    function paintedWidth(value) {
+      return ctx.measureText(value).width;
+    }
+
+    words.forEach(pushWord);
 
     if (line) lines.push(line);
     return lines;
@@ -229,8 +249,19 @@
     var noteLabel = 38 + 36;
     var goodHeight = 22 + 38 + 36 + 3 * 34;
 
+    var allNoteLines = noteLines.length;
+
     while (noteLines.length > 0 && y + noteGap + noteLabel + noteLines.length * 32 > footerTop - 56) {
       noteLines.pop();
+    }
+
+    // A cut note ends with a mark, so it does not look like a typo.
+    if (noteLines.length && noteLines.length < allNoteLines) {
+      var last = noteLines[noteLines.length - 1];
+      while (last.length > 4 && ctx.measureText(last + " \u2026").width > inner) {
+        last = last.slice(0, -1);
+      }
+      noteLines[noteLines.length - 1] = last.replace(/[\s\u2026]+$/, "") + " \u2026";
     }
 
     if (noteLines.length) {
@@ -255,7 +286,7 @@
     }
 
     // Good to know, only when the space is there
-    if (y + goodHeight < footerTop - 40) {
+    if (y + goodHeight < footerTop - 6) {
       y += 22;
       ctx.strokeStyle = RULE;
       ctx.beginPath();
@@ -303,6 +334,8 @@
     ctx.font = "italic 800 22px " + FONT;
     var mark = "WEB NEX";
     ctx.fillText(mark, right - ctx.measureText(mark).width, footY + 50);
+
+    canvas.setAttribute("data-end-y", String(Math.round(y)));
   }
 
   function makeOrderId(planKey) {
@@ -326,16 +359,15 @@
       if (match) extras.push({ label: match[1], price: Number(match[2]) });
     });
 
-    var total = Number(params.get("total"));
-    if (!total) {
-      total = plan.price + extras.reduce(function (sum, item) { return sum + item.price; }, 0);
-    }
+    var total = 0;
+
+    // The total is always the sum of the lines that the card prints.
+    total = plan.price + extras.reduce(function (sum, item) { return sum + item.price; }, 0);
 
     return {
       key: key,
       name: plan.name,
       meta: plan.meta,
-      serves: plan.serves,
       price: plan.price,
       extras: extras,
       total: total,

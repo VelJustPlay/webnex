@@ -10,7 +10,12 @@
   <meta property="og:title" content="WebNex — Websites for small business">
   <meta property="og:description" content="Two people, one standard. Fixed-price websites from €149. Custom design, mobile-friendly build, files handed over.">
   <meta property="og:type" content="website">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    window.setTimeout(function () {
+      if (!window.__webnexReady) document.documentElement.classList.remove("js");
+    }, 2500);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,800;1,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

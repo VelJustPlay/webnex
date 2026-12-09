@@ -220,7 +220,7 @@ ol {
   padding: 0 22px;
   border: 1px solid var(--ink);
   background: transparent;
-  color: var(--ink);
+  color: var(--btn-fg, var(--ink));
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
@@ -856,7 +856,7 @@ body.nav-open {
 
 .plan--dark .btn {
   border-color: var(--paper);
-  color: var(--paper);
+  --btn-fg: var(--paper);
   --btn-fill: var(--paper);
   --btn-fill-fg: var(--ink);
   --btn-shine: rgba(10, 10, 10, 0.16);
@@ -1073,12 +1073,6 @@ body.nav-open {
   border: 1px solid var(--line-2);
   padding: 13px 14px;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.jump a:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
 }
 
 /* price rows */
@@ -1691,14 +1685,6 @@ body::after {
   transform: scale(1.035) rotate(-1deg);
 }
 
-.includes span::before {
-  transition: transform 0.35s ease, background 0.35s ease;
-}
-
-.includes span:hover::before {
-  transform: rotate(45deg);
-}
-
 .nav-toggle {
   transition: background 0.3s ease, border-color 0.3s ease;
 }
@@ -1713,6 +1699,31 @@ body::after {
 
 .nav-toggle:active {
   transform: scale(0.96);
+}
+
+.nav-panel-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.nav-panel-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  transform: translateY(101%);
+  transition: transform 0.38s cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+
+.nav-panel-cta:hover {
+  color: var(--ink);
+}
+
+.nav-panel-cta:hover::before {
+  transform: translateY(0);
 }
 
 /* full-width artwork band */
@@ -1919,8 +1930,11 @@ body::after {
     gap: 6px;
   }
 
+}
+
+@media (max-width: 520px) {
   body::after {
-    opacity: 0.04;
+    display: none;
   }
 }
 
@@ -2256,7 +2270,9 @@ body::after {
   }
 
   .btn::before,
-  .btn::after {
+  .btn::after,
+  .nav-panel-cta,
+  .nav-panel-cta::before {
     transition: none;
   }
 
@@ -2266,6 +2282,17 @@ body::after {
 
   .visual-band img {
     transition: none;
+    transform: none;
+  }
+
+  .plan:hover,
+  .brand:hover img,
+  .visual-band:hover img,
+  .service:hover .idx,
+  .service:hover::after,
+  .section:hover .section-head::after,
+  .price-row:hover .value,
+  .nav-panel-cta:hover::before {
     transform: none;
   }
 }

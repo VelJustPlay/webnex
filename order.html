@@ -238,6 +238,7 @@
             </button>
             <p class="sum-hint">Saves a PNG file with your order and our logo. Then you go to the confirmation page.</p>
             <p class="sum-note" data-save-note hidden></p>
+            <p class="sum-note"><a class="link-quiet" href="thanks.html" data-fallback>Nothing happens? Open the confirmation page</a></p>
           </div>
         </div>
       </div>
@@ -304,7 +305,7 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=7"></script>
+  <script src="assets/order-card.js?v=8"></script>
   <script>
     (function () {
       var picks = Array.prototype.slice.call(document.querySelectorAll(".plan-pick"));
@@ -344,6 +345,7 @@
 
       var current = null;
       var nextPage = "thanks.html";
+      var fallback = document.querySelector("[data-fallback]");
       var saveNote = document.querySelector("[data-save-note]");
 
       function update() {
@@ -396,6 +398,7 @@
           if (list.length) nextPage += "&extras=" + encodeURIComponent(list.join(" · "));
         }
         continueBtn.classList.toggle("is-disabled", !chosen);
+        if (fallback) fallback.setAttribute("href", nextPage);
       }
 
       picks.forEach(function (button) {
@@ -428,38 +431,54 @@
           return;
         }
 
-        if (!window.webnexOrderCard) {
-          if (saveNote) {
-            saveNote.hidden = false;
-            saveNote.textContent = "The picture part did not load. Reload the page and try again.";
-          }
-          return;
-        }
-
         var order = current;
         var next = nextPage;
 
-        window.webnexOrderCard.save(
-          window.webnexOrderCard.makePicture(order),
-          window.webnexOrderCard.fileName(order),
-          function (ok, mode) {
-            if (saveNote) {
-              saveNote.hidden = false;
-              if (!ok) {
-                saveNote.textContent = "Your browser did not start the file. We are opening the next page, and you can save the picture there.";
-              } else if (mode === "share") {
-                saveNote.textContent = "Choose where to keep it in the menu. The file is " + window.webnexOrderCard.fileName(order) + ".";
-              } else {
-                saveNote.textContent = "Saved as " + window.webnexOrderCard.fileName(order) + ". Check your downloads folder.";
-              }
-            }
+        if (saveNote) {
+          saveNote.hidden = false;
+          saveNote.textContent = "Making your picture…";
+        }
+        continueBtn.classList.add("is-busy");
 
-            // Give the browser a moment to start the file, then go on.
-            window.setTimeout(function () {
-              window.location.href = next;
-            }, ok ? 1600 : 800);
+        function goOn(wait) {
+          window.setTimeout(function () {
+            window.location.href = next;
+          }, wait);
+        }
+
+        if (!window.webnexOrderCard) {
+          if (saveNote) {
+            saveNote.textContent = "The picture part did not load. We are opening the confirmation page, where you can save it.";
           }
-        );
+          goOn(2200);
+          return;
+        }
+
+        try {
+          window.webnexOrderCard.save(
+            window.webnexOrderCard.makePicture(order),
+            window.webnexOrderCard.fileName(order),
+            function (ok, mode) {
+              if (saveNote) {
+                if (!ok) {
+                  saveNote.textContent = "Your browser did not start the file. We are opening the next page, and you can save the picture there.";
+                } else if (mode === "share") {
+                  saveNote.textContent = "Choose where to keep it in the menu. The file is " + window.webnexOrderCard.fileName(order) + ".";
+                } else {
+                  saveNote.textContent = "Saved as " + window.webnexOrderCard.fileName(order) + ". Check your downloads folder.";
+                }
+              }
+
+              // Give the browser a moment to start the file, then go on.
+              goOn(ok ? 1600 : 2200);
+            }
+          );
+        } catch (error) {
+          if (saveNote) {
+            saveNote.textContent = "The picture did not build here. We are opening the confirmation page, where you can save it.";
+          }
+          goOn(2200);
+        }
       });
 
       var wish = document.querySelector("[data-wish]");

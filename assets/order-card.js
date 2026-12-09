@@ -490,6 +490,7 @@
     fileName: fileName,
     whenReady: whenReady,
     save: save,
+    isPhone: isPhone,
     draw: function (canvas, order) {
       draw(canvas, order);
     }

@@ -90,7 +90,7 @@
 
         <div class="order-card-wrap" data-order-wrap hidden>
           <p class="order-card-label">Your confirmation</p>
-          <a class="order-card-link" data-order-link href="#" download rel="noopener">
+          <a class="order-card-link" data-order-link href="#" download type="image/png" rel="noopener">
             <img class="order-card" data-order-image alt="Your order card with the WebNex logo" width="1080" height="1600">
           </a>
           <canvas data-order-canvas width="1080" height="1600" hidden></canvas>
@@ -148,7 +148,7 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=7"></script>
+  <script src="assets/order-card.js?v=8"></script>
   <script>
     (function () {
       var plans = {
@@ -230,7 +230,10 @@
           link.href = dataUrl;
           link.download = name;
         }
-        if (download) download.download = name;
+        if (download) {
+          download.href = dataUrl;
+          download.download = name;
+        }
 
         var file = document.querySelector("[data-order-file]");
         if (file) {
@@ -253,6 +256,10 @@
       if (canvas && download && card) {
         download.addEventListener("click", function (event) {
           if (!order) return;
+
+          // On a computer the link saves the file itself. Nothing can block it.
+          if (!card.isPhone || !card.isPhone()) return;
+
           event.preventDefault();
           card.save(card.makePicture(order), card.fileName(order), function (ok, mode) {
             download.textContent = ok ? "Saved. Save it again" : "Try again";

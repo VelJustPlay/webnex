@@ -1302,17 +1302,6 @@ body.nav-open {
   pointer-events: none;
 }
 
-.link-quiet {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
-
-.link-quiet:hover {
-  color: var(--ink);
-}
-
 .builder-sum {
   position: sticky;
   top: 96px;

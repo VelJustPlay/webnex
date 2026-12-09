@@ -245,13 +245,26 @@
       function ready() {
         if (!order || !canvas || !card) return;
         window.__webnexCardOrder = order;
-        paint();
+
+        try {
+          paint();
+        } catch (error) {
+          var failed = document.querySelector(".order-card-note");
+          if (failed) failed.textContent = "The picture did not build in this browser. Write to webnex@gmail.com and we send it to you.";
+          return;
+        }
+
         document.querySelector("[data-order-wrap]").hidden = false;
       }
 
+      function repaint() {
+        if (!order) return;
+        try { paint(); } catch (error) {}
+      }
+
       var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : null;
-      if (fonts) fonts.then(paint);
-      if (card.whenReady) card.whenReady(paint);
+      if (fonts) fonts.then(repaint);
+      if (card && card.whenReady) card.whenReady(repaint);
 
       if (canvas && download && card) {
         download.addEventListener("click", function (event) {

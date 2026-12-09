@@ -405,15 +405,6 @@
     return "WebNex-order-" + (order && order.id ? order.id : "card") + ".png";
   }
 
-  // Makes the file data. A data link works even when blob links are blocked.
-  function pictureURL(order) {
-    try {
-      return makePicture(order).toDataURL("image/png");
-    } catch (error) {
-      return "";
-    }
-  }
-
   function clickLink(href, name) {
     try {
       var link = document.createElement("a");
@@ -486,7 +477,6 @@
     readOrder: readOrder,
     makeOrderId: makeOrderId,
     makePicture: makePicture,
-    pictureURL: pictureURL,
     fileName: fileName,
     whenReady: whenReady,
     save: save,

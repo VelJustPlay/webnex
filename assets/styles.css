@@ -1291,6 +1291,28 @@ body.nav-open {
   }
 }
 
+.sum-preview {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sum-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 1350;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+}
+
+.sum-preview .sum-label {
+  justify-self: start;
+}
+
 .builder-sum .btn.is-disabled {
   opacity: 0.45;
   pointer-events: none;

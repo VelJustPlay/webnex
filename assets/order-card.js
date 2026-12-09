@@ -12,28 +12,14 @@
   var EMAIL = "webnex@gmail.com";
   var W = 1080;
   var H = 1350;
+  var FONT = 'Archivo, "Helvetica Neue", Arial, sans-serif';
+  var MONO = '"JetBrains Mono", "Courier New", monospace';
+
+  // The WebNex mark as paths, so it draws without a picture file.
+  var MARK = "M0 0 H30 L36 8 H44 L40 2 H52 L57 8 H66 V15 C66 23 61 30 52 31 V38 H40 V31 H24 V38 H12 V31 H0 Z";
 
   function money(value) {
     return "\u20AC" + value;
-  }
-
-  function wrapText(ctx, text, maxWidth) {
-    var words = String(text).split(" ");
-    var lines = [];
-    var line = "";
-
-    words.forEach(function (word) {
-      var next = line ? line + " " + word : word;
-      if (ctx.measureText(next).width > maxWidth && line) {
-        lines.push(line);
-        line = word;
-      } else {
-        line = next;
-      }
-    });
-
-    if (line) lines.push(line);
-    return lines;
   }
 
   function roundRect(ctx, x, y, w, h, r) {
@@ -48,6 +34,16 @@
     ctx.lineTo(x, y + r);
     ctx.quadraticCurveTo(x, y, x + r, y);
     ctx.closePath();
+  }
+
+  function drawMark(ctx, x, y, scale, fill) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale / 66, scale / 66);
+    ctx.translate(-0, 0);
+    ctx.fillStyle = fill;
+    ctx.fill(new Path2D(MARK));
+    ctx.restore();
   }
 
   function draw(canvas, data) {
@@ -65,45 +61,24 @@
 
     var y = 72;
 
-    var lw = 260;
-    var lh = data.logo && data.logo.naturalWidth
-      ? Math.round((lw * data.logo.naturalHeight) / data.logo.naturalWidth)
-      : 80;
-
-    if (data.logo && data.logo.complete && data.logo.naturalWidth) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(pad, y, lw, lh);
-      ctx.clip();
-      ctx.drawImage(data.logo, pad, y, lw, lh);
-      ctx.restore();
-    }
-
-    // The logo file has a light plate behind the letters. Paint the name in white on a black frame.
-    ctx.save();
-    ctx.fillStyle = "#1c1c1c";
-    roundRect(ctx, pad, y, lw, lh, 16);
+    // Logo frame: the mark and the name, both in white.
+    roundRect(ctx, pad, y, 280, 104, 16);
+    ctx.fillStyle = "#151515";
     ctx.fill();
     ctx.strokeStyle = "#3a3a3a";
     ctx.lineWidth = 2;
-    roundRect(ctx, pad, y, lw, lh, 16);
+    roundRect(ctx, pad, y, 280, 104, 16);
     ctx.stroke();
-    ctx.fillStyle = "#f4f4ee";
-    ctx.font = "italic 800 46px Archivo, Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("WEB NEX", pad + lw / 2, y + lh / 2 + 16);
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#f4f4ee";
-    ctx.beginPath();
-    ctx.arc(pad + 22, y + 20, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
 
-    y += lh + 18;
+    drawMark(ctx, pad + 24, y + 32, 40, "#f4f4ee");
+    ctx.fillStyle = "#f4f4ee";
+    ctx.font = "italic 800 40px " + FONT;
+    ctx.fillText("WEB NEX", pad + 78, y + 66);
+
+    y += 104 + 34;
 
     ctx.fillStyle = "#8d8d86";
-    ctx.font = "500 20px 'JetBrains Mono', monospace";
-    ctx.textBaseline = "alphabetic";
+    ctx.font = "500 20px " + MONO;
     ctx.fillText("ORDER CONFIRMATION", pad, y + 20);
     y += 40;
     ctx.fillStyle = "#3a3a3a";
@@ -111,29 +86,28 @@
     y += 96;
 
     ctx.fillStyle = "#f4f4ee";
-    ctx.font = "800 84px Archivo, Arial, sans-serif";
+    ctx.font = "800 84px " + FONT;
     ctx.fillText(data.name, pad, y);
     y += 44;
     ctx.fillStyle = "#8d8d86";
-    ctx.font = "400 28px Archivo, Arial, sans-serif";
+    ctx.font = "400 28px " + FONT;
     ctx.fillText(data.meta + " \u00B7 average price", pad, y);
     y += 40;
 
-    var rows = [[data.name + " package", data.price]];
+    var rows = [[data.name + " package", money(data.price)]];
     data.extras.forEach(function (item) {
-      rows.push([item.label, item.price]);
+      rows.push([item.label, money(item.price)]);
     });
 
     ctx.strokeStyle = "#2a2a2a";
     rows.forEach(function (row) {
       y += 34;
       ctx.fillStyle = "#f4f4ee";
-      ctx.font = "400 28px Archivo, Arial, sans-serif";
+      ctx.font = "400 28px " + FONT;
       ctx.fillText(row[0], pad, y);
       ctx.fillStyle = "#8d8d86";
-      ctx.font = "400 26px 'JetBrains Mono', monospace";
-      var priceText = money(row[1]);
-      ctx.fillText(priceText, W - pad - ctx.measureText(priceText).width, y);
+      ctx.font = "400 26px " + MONO;
+      ctx.fillText(row[1], W - pad - ctx.measureText(row[1]).width, y);
       y += 22;
       ctx.beginPath();
       ctx.moveTo(pad, y);
@@ -144,17 +118,40 @@
 
     y += 56;
     ctx.fillStyle = "#8d8d86";
-    ctx.font = "500 20px 'JetBrains Mono', monospace";
+    ctx.font = "500 20px " + MONO;
     ctx.fillText("TOTAL, NEGOTIABLE", pad, y);
     y += 90;
     ctx.fillStyle = "#f4f4ee";
-    ctx.font = "800 96px Archivo, Arial, sans-serif";
+    ctx.font = "800 96px " + FONT;
     ctx.fillText(money(data.total), pad, y);
     y += 46;
 
     ctx.fillStyle = "#8d8d86";
-    ctx.font = "400 22px Archivo, Arial, sans-serif";
+    ctx.font = "400 22px " + FONT;
     ctx.fillText("50% upfront, 50% before delivery. Prices in EUR.", pad, y);
+    y += 44;
+
+    if (data.wish) {
+      ctx.fillStyle = "#5d5d57";
+      ctx.font = "500 20px " + MONO;
+      ctx.fillText("YOUR WISH", pad, y);
+      y += 34;
+      ctx.fillStyle = "#f4f4ee";
+      ctx.font = "400 26px " + FONT;
+      var words = String(data.wish).split(" ");
+      var line = "";
+      words.forEach(function (word) {
+        var next = line ? line + " " + word : word;
+        if (ctx.measureText(next).width > inner && line) {
+          ctx.fillText(line, pad, y);
+          y += 36;
+          line = word;
+        } else {
+          line = next;
+        }
+      });
+      if (line) ctx.fillText(line, pad, y);
+    }
 
     var footY = H - 150;
     ctx.strokeStyle = "#2a2a2a";
@@ -164,22 +161,22 @@
     ctx.stroke();
 
     ctx.fillStyle = "#f4f4ee";
-    ctx.font = "500 26px 'JetBrains Mono', monospace";
+    ctx.font = "500 26px " + MONO;
     ctx.fillText(EMAIL, pad, footY + 52);
 
-    var stamp = "WebNex order \u00B7 " + data.id;
     ctx.fillStyle = "#5d5d57";
-    ctx.font = "500 18px 'JetBrains Mono', monospace";
-    ctx.fillText(stamp, pad, footY + 96);
+    ctx.font = "500 18px " + MONO;
+    ctx.fillText("WebNex order \u00B7 " + data.id, pad, footY + 96);
 
+    var markW = 26;
     ctx.fillStyle = "#f4f4ee";
-    ctx.font = "800 20px Archivo, Arial, sans-serif";
-    var mark = "WEB NEX.";
-    ctx.fillText(mark, W - pad - ctx.measureText(mark).width, footY + 52);
+    ctx.font = "800 20px " + FONT;
+    ctx.fillText("WEB NEX", W - pad - 92, footY + 52);
+    drawMark(ctx, W - pad - 186, footY + 34, markW, "#f4f4ee");
+
     ctx.fillStyle = "#5d5d57";
-    ctx.font = "400 16px Archivo, Arial, sans-serif";
-    var line = "webnex";
-    ctx.fillText(line, W - pad - ctx.measureText(line).width, footY + 78);
+    ctx.font = "400 16px " + FONT;
+    ctx.fillText("webnex", W - pad - ctx.measureText("webnex").width, footY + 78);
   }
 
   function makeOrderId(planKey) {
@@ -219,20 +216,64 @@
     };
   }
 
+  function makePicture(order) {
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    draw(canvas, order);
+    return canvas;
+  }
+
+  // Downloads the picture. Calls back when the file is ready or the browser said no.
+  function save(canvas, name, next) {
+    var done = false;
+
+    function finish(ok) {
+      if (done) return;
+      done = true;
+      if (next) next(ok);
+    }
+
+    try {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) {
+            finish(false);
+            return;
+          }
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = name;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+          finish(true);
+        }, "image/png");
+        return;
+      }
+
+      var link2 = document.createElement("a");
+      link2.href = canvas.toDataURL("image/png");
+      link2.download = name;
+      document.body.appendChild(link2);
+      link2.click();
+      link2.remove();
+      finish(true);
+    } catch (error) {
+      finish(false);
+    }
+  }
+
   window.webnexOrderCard = {
     plans: PLANS,
     readOrder: readOrder,
     makeOrderId: makeOrderId,
-    draw: function (canvas, order, logo) {
-      draw(canvas, {
-        name: order.name,
-        meta: order.meta,
-        price: order.price,
-        extras: order.extras,
-        total: order.total,
-        id: order.id,
-        logo: logo
-      });
+    makePicture: makePicture,
+    save: save,
+    draw: function (canvas, order) {
+      draw(canvas, order);
     }
   };
 })();

@@ -90,9 +90,9 @@
 
         <div class="order-card-wrap" data-order-wrap hidden>
           <p class="order-card-label">Your confirmation</p>
-          <canvas class="order-card" data-order-canvas width="1080" height="1350" role="img" aria-label="Order confirmation with the WebNex logo"></canvas>
+          <canvas class="order-card" data-order-canvas width="1080" height="1600" role="img" aria-label="Order card with the WebNex logo"></canvas>
           <p class="order-card-note">Keep this picture. It shows your order and our name. To change it, go back to the packages.</p>
-          <p class="sum-note" data-save-note hidden></p>
+          <a class="sum-download" href="#" download data-thanks-link>Save the file</a>
           <a class="btn btn--wide order-card-btn" href="#" download data-order-download>
             Show and save the picture
             <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg>
@@ -216,15 +216,18 @@
       var order = card.readOrder(window.location.search);
       var canvas = document.querySelector("[data-order-canvas]");
       var download = document.querySelector("[data-order-download]");
-      var saveNote = document.querySelector("[data-save-note]");
-
       function paint() {
         card.draw(canvas, order);
+        var link = document.querySelector("[data-thanks-link]");
+        if (link) {
+          link.setAttribute("download", card.fileName(order));
+          link.setAttribute("href", card.pictureURL(order));
+        }
+        download.download = card.fileName(order);
       }
 
       function ready() {
         if (!order || !canvas || !card) return;
-        download.download = "WebNex-order-" + order.id + ".png";
         window.__webnexCardOrder = order;
         paint();
         document.querySelector("[data-order-wrap]").hidden = false;
@@ -232,17 +235,14 @@
 
       var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : null;
       if (fonts) fonts.then(paint);
+      if (card.whenReady) card.whenReady(paint);
 
       if (canvas && download) {
         download.addEventListener("click", function (event) {
           if (!card || !order) return;
           event.preventDefault();
-          card.save(card.makePicture(order), "WebNex-order-" + order.id + ".png", function (ok) {
-            if (!saveNote) return;
-            saveNote.hidden = false;
-            saveNote.textContent = ok
-              ? "Picture saved. If your browser did not save it, press and hold the picture above, then save it."
-              : "Your browser blocked the download. Press and hold the picture above, then save it.";
+          card.save(card.makePicture(order), card.fileName(order), function (ok) {
+            download.textContent = ok ? "Saved. Save it again" : "Try again";
           });
         });
       }

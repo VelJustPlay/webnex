@@ -1301,12 +1301,28 @@ body.nav-open {
 
 .sum-preview canvas {
   display: block;
-  width: 100%;
+  width: min(280px, 100%);
   height: auto;
-  aspect-ratio: 1080 / 1350;
+  aspect-ratio: 1080 / 1600;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   background: var(--paper);
+}
+
+.sum-download {
+  justify-self: start;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.sum-download:hover {
+  color: var(--ink);
 }
 
 .sum-preview .sum-label {
@@ -1396,7 +1412,7 @@ body.nav-open {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1080 / 1350;
+  aspect-ratio: 1080 / 1600;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--paper);

@@ -231,7 +231,8 @@
             <p class="sum-note">Price ranges count at the average. Every price is negotiable, even the package price. Write to us and we can change the plan or the total.</p>
             <div class="sum-preview" data-preview-wrap hidden>
               <p class="sum-label">Your picture</p>
-              <canvas data-preview width="1080" height="1350" role="img" aria-label="Your order picture with the WebNex logo"></canvas>
+              <canvas data-preview width="1080" height="1600" role="img" aria-label="Your order card with the WebNex logo"></canvas>
+              <a class="sum-download" href="#" download data-preview-link>Save this file</a>
             </div>
             <a class="btn btn--solid btn--wide" href="thanks.html" data-continue>
               Save the picture
@@ -423,12 +424,20 @@
 
       function paintPreview() {
         if (!preview || !previewWrap || !window.webnexOrderCard) return;
+
         if (!current) {
           previewWrap.hidden = true;
           return;
         }
+
         window.webnexOrderCard.draw(preview, current);
         previewWrap.hidden = false;
+
+        var link = document.querySelector("[data-preview-link]");
+        if (link) {
+          link.setAttribute("download", window.webnexOrderCard.fileName(current));
+          link.setAttribute("href", window.webnexOrderCard.pictureURL(current));
+        }
       }
 
       continueBtn.addEventListener("click", function (event) {
@@ -438,7 +447,7 @@
 
         window.webnexOrderCard.save(
           window.webnexOrderCard.makePicture(order),
-          "WebNex-order-" + order.id + ".png",
+          window.webnexOrderCard.fileName(order),
           function (ok) {
             if (saveNote) {
               saveNote.hidden = false;
@@ -448,7 +457,7 @@
             }
             window.setTimeout(function () {
               window.location.href = continueBtn.getAttribute("href");
-            }, ok ? 900 : 2200);
+            }, ok ? 1400 : 2200);
           }
         );
       });
@@ -484,6 +493,12 @@
 
       if (preset) pick(preset);
       else update();
+
+      if (window.webnexOrderCard && window.webnexOrderCard.whenReady) {
+        window.webnexOrderCard.whenReady(function () {
+          if (current) paintPreview();
+        });
+      }
     })();
   </script>
 </body>

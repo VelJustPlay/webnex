@@ -52,11 +52,11 @@
       <div class="wrap">
         <div class="hero-top">
           <p class="eyebrow"><span class="num">WebNex</span> Order</p>
-          <span class="mono muted" data-plan-meta>Fixed price. No monthly fee.</span>
+          <span class="mono muted" data-plan-meta>Average price. Always negotiable.</span>
         </div>
         <h1 class="page-title">Thank you for<br><em>choosing us.</em></h1>
         <div class="page-hero-foot">
-          <p class="lede">Send us one email. We reply with the next steps and the payment details.</p>
+          <p class="lede">Send us one email with the list below. We reply with the next steps and the price we agree together.</p>
           <p class="currency">Your package<br>50% upfront<br>50% before delivery</p>
         </div>
 
@@ -66,6 +66,7 @@
             <p class="thanks-plan" data-plan-name>Your plan</p>
             <p class="thanks-price" data-plan-price>Write us for the price</p>
             <p class="thanks-extras" data-plan-extras hidden></p>
+            <p class="thanks-extras" data-plan-wish hidden></p>
           </div>
           <div class="thanks-actions">
             <a class="btn btn--wide" href="mailto:webnex@gmail.com?subject=WebNex%20order">
@@ -74,6 +75,17 @@
             </a>
             <a class="link-quiet" href="order.html">Change package</a>
           </div>
+        </div>
+
+        <div class="send-list reveal">
+          <p class="send-list-title">Put this in the email</p>
+          <ul>
+            <li><span>Logo</span>A file, PNG or SVG if you have it</li>
+            <li><span>Pictures</span>Your best photos. Good to have, not required</li>
+            <li><span>Colours and layout</span>Colours you like, or a site you like</li>
+            <li><span>Contact details</span>Phone, email, opening hours</li>
+            <li><span>Address</span>Optional, if people come to your door</li>
+          </ul>
         </div>
 
         <div class="order-card-wrap" data-order-wrap hidden>
@@ -94,7 +106,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <img src="assets/logo-black.png" alt="WebNex" width="700" height="215">
-          <p>A two-person web studio. We design and build websites for small businesses — fixed prices, clean builds, files handed over.</p>
+          <p>A two-person web studio. We design and build websites for small businesses — negotiable prices, clean builds, files handed over.</p>
         </div>
         <div class="footer-col">
           <h3>Site</h3>
@@ -151,7 +163,7 @@
 
       document.querySelector("[data-plan-name]").textContent = plan.name;
       document.querySelector("[data-plan-price]").textContent = priceText;
-      document.querySelector("[data-plan-meta]").textContent = priceText + " · Fixed price";
+      document.querySelector("[data-plan-meta]").textContent = priceText + " · average price";
 
       var extrasNode = document.querySelector("[data-plan-extras]");
       if (extras) {
@@ -159,11 +171,29 @@
         extrasNode.hidden = false;
       }
 
+      var wish = "";
+      try { wish = (window.sessionStorage.getItem("webnex-wish") || "").trim(); } catch (error) {}
+
+      if (wish) {
+        var wishNode = document.querySelector("[data-plan-wish]");
+        wishNode.textContent = "Your wish: " + wish;
+        wishNode.hidden = false;
+      }
+
       var body = ["Package: " + plan.name + " (" + priceText + ")"];
       if (extras) body.push("Extras: " + extras);
-      body.push("About: €" + total + " in total");
+      body.push("Average total: €" + total);
+      body.push("The price is negotiable.");
+      if (wish) body.push("My wish: " + wish);
       body.push("");
       body.push("My business: ");
+      body.push("");
+      body.push("I send you:");
+      body.push("- Logo (file)");
+      body.push("- Pictures (optional, but good to have)");
+      body.push("- Colours and layout I like");
+      body.push("- Contact details: phone, email, opening hours");
+      body.push("- Optional: address");
 
       var mailLink = document.querySelector(".thanks-actions .btn");
       var mailHref =

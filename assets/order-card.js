@@ -116,7 +116,7 @@
     y += 44;
     ctx.fillStyle = "#8d8d86";
     ctx.font = "400 28px Archivo, Arial, sans-serif";
-    ctx.fillText(data.meta + " \u00B7 fixed price", pad, y);
+    ctx.fillText(data.meta + " \u00B7 average price", pad, y);
     y += 40;
 
     var rows = [[data.name + " package", data.price]];

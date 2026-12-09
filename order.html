@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start an order — WebNex</title>
-  <meta name="description" content="Choose a WebNex package and start your order: Starter €149, Business €249 or Premium €399. Fixed price, 50% upfront.">
+  <meta name="description" content="Choose a WebNex package and start your order: Starter €149, Business €249 or Premium €399. Average price, 50% upfront.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <meta property="og:title" content="Start an order — WebNex">
-  <meta property="og:description" content="Choose one of three website packages. Fixed price, no monthly fee.">
+  <meta property="og:description" content="Choose one of three website packages. Average price, no monthly fee.">
   <meta property="og:type" content="website">
   <script>
     document.documentElement.classList.add("js");
@@ -52,7 +52,7 @@
       <div class="wrap">
         <div class="hero-top">
           <p class="eyebrow"><span class="num">WebNex</span> Start an order</p>
-          <span class="mono muted">Fixed price. No monthly fee.</span>
+          <span class="mono muted">Average price. Always negotiable.</span>
         </div>
         <h1 class="page-title">Choose your<br><em>package.</em></h1>
         <div class="page-hero-foot">
@@ -213,6 +213,12 @@
               <span class="extra-dots"></span>
               <span class="extra-price">€40–70</span>
             </label>
+
+            <label class="wish">
+              <span class="wish-label">Anything else you want</span>
+              <textarea data-wish rows="3" maxlength="400" placeholder="Example: a page for our menu, or the colours of our shop."></textarea>
+            </label>
+            <p class="wish-hint">Optional. Type your own idea or a budget. It goes into your email.</p>
           </div>
 
           <div class="builder-sum reveal">
@@ -253,7 +259,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <img src="assets/logo-black.png" alt="WebNex" width="700" height="215">
-          <p>A two-person web studio. We design and build websites for small businesses — fixed prices, clean builds, files handed over.</p>
+          <p>A two-person web studio. We design and build websites for small businesses — negotiable prices, clean builds, files handed over.</p>
         </div>
         <div class="footer-col">
           <h3>Site</h3>
@@ -447,6 +453,18 @@
           }, 500);
         });
       });
+
+      var wish = document.querySelector("[data-wish]");
+      if (wish) {
+        try {
+          var stored = window.sessionStorage.getItem("webnex-wish");
+          if (stored) wish.value = stored;
+        } catch (error) {}
+
+        wish.addEventListener("input", function () {
+          try { window.sessionStorage.setItem("webnex-wish", wish.value); } catch (error) {}
+        });
+      }
 
       var preset = picks.filter(function (item) {
         return item.getAttribute("data-plan") === readParams();

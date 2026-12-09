@@ -1178,6 +1178,93 @@ body.nav-open {
   color: var(--muted);
 }
 
+.wish {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+  cursor: text;
+}
+
+.wish-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wish textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-alt, #111111);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.wish textarea::placeholder {
+  color: var(--muted);
+}
+
+.wish textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.wish-hint {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.send-list {
+  margin-top: clamp(28px, 4vw, 44px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid var(--line);
+  max-width: 640px;
+}
+
+.send-list-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.send-list ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.send-list li {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) minmax(0, 1fr);
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.send-list li span {
+  color: var(--ink);
+}
+
+@media (max-width: 620px) {
+  .send-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
 .builder-sum .btn.is-disabled {
   opacity: 0.45;
   pointer-events: none;

@@ -1180,9 +1180,22 @@ body.nav-open {
 
 .wish {
   display: grid;
-  gap: 10px;
-  margin-top: 26px;
-  cursor: text;
+  gap: 14px;
+  margin-top: 30px;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: rgba(244, 244, 238, 0.03);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.wish:hover {
+  border-color: var(--line-2);
+}
+
+.wish:focus-within {
+  border-color: var(--muted);
+  background: rgba(244, 244, 238, 0.05);
 }
 
 .wish-label {
@@ -1191,36 +1204,49 @@ body.nav-open {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
+  cursor: text;
 }
 
 .wish textarea {
   width: 100%;
-  min-height: 96px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--paper-alt, #111111);
+  min-height: 104px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--ink);
   font-family: inherit;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.55;
   resize: vertical;
 }
 
 .wish textarea::placeholder {
   color: var(--muted);
+  opacity: 0.8;
 }
 
-.wish textarea:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+.wish textarea:focus {
+  outline: none;
 }
 
-.wish-hint {
-  margin-top: 10px;
+.wish-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--muted);
+}
+
+.wish-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .send-list {

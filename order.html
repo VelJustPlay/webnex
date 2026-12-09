@@ -214,11 +214,14 @@
               <span class="extra-price">€40–70</span>
             </label>
 
-            <label class="wish">
-              <span class="wish-label">Anything else you want</span>
-              <textarea data-wish rows="3" maxlength="400" placeholder="Example: a page for our menu, or the colours of our shop."></textarea>
-            </label>
-            <p class="wish-hint">Optional. Type your own idea or a budget. It goes into your email.</p>
+            <div class="wish">
+              <label class="wish-label" for="wish-text">Anything else you want</label>
+              <textarea id="wish-text" data-wish rows="4" maxlength="400" placeholder="Example: a page for our menu, or the colours of our shop."></textarea>
+              <div class="wish-foot">
+                <span>Optional. It goes into your email, not the picture.</span>
+                <span class="wish-count" data-wish-count>0 / 400</span>
+              </div>
+            </div>
           </div>
 
           <div class="builder-sum reveal">
@@ -461,7 +464,16 @@
           if (stored) wish.value = stored;
         } catch (error) {}
 
+        var wishCount = document.querySelector("[data-wish-count]");
+
+        function countWish() {
+          if (wishCount) wishCount.textContent = wish.value.length + " / 400";
+        }
+
+        countWish();
+
         wish.addEventListener("input", function () {
+          countWish();
           try { window.sessionStorage.setItem("webnex-wish", wish.value); } catch (error) {}
         });
       }

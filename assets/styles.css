@@ -151,7 +151,7 @@ ol {
 
 .brand img {
   display: block;
-  height: 26px;
+  height: 30px;
   width: auto;
 }
 
@@ -515,7 +515,7 @@ body.nav-open {
 
 .brandband-logo {
   display: block;
-  width: min(400px, 100%);
+  width: min(460px, 100%);
   height: auto;
 }
 
@@ -1446,7 +1446,7 @@ body.nav-open {
   }
 
   .brand img {
-    height: 24px;
+    height: 26px;
   }
 
   .hero-foot,

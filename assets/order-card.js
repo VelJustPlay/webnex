@@ -415,32 +415,84 @@
     }
   }
 
-  // Saves the file. Calls back with true when the file was handed to the browser.
-  function save(canvas, name, next) {
-    var href = "";
+  function clickLink(href, name, revoke) {
+    var link = document.createElement("a");
+    link.href = href;
+    link.download = name;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    if (revoke) {
+      window.setTimeout(function () { URL.revokeObjectURL(href); }, 30000);
+    }
+  }
 
+  function dataFallback(canvas, name) {
     try {
-      href = canvas.toDataURL("image/png");
+      var href = canvas.toDataURL("image/png");
+      if (!href) return false;
+      clickLink(href, name, false);
+      return true;
     } catch (error) {
-      href = "";
+      return false;
+    }
+  }
+
+  function isPhone() {
+    return window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  }
+
+  // Saves the file as a PNG. Calls back with true when the file was handed to the browser.
+  function save(canvas, name, next) {
+    function done(ok) {
+      if (next) next(ok);
     }
 
-    if (!href) {
-      if (next) next(false);
+    if (!canvas.toBlob) {
+      done(dataFallback(canvas, name));
       return;
     }
 
     try {
-      var link = document.createElement("a");
-      link.href = href;
-      link.download = name;
-      link.rel = "noopener";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      if (next) next(true);
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          done(dataFallback(canvas, name));
+          return;
+        }
+
+        // Phones get the share sheet, which has "Save image" in it.
+        if (isPhone() && window.File && navigator.canShare) {
+          try {
+            var file = new File([blob], name, { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: "WebNex order" }).then(
+                function () { done(true); },
+                function () {
+                  try {
+                    var url = URL.createObjectURL(blob);
+                    clickLink(url, name, true);
+                    done(true);
+                  } catch (error) {
+                    done(dataFallback(canvas, name));
+                  }
+                }
+              );
+              return;
+            }
+          } catch (error) {}
+        }
+
+        try {
+          var blobUrl = URL.createObjectURL(blob);
+          clickLink(blobUrl, name, true);
+          done(true);
+        } catch (error) {
+          done(dataFallback(canvas, name));
+        }
+      }, "image/png");
     } catch (error) {
-      if (next) next(false);
+      done(dataFallback(canvas, name));
     }
   }
 

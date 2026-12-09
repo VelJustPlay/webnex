@@ -425,6 +425,33 @@
         return wish ? wish.value.trim() : "";
       }
 
+      var previewLink = document.querySelector("[data-preview-link]");
+
+      if (preview) {
+        preview.addEventListener("click", function () {
+          if (previewLink) previewLink.click();
+        });
+      }
+
+      if (previewLink) {
+        previewLink.addEventListener("click", function (event) {
+          if (!current || !window.webnexOrderCard) return;
+          event.preventDefault();
+          window.webnexOrderCard.save(
+            window.webnexOrderCard.makePicture(current),
+            window.webnexOrderCard.fileName(current),
+            function (ok) {
+              if (saveNote) {
+                saveNote.hidden = false;
+                saveNote.textContent = ok
+                  ? "Saved as " + window.webnexOrderCard.fileName(current) + ". It goes to your downloads folder."
+                  : "Your browser did not start the file. Press and hold the picture, then save it.";
+              }
+            }
+          );
+        });
+      }
+
       var linkTimer = null;
 
       function refreshLink() {
@@ -465,7 +492,7 @@
             if (saveNote) {
               saveNote.hidden = false;
               saveNote.textContent = ok
-                ? "The picture is on its way to your downloads. If it is not there, use Save this file."
+                ? "Saved as " + window.webnexOrderCard.fileName(order) + ". It goes to your downloads folder."
                 : "Your browser did not start the file. Use Save this file instead.";
             }
             window.setTimeout(function () {

@@ -92,6 +92,7 @@
           <p class="order-card-label">Your confirmation</p>
           <canvas class="order-card" data-order-canvas width="1080" height="1600" role="img" aria-label="Order card with the WebNex logo"></canvas>
           <p class="order-card-note">Keep this picture. It shows your order and our name. If the button does not save it, press and hold the picture and save it.</p>
+          <p class="order-card-file" data-order-file hidden></p>
           <a class="btn btn--wide order-card-btn" href="#" download data-order-download>
             Show and save the picture
             <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg>
@@ -219,6 +220,12 @@
         painted = true;
         card.draw(canvas, order);
         download.download = card.fileName(order);
+
+        var file = document.querySelector("[data-order-file]");
+        if (file) {
+          file.textContent = "File name: " + card.fileName(order);
+          file.hidden = false;
+        }
       }
 
       function ready() {
@@ -233,13 +240,17 @@
       if (card.whenReady) card.whenReady(paint);
 
       if (canvas && download && card) {
+        canvas.addEventListener("click", function () {
+          download.click();
+        });
+
         download.addEventListener("click", function (event) {
           if (!order) return;
           event.preventDefault();
           card.save(card.makePicture(order), card.fileName(order), function (ok) {
             download.textContent = ok ? "Saved. Save it again" : "Try again";
             document.querySelector(".order-card-note").textContent = ok
-              ? "The file is on its way to your downloads. If it is not there, press and hold the picture and save it."
+              ? "Saved as " + card.fileName(order) + ". It goes to your downloads folder."
               : "Your browser did not start the file. Press and hold the picture, then save it.";
           });
         });

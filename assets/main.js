@@ -14,6 +14,8 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   if (toggle && nav) {
+    var firstLink = nav.querySelector("a");
+
     var setOpen = function (open) {
       nav.classList.toggle("is-open", open);
       document.body.classList.toggle("nav-open", open);
@@ -22,7 +24,9 @@
     };
 
     toggle.addEventListener("click", function () {
-      setOpen(!nav.classList.contains("is-open"));
+      var open = !nav.classList.contains("is-open");
+      setOpen(open);
+      if (open && firstLink) firstLink.focus();
     });
 
     nav.addEventListener("click", function (event) {
@@ -30,7 +34,10 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
 
     window.addEventListener("resize", function () {

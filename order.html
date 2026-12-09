@@ -304,7 +304,7 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js"></script>
+  <script src="assets/order-card.js?v=7"></script>
   <script>
     (function () {
       var picks = Array.prototype.slice.call(document.querySelectorAll(".plan-pick"));
@@ -396,7 +396,6 @@
           if (list.length) nextPage += "&extras=" + encodeURIComponent(list.join(" · "));
         }
         continueBtn.classList.toggle("is-disabled", !chosen);
-        continueBtn.disabled = !chosen;
       }
 
       picks.forEach(function (button) {
@@ -417,8 +416,25 @@
       }
 
       continueBtn.addEventListener("click", function (event) {
-        if (!current || !window.webnexOrderCard) return;
         event.preventDefault();
+
+        if (!current) {
+          if (saveNote) {
+            saveNote.hidden = false;
+            saveNote.textContent = "Pick a package first. Then the button saves your picture.";
+          }
+          var grid = document.querySelector("[data-plan]");
+          if (grid) grid.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        if (!window.webnexOrderCard) {
+          if (saveNote) {
+            saveNote.hidden = false;
+            saveNote.textContent = "The picture part did not load. Reload the page and try again.";
+          }
+          return;
+        }
 
         var order = current;
         var next = nextPage;

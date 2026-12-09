@@ -1295,7 +1295,6 @@ body.nav-open {
 
 .builder-sum .btn.is-disabled {
   opacity: 0.45;
-  pointer-events: none;
 }
 
 .builder-sum {

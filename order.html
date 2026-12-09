@@ -232,10 +232,10 @@
             <p class="sum-total"><span class="cur">€</span><span data-total>0</span></p>
             <p class="sum-lines" data-breakdown>Pick a package to see the price.</p>
             <p class="sum-note">Price ranges count at the average. Every price is negotiable, even the package price. Write to us and we can change the plan or the total.</p>
-            <a class="btn btn--solid btn--wide" href="thanks.html" data-continue>
-                            Save the picture
+                        <button class="btn btn--solid btn--wide" type="button" data-continue>
+              Save the picture
               <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg>
-            </a>
+            </button>
             <p class="sum-hint">Saves a PNG file with your order and our logo. Then you go to the confirmation page.</p>
             <p class="sum-note" data-save-note hidden></p>
           </div>
@@ -343,6 +343,7 @@
       }
 
       var current = null;
+      var nextPage = "thanks.html";
       var saveNote = document.querySelector("[data-save-note]");
 
       function update() {
@@ -388,15 +389,14 @@
         totalNode.textContent = String(total);
         linesNode.textContent = lines.length ? lines.join(" · ") : "Pick a package to see the price.";
 
-        var target = "thanks.html";
+        nextPage = "thanks.html";
         if (chosen) {
-          target += "?plan=" + encodeURIComponent(chosen.key) + "&total=" + total;
+          nextPage += "?plan=" + encodeURIComponent(chosen.key) + "&total=" + total;
           var list = lines.slice(1);
-          if (list.length) target += "&extras=" + encodeURIComponent(list.join(" · "));
+          if (list.length) nextPage += "&extras=" + encodeURIComponent(list.join(" · "));
         }
-        continueBtn.setAttribute("href", target);
         continueBtn.classList.toggle("is-disabled", !chosen);
-        continueBtn.setAttribute("aria-disabled", chosen ? "false" : "true");
+        continueBtn.disabled = !chosen;
       }
 
       picks.forEach(function (button) {
@@ -421,7 +421,7 @@
         event.preventDefault();
 
         var order = current;
-        var next = continueBtn.getAttribute("href");
+        var next = nextPage;
 
         window.webnexOrderCard.save(
           window.webnexOrderCard.makePicture(order),

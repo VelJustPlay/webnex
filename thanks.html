@@ -90,7 +90,10 @@
 
         <div class="order-card-wrap" data-order-wrap hidden>
           <p class="order-card-label">Your confirmation</p>
-          <canvas class="order-card" data-order-canvas width="1080" height="1600" role="img" aria-label="Order card with the WebNex logo"></canvas>
+          <a class="order-card-link" data-order-link href="#" download rel="noopener">
+            <img class="order-card" data-order-image alt="Your order card with the WebNex logo" width="1080" height="1600">
+          </a>
+          <canvas data-order-canvas width="1080" height="1600" hidden></canvas>
           <p class="order-card-note">Keep this picture. It shows your order and our name. If the button does not save it, press and hold the picture and save it.</p>
           <p class="order-card-file" data-order-file hidden></p>
           <a class="btn btn--wide order-card-btn" href="#" download data-order-download>
@@ -213,13 +216,25 @@
       var order = parsed;
       var canvas = document.querySelector("[data-order-canvas]");
       var download = document.querySelector("[data-order-download]");
+      // The picture on the page is a real PNG image, not a drawing area.
       function paint() {
         card.draw(canvas, order);
-        download.download = card.fileName(order);
+
+        var dataUrl = canvas.toDataURL("image/png");
+        var name = card.fileName(order);
+        var image = document.querySelector("[data-order-image]");
+        var link = document.querySelector("[data-order-link]");
+
+        if (image) image.src = dataUrl;
+        if (link) {
+          link.href = dataUrl;
+          link.download = name;
+        }
+        if (download) download.download = name;
 
         var file = document.querySelector("[data-order-file]");
         if (file) {
-          file.textContent = "File name: " + card.fileName(order);
+          file.textContent = "File name: " + name;
           file.hidden = false;
         }
       }
@@ -236,10 +251,6 @@
       if (card.whenReady) card.whenReady(paint);
 
       if (canvas && download && card) {
-        canvas.addEventListener("click", function () {
-          download.click();
-        });
-
         download.addEventListener("click", function (event) {
           if (!order) return;
           event.preventDefault();

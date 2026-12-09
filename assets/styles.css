@@ -2888,3 +2888,219 @@ body::after {
     transform: none;
   }
 }
+
+/* =========================================================
+   Simple look: less decoration, quieter type
+   ========================================================= */
+
+:root {
+  --mono: var(--sans);
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 12px;
+}
+
+/* No drawn shapes, no texture, no grid, no arrows. */
+body::before,
+body::after,
+.hero::before,
+.hero::after,
+.page-hero::before,
+.page-hero::after,
+.brandband::before,
+.brandband::after,
+.cta::before,
+.cta::after,
+.service::before,
+.service::after,
+.visual-band::before,
+.visual-band::after,
+.builder-sum::before,
+.builder-sum::after,
+.eyebrow::before,
+.hero-meta span::before,
+.plan::after,
+.term::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+.hero-star,
+.marquee,
+.visual-band {
+  display: none !important;
+}
+
+/* Quiet type: one plain family, no italics, no small caps. */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.display {
+  font-size: clamp(30px, 4.6vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.section-title,
+.page-title {
+  font-size: clamp(24px, 3.2vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.display em,
+.section-title em,
+.page-title em {
+  font-style: normal;
+}
+
+.eyebrow,
+.tag,
+.idx,
+.mono,
+.hero-meta,
+.plan-meta,
+.sum-label,
+.order-card-label,
+.nav,
+.pill {
+  font-family: var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.eyebrow,
+.mono,
+.hero-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tag,
+.idx {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Everything is visible at once. No fade, no lift, no blur. */
+.reveal,
+.js .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+/* Simple buttons. */
+.btn {
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn::before,
+.btn::after {
+  display: none !important;
+}
+
+.btn:hover,
+.btn:active,
+.brand:hover img,
+.btn:hover .icon {
+  transform: none;
+}
+
+/* Flat cards, no flip, no hover lift. */
+.service,
+.plan,
+.term,
+.builder-sum,
+.extra,
+.panel,
+.note-box {
+  border-radius: var(--r-md);
+}
+
+.service {
+  min-height: 0;
+  gap: 16px;
+}
+
+.service:hover,
+.plan:hover {
+  transform: none;
+}
+
+/* Small decorations that make the page look generated. */
+.section-head::after,
+.num,
+.mono.muted,
+.plan-badge,
+.service .idx {
+  display: none !important;
+}
+
+/* One case for labels and buttons: normal words, no tracking. */
+.btn,
+.nav a,
+.hero-meta,
+.eyebrow,
+.tag,
+.idx,
+.mono,
+.brandband .tag,
+.brandband-copy .small,
+.plan-pages,
+.thanks-label,
+.thanks-price,
+.link-quiet,
+.gate-label,
+.wish-label,
+.send-list-title,
+.sum-label,
+.order-card-label,
+.stat span,
+.currency,
+.jump a,
+.payment .when,
+.cta-note,
+.footer-col h3 {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.btn {
+  font-size: 13px;
+}
+
+/* A smaller mark in the light band. */
+.brandband-logo {
+  width: 132px;
+  height: auto;
+}
+
+/* The band carries one short note, not a poster. */
+.brandband-inner {
+  padding-block: clamp(22px, 3vw, 34px);
+}
+
+/* The package is already shown below. */
+.currency {
+  display: none !important;
+}
+
+.term {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.term .idx {
+  display: none !important;
+}

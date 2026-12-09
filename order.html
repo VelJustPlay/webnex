@@ -305,7 +305,7 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=8"></script>
+  <script src="assets/order-card.js?v=9"></script>
   <script>
     (function () {
       var picks = Array.prototype.slice.call(document.querySelectorAll(".plan-pick"));
@@ -459,9 +459,15 @@
             window.webnexOrderCard.makePicture(order),
             window.webnexOrderCard.fileName(order),
             function (ok, mode) {
+              continueBtn.classList.remove("is-busy");
+
               if (saveNote) {
-                if (!ok) {
+                if (mode === "cancel") {
+                  saveNote.textContent = "Nothing was saved. Press the button again when you are ready.";
+                } else if (!ok) {
                   saveNote.textContent = "Your browser did not start the file. We are opening the next page, and you can save the picture there.";
+                } else if (mode === "file") {
+                  saveNote.textContent = "Saved as " + window.webnexOrderCard.fileName(order) + ".";
                 } else if (mode === "share") {
                   saveNote.textContent = "Choose where to keep it in the menu. The file is " + window.webnexOrderCard.fileName(order) + ".";
                 } else {
@@ -469,8 +475,9 @@
                 }
               }
 
-              // Give the browser a moment to start the file, then go on.
-              goOn(ok ? 1600 : 2200);
+              // A cancelled dialog stays on this page. Anything else goes on.
+              if (mode === "cancel") return;
+              goOn(ok ? 900 : 2200);
             }
           );
         } catch (error) {

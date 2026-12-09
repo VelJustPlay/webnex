@@ -443,9 +443,28 @@
     return window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   }
 
+  function savePng(dataUrl, name) {
+    return fetch(dataUrl)
+      .then(function (response) { return response.blob(); })
+      .then(function (blob) {
+        return window.showSaveFilePicker({
+          suggestedName: name,
+          types: [{ description: "PNG image", accept: { "image/png": [".png"] } }]
+        }).then(function (handle) {
+          return handle.createWritable().then(function (writer) {
+            return writer.write(blob).then(function () { return writer.close(); });
+          });
+        });
+      });
+  }
+
   // Saves the file as a PNG. All of it runs inside the click, so no browser blocks it.
   function save(canvas, name, next) {
+    var answered = false;
+
     function done(ok, mode) {
+      if (answered) return;
+      answered = true;
       if (next) next(ok, mode || "download");
     }
 
@@ -466,6 +485,23 @@
           );
           return;
         }
+      } catch (error) {}
+    }
+
+    // Computers with a file picker get a real "Save as" dialog for a .png file.
+    if (!isPhone() && window.showSaveFilePicker) {
+      try {
+        savePng(dataUrl, name).then(
+          function () { done(true, "file"); },
+          function (error) {
+            if (error && error.name === "AbortError") {
+              done(false, "cancel");
+              return;
+            }
+            done(clickLink(dataUrl, name), "download");
+          }
+        );
+        return;
       } catch (error) {}
     }
 

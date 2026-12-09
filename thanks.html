@@ -96,10 +96,10 @@
           <canvas data-order-canvas width="1080" height="1600" hidden></canvas>
           <p class="order-card-note">Keep this picture. It shows your order and our name. If the button does not save it, press and hold the picture and save it.</p>
           <p class="order-card-file" data-order-file hidden></p>
-          <a class="btn btn--wide order-card-btn" href="#" download data-order-download>
-            Show and save the picture
+          <button class="btn btn--wide order-card-btn" type="button" data-order-download>
+            Save the picture as a PNG file
             <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg>
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -148,7 +148,7 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=8"></script>
+  <script src="assets/order-card.js?v=9"></script>
   <script>
     (function () {
       var plans = {
@@ -230,10 +230,7 @@
           link.href = dataUrl;
           link.download = name;
         }
-        if (download) {
-          download.href = dataUrl;
-          download.download = name;
-        }
+
 
         var file = document.querySelector("[data-order-file]");
         if (file) {
@@ -269,17 +266,17 @@
       if (canvas && download && card) {
         download.addEventListener("click", function (event) {
           if (!order) return;
-
-          // On a computer the link saves the file itself. Nothing can block it.
-          if (!card.isPhone || !card.isPhone()) return;
-
           event.preventDefault();
           card.save(card.makePicture(order), card.fileName(order), function (ok, mode) {
-            download.textContent = ok ? "Saved. Save it again" : "Try again";
+            if (!ok && mode !== "cancel") download.textContent = "Try again";
 
             var note = document.querySelector(".order-card-note");
-            if (!ok) {
+            if (mode === "cancel") {
+              note.textContent = "Nothing was saved. Press the button again when you are ready.";
+            } else if (!ok) {
               note.textContent = "Your browser did not start the file. Press and hold the picture, then save it.";
+            } else if (mode === "file") {
+              note.textContent = "Saved as " + card.fileName(order) + " where you picked.";
             } else if (mode === "share") {
               note.textContent = "Choose where to keep it in the menu. The file is " + card.fileName(order) + ".";
             } else {

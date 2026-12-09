@@ -233,10 +233,10 @@
             <p class="sum-lines" data-breakdown>Pick a package to see the price.</p>
             <p class="sum-note">Price ranges count at the average. Every price is negotiable, even the package price. Write to us and we can change the plan or the total.</p>
             <a class="btn btn--solid btn--wide" href="thanks.html" data-continue>
-              <span data-continue-label>Save the picture</span>
+                            Save the picture
               <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg>
             </a>
-            <p class="sum-hint">Saves a PNG file with your order and our logo. Press it a second time to go to the confirmation page.</p>
+            <p class="sum-hint">Saves a PNG file with your order and our logo. Then you go to the confirmation page.</p>
             <p class="sum-note" data-save-note hidden></p>
           </div>
         </div>
@@ -416,17 +416,12 @@
         return wish ? wish.value.trim() : "";
       }
 
-      var savedOnce = false;
-      var continueLabel = document.querySelector("[data-continue-label]");
-
       continueBtn.addEventListener("click", function (event) {
         if (!current || !window.webnexOrderCard) return;
-
-        // The first press saves the file. The second press follows the link.
-        if (savedOnce) return;
         event.preventDefault();
 
         var order = current;
+        var next = continueBtn.getAttribute("href");
 
         window.webnexOrderCard.save(
           window.webnexOrderCard.makePicture(order),
@@ -435,7 +430,7 @@
             if (saveNote) {
               saveNote.hidden = false;
               if (!ok) {
-                saveNote.textContent = "Your browser did not start the file. Press the button again, or use another browser.";
+                saveNote.textContent = "Your browser did not start the file. We are opening the next page, and you can save the picture there.";
               } else if (mode === "share") {
                 saveNote.textContent = "Choose where to keep it in the menu. The file is " + window.webnexOrderCard.fileName(order) + ".";
               } else {
@@ -443,10 +438,10 @@
               }
             }
 
-            if (ok) {
-              savedOnce = true;
-              if (continueLabel) continueLabel.textContent = "Go to your email";
-            }
+            // Give the browser a moment to start the file, then go on.
+            window.setTimeout(function () {
+              window.location.href = next;
+            }, ok ? 1600 : 800);
           }
         );
       });

@@ -653,8 +653,7 @@ body.nav-open {
 .services {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  gap: 14px;
 }
 
 .service {
@@ -665,16 +664,19 @@ body.nav-open {
   gap: 40px;
   min-height: 280px;
   padding: clamp(22px, 2.2vw, 30px);
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  transition: background 0.28s ease, color 0.28s ease;
+  background: var(--paper);
+  overflow: hidden;
+  transition: background 0.28s ease, color 0.28s ease,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease;
 }
 
 .service:hover {
   background: var(--ink);
   color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-4px);
 }
 
 .service .idx {
@@ -715,12 +717,12 @@ body.nav-open {
   gap: 24px;
   padding: clamp(20px, 2.6vw, 34px) 0;
   border-bottom: 1px solid var(--line);
-  transition: background 0.25s ease, padding-left 0.25s ease;
+  transition: background 0.3s ease, padding 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .step:hover {
   background: var(--paper-2);
-  padding-left: 16px;
+  padding-inline: 16px;
 }
 
 .step .idx {
@@ -770,6 +772,7 @@ body.nav-open {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
+  animation: planGlow 7s ease-in-out infinite;
 }
 
 .plan--dark:hover {
@@ -935,16 +938,21 @@ body.nav-open {
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: 34px;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
 }
 
 .stat {
   padding: 20px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--r-md);
+  transition: background 0.35s ease, color 0.35s ease,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-2);
 }
 
 .stat strong {
@@ -1112,6 +1120,12 @@ body.nav-open {
   padding: clamp(22px, 2.6vw, 34px);
   background: var(--paper);
   border-radius: var(--r-lg);
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.price-card:hover {
+  border-color: var(--line-2);
+  transform: translateY(-3px);
 }
 
 .price-card h3 {
@@ -1137,7 +1151,14 @@ body.nav-open {
   gap: 12px;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
+  border-radius: 0;
   font-size: 14.5px;
+  transition: background 0.25s ease, padding 0.25s ease, border-radius 0.25s ease;
+}
+
+.price-row:hover {
+  padding-inline: 10px;
+  border-radius: var(--r-sm);
 }
 
 .price-row:hover {
@@ -1183,24 +1204,22 @@ body.nav-open {
 .terms {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
+  gap: 12px;
 }
 
 .term {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 14px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.term:nth-child(odd) {
-  padding-right: 40px;
-}
-
-.term:nth-child(even) {
-  padding-left: 40px;
-  border-left: 1px solid var(--line);
+.term:hover {
+  border-color: var(--line-2);
+  transform: translateY(-3px);
 }
 
 .term .idx {
@@ -1430,9 +1449,9 @@ body.nav-open {
 /* ---------- reveal ---------- */
 
 .js .reveal {
-  opacity: 0.45;
-  transform: translateY(26px);
-  filter: blur(3px);
+  opacity: 0.35;
+  transform: translateY(30px) scale(0.975);
+  filter: blur(4px);
   transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
     filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -1459,6 +1478,26 @@ body.nav-open {
 .services .reveal:nth-child(4),
 .reasons .reveal:nth-child(4) {
   transition-delay: 0.21s;
+}
+
+.process .reveal:nth-child(2) {
+  transition-delay: 0.06s;
+}
+
+.process .reveal:nth-child(3) {
+  transition-delay: 0.12s;
+}
+
+.process .reveal:nth-child(4) {
+  transition-delay: 0.18s;
+}
+
+.terms .reveal:nth-child(2n) {
+  transition-delay: 0.06s;
+}
+
+.terms .reveal:nth-child(4n) {
+  transition-delay: 0.12s;
 }
 
 /* ---------- texture, art and motion ---------- */
@@ -1510,6 +1549,7 @@ body::after {
     ),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: calc(100% / 6) 100%, 100% 96px;
+  animation: gridDrift 28s ease-in-out infinite alternate;
   -webkit-mask-image: linear-gradient(
     180deg,
     #000 0%,
@@ -1673,11 +1713,12 @@ body::after {
 }
 
 .price-row {
-  transition: background 0.25s ease, padding-left 0.25s ease;
+  transition: background 0.25s ease, padding 0.25s ease, border-radius 0.25s ease;
 }
 
 .price-row:hover {
-  padding-left: 8px;
+  padding-inline: 10px;
+  border-radius: var(--r-sm);
 }
 
 .price-row .value {
@@ -1926,6 +1967,12 @@ body::after {
   }
 }
 
+@keyframes planGlow {
+  50% {
+    box-shadow: 0 34px 90px -58px rgba(255, 255, 255, 0.7);
+  }
+}
+
 @keyframes drift {
   from {
     transform: translate3d(0, 0, 0) rotate(-2deg);
@@ -1939,6 +1986,12 @@ body::after {
   50% {
     transform: scale(1.06);
     opacity: 0.7;
+  }
+}
+
+@keyframes gridDrift {
+  to {
+    background-position: 0 26px, 0 26px;
   }
 }
 
@@ -2119,11 +2172,8 @@ body::after {
     grid-template-columns: 1fr;
   }
 
-  .term:nth-child(odd),
-  .term:nth-child(even) {
-    padding-left: 0;
-    padding-right: 0;
-    border-left: 0;
+  .term {
+    padding: 20px;
   }
 }
 
@@ -2172,7 +2222,7 @@ body::after {
   }
 
   .step:hover {
-    padding-left: 0;
+    padding-inline: 0;
     background: transparent;
   }
 
@@ -2269,7 +2319,10 @@ body::after {
   .hero-star,
   .page-hero::after,
   .cta-art,
-  .brandband::before {
+  .brandband::before,
+  .plan--dark,
+  .hero::before,
+  .page-hero::before {
     animation: none;
   }
 
@@ -2322,6 +2375,10 @@ body::after {
   }
 
   .plan:hover,
+  .service:hover,
+  .stat:hover,
+  .term:hover,
+  .price-card:hover,
   .brand:hover img,
   .visual-band:hover img,
   .service:hover .idx,

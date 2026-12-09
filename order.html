@@ -440,12 +440,15 @@
           window.webnexOrderCard.save(
             window.webnexOrderCard.makePicture(current),
             window.webnexOrderCard.fileName(current),
-            function (ok) {
-              if (saveNote) {
-                saveNote.hidden = false;
-                saveNote.textContent = ok
-                  ? "Saved as " + window.webnexOrderCard.fileName(current) + ". It goes to your downloads folder."
-                  : "Your browser did not start the file. Press and hold the picture, then save it.";
+            function (ok, mode) {
+              if (!saveNote) return;
+              saveNote.hidden = false;
+              if (!ok) {
+                saveNote.textContent = "Your browser did not start the file. Press and hold the picture, then save it.";
+              } else if (mode === "share") {
+                saveNote.textContent = "Choose where to keep it in the menu. The file is " + window.webnexOrderCard.fileName(current) + ".";
+              } else {
+                saveNote.textContent = "Saved as " + window.webnexOrderCard.fileName(current) + ". Check your downloads folder.";
               }
             }
           );
@@ -488,12 +491,16 @@
         window.webnexOrderCard.save(
           window.webnexOrderCard.makePicture(order),
           window.webnexOrderCard.fileName(order),
-          function (ok) {
+          function (ok, mode) {
             if (saveNote) {
               saveNote.hidden = false;
-              saveNote.textContent = ok
-                ? "Saved as " + window.webnexOrderCard.fileName(order) + ". It goes to your downloads folder."
-                : "Your browser did not start the file. Use Save this file instead.";
+              if (!ok) {
+                saveNote.textContent = "Your browser did not start the file. Use Save this file instead.";
+              } else if (mode === "share") {
+                saveNote.textContent = "Choose where to keep it in the menu. The file is " + window.webnexOrderCard.fileName(order) + ".";
+              } else {
+                saveNote.textContent = "Saved as " + window.webnexOrderCard.fileName(order) + ". Check your downloads folder.";
+              }
             }
             window.setTimeout(function () {
               window.location.href = continueBtn.getAttribute("href");

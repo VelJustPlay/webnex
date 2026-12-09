@@ -213,11 +213,7 @@
       var order = parsed;
       var canvas = document.querySelector("[data-order-canvas]");
       var download = document.querySelector("[data-order-download]");
-      var painted = false;
-
       function paint() {
-        if (painted) return;
-        painted = true;
         card.draw(canvas, order);
         download.download = card.fileName(order);
 
@@ -247,11 +243,17 @@
         download.addEventListener("click", function (event) {
           if (!order) return;
           event.preventDefault();
-          card.save(card.makePicture(order), card.fileName(order), function (ok) {
+          card.save(card.makePicture(order), card.fileName(order), function (ok, mode) {
             download.textContent = ok ? "Saved. Save it again" : "Try again";
-            document.querySelector(".order-card-note").textContent = ok
-              ? "Saved as " + card.fileName(order) + ". It goes to your downloads folder."
-              : "Your browser did not start the file. Press and hold the picture, then save it.";
+
+            var note = document.querySelector(".order-card-note");
+            if (!ok) {
+              note.textContent = "Your browser did not start the file. Press and hold the picture, then save it.";
+            } else if (mode === "share") {
+              note.textContent = "Choose where to keep it in the menu. The file is " + card.fileName(order) + ".";
+            } else {
+              note.textContent = "Saved as " + card.fileName(order) + ". Check your downloads folder.";
+            }
           });
         });
       }

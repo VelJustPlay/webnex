@@ -152,7 +152,7 @@
   <script>
     (function () {
       var plans = {
-        onepage: { name: "OnePage", price: 20, meta: "1 page · €15–25" },
+        onepage: { name: "OnePage", price: 19.99, meta: "1 page" },
         starter: { name: "Starter", price: 149, meta: "1–3 pages" },
         business: { name: "Business", price: 249, meta: "4–6 pages" },
         premium: { name: "Premium", price: 399, meta: "7–10 pages" }
@@ -163,6 +163,13 @@
       if (!plan) return;
 
       var extras = (params.get("extras") || "").trim();
+
+      // Whole euros stay short. Cents show two digits.
+      function price(value) {
+        if (lib && lib.formatPrice) return lib.formatPrice(value);
+        var rounded = Math.round(Number(value) * 100) / 100;
+        return rounded % 1 === 0 ? String(rounded) : rounded.toFixed(2);
+      }
 
       // The shown total comes from the plan and the listed extras, never from the address bar.
       var lib = window.webnexOrderCard;
@@ -176,7 +183,7 @@
 
       var extrasNode = document.querySelector("[data-plan-extras]");
       if (extras) {
-        extrasNode.textContent = "Extras: " + extras + " — about €" + total + " in total.";
+        extrasNode.textContent = "Extras: " + extras + " — about €" + price(total) + " in total.";
         extrasNode.hidden = false;
       }
 
@@ -191,7 +198,7 @@
 
       var body = ["Package: " + plan.name + " (" + priceText + ")"];
       if (extras) body.push("Extras: " + extras);
-      body.push("Average total: €" + total);
+      body.push("Average total: €" + price(total));
       body.push("The price is negotiable.");
       if (wish) body.push("My wish: " + wish);
       body.push("");
@@ -207,7 +214,7 @@
       var mailLink = document.querySelector(".thanks-actions .btn");
       var mailHref =
         "mailto:webnex@gmail.com?subject=" +
-        encodeURIComponent("WebNex order – " + plan.name + " – €" + total) +
+        encodeURIComponent("WebNex order – " + plan.name + " – €" + price(total)) +
         "&body=" +
         encodeURIComponent(body.join("\n"));
       mailLink.href = mailHref;

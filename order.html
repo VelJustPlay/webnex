@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start an order — WebNex</title>
-  <meta name="description" content="Choose a WebNex package and start your order: OnePage €15–25, Starter €149, Business €249 or Premium €399. Average price, 50% upfront.">
+  <meta name="description" content="Choose a WebNex package and start your order: OnePage €19.99, Starter €149, Business €249 or Premium €399. Average price, 50% upfront.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <meta property="og:title" content="Start an order — WebNex">
@@ -183,7 +183,7 @@
               <h3>OnePage</h3>
               <span class="plan-pages">1 page</span>
             </div>
-            <p class="plan-price"><span class="cur">€</span>15–25</p>
+            <p class="plan-price"><span class="cur">€</span>19.99</p>
             <p class="plan-desc">A full one-page site for the lowest price. Our best deal.</p>
             <ul class="plan-list">
               <li>1 static page</li>
@@ -192,7 +192,7 @@
               <li>Small help to set the site up on GitHub</li>
             </ul>
             <p class="plan-out">Not included: more pages, more pictures, more links and updates. These cost extra. Send your logo, banner, colours and your idea. All of them are optional, and more detail gives a better site.</p>
-            <button class="btn btn--wide plan-pick" type="button" data-plan="onepage" data-name="OnePage" data-price="20" data-meta="1 page · €15–25" aria-pressed="false">Choose OnePage · €20</button>
+            <button class="btn btn--wide plan-pick" type="button" data-plan="onepage" data-name="OnePage" data-price="19.99" data-meta="1 page" data-note="fixed price" aria-pressed="false">Choose OnePage · €19.99</button>
           </article>
           <article class="plan reveal">
             <div class="plan-head">
@@ -354,11 +354,23 @@
         return items.reduce(function (sum, item) { return sum + item.price; }, 0);
       }
 
+      // Cents stay exact: €19.99 plus €25 is €44.99, never €44.9899999.
+      function round2(value) {
+        return Math.round(value * 100) / 100;
+      }
+
+      function price(value) {
+        if (window.webnexOrderCard && window.webnexOrderCard.formatPrice) {
+          return window.webnexOrderCard.formatPrice(value);
+        }
+        return String(round2(value));
+      }
+
       function update() {
         var items = readItems();
         var total = sumOf(items);
 
-        if (totalNode) totalNode.textContent = String(total);
+        if (totalNode) totalNode.textContent = price(total);
         if (linesNode) {
           linesNode.textContent = items.length
             ? items.map(function (item) { return item.label + " €" + item.price; }).join(" · ")
@@ -368,7 +380,7 @@
         // Every package button shows the full price, extras included.
         picks.forEach(function (button) {
           var planPrice = Number(button.getAttribute("data-price"));
-          button.textContent = "Choose " + button.getAttribute("data-name") + " · €" + (planPrice + total);
+          button.textContent = "Choose " + button.getAttribute("data-name") + " · €" + price(round2(planPrice + total));
         });
       }
 
@@ -387,7 +399,7 @@
 
         var items = readItems();
         var planPrice = Number(button.getAttribute("data-price"));
-        var total = planPrice + sumOf(items);
+        var total = round2(planPrice + sumOf(items));
         var next = nextPageFor(button, items, total);
 
         if (fallback) fallback.setAttribute("href", next);
@@ -402,6 +414,7 @@
           key: button.getAttribute("data-plan"),
           name: button.getAttribute("data-name"),
           meta: button.getAttribute("data-meta"),
+          note: button.getAttribute("data-note") || "average price",
           price: planPrice,
           extras: items,
           total: total,

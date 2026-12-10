@@ -4,7 +4,7 @@
   "use strict";
 
   var PLANS = {
-    onepage: { name: "OnePage", price: 20, meta: "1 page · €15–25" },
+    onepage: { name: "OnePage", price: 19.99, meta: "1 page", note: "fixed price" },
     starter: { name: "Starter", price: 149, meta: "1–3 pages" },
     business: { name: "Business", price: 249, meta: "4–6 pages" },
     premium: { name: "Premium", price: 399, meta: "7–10 pages" }
@@ -40,8 +40,14 @@
     ctx.closePath();
   }
 
+  // Whole euros stay short (€149). Cents always show two digits (€19.99).
+  function formatPrice(value) {
+    var rounded = Math.round(Number(value) * 100) / 100;
+    return rounded % 1 === 0 ? String(rounded) : rounded.toFixed(2);
+  }
+
   function money(value) {
-    return "\u20AC" + value;
+    return "\u20AC" + formatPrice(value);
   }
 
   function wrap(ctx, text, maxWidth) {
@@ -142,7 +148,7 @@
 
     ctx.fillStyle = MUTED;
     ctx.font = "400 24px " + FONT;
-    ctx.fillText("Serves one business \u00B7 " + data.meta + " \u00B7 average price", PAD, y);
+    ctx.fillText("Serves one business \u00B7 " + data.meta + " \u00B7 " + (data.note || "average price"), PAD, y);
     y += 28;
 
     ctx.strokeStyle = RULE;
@@ -370,12 +376,13 @@
     var total = 0;
 
     // The total is always the sum of the lines that the card prints.
-    total = plan.price + extras.reduce(function (sum, item) { return sum + item.price; }, 0);
+    total = Math.round((plan.price + extras.reduce(function (sum, item) { return sum + item.price; }, 0)) * 100) / 100;
 
     return {
       key: key,
       name: plan.name,
       meta: plan.meta,
+      note: plan.note || "average price",
       price: plan.price,
       extras: extras,
       total: total,
@@ -483,6 +490,7 @@
 
   window.webnexOrderCard = {
     plans: PLANS,
+    formatPrice: formatPrice,
     readOrder: readOrder,
     makeOrderId: makeOrderId,
     makePicture: makePicture,

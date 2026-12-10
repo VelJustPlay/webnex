@@ -3291,3 +3291,22 @@ h4 {
   line-height: 1.5;
   color: var(--muted);
 }
+
+/* ---------- "Starting at" in the price band ---------- */
+
+.gate-num--text {
+  align-items: baseline;
+  gap: 4px;
+}
+
+.gate-num--text .lead {
+  font-size: 0.44em;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-right: 2px;
+}
+
+.gate-num--text .cur {
+  margin-top: 0;
+  font-size: 0.5em;
+}

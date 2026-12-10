@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start an order — WebNex</title>
-  <meta name="description" content="Choose a WebNex package and start your order: Starter €149, Business €249 or Premium €399. Average price, 50% upfront.">
+  <meta name="description" content="Choose a WebNex package and start your order: OnePage €15–25, Starter €149, Business €249 or Premium €399. Average price, 50% upfront.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <meta property="og:title" content="Start an order — WebNex">
@@ -72,11 +72,27 @@
         <div class="section-head">
           <div class="reveal">
             <p class="eyebrow"><span class="num">01</span> Packages</p>
-            <h2 class="section-title">Three packages. One choice.</h2>
+            <h2 class="section-title">Four packages. One choice.</h2>
           </div>
           <p class="section-note reveal">Pick one package first. Then choose the extra services you want and watch the price change. Every price is negotiable.</p>
         </div>
-        <div class="plans">
+        <div class="plans plans--four">
+          <article class="plan reveal">
+            <div class="plan-head">
+              <h3>OnePage</h3>
+              <span class="plan-pages">1 page</span>
+            </div>
+            <p class="plan-price"><span class="cur">€</span>15–25</p>
+            <p class="plan-desc">One page, three links and up to ten pictures. The smallest start we offer.</p>
+            <ul class="plan-list">
+              <li>1 static page</li>
+              <li>3 link buttons</li>
+              <li>Picture gallery up to 10 pictures</li>
+              <li>Small help to set the site up on GitHub</li>
+            </ul>
+            <p class="plan-out">Not included: more pages, more pictures, more links and updates. Each of these costs extra. You send your logo, banner, colours and your idea. All of these are optional.</p>
+            <button class="btn btn--wide plan-pick" type="button" data-plan="onepage" data-name="OnePage" data-price="20" data-meta="1 page · average price" aria-pressed="false">Select OnePage</button>
+          </article>
           <article class="plan reveal">
             <div class="plan-head">
               <h3>Starter</h3>
@@ -185,13 +201,6 @@
               <input type="checkbox" data-extra data-price="5" data-label="Social media links">
               <span class="extra-box" aria-hidden="true"></span>
               <span class="extra-name">Social media links</span>
-              <span class="extra-dots"></span>
-              <span class="extra-price">€5</span>
-            </label>
-            <label class="extra">
-              <input type="checkbox" data-extra data-price="5" data-label="PDF / menu integration">
-              <span class="extra-box" aria-hidden="true"></span>
-              <span class="extra-name">PDF / menu integration</span>
               <span class="extra-dots"></span>
               <span class="extra-price">€5</span>
             </label>
@@ -305,7 +314,7 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=9"></script>
+  <script src="assets/order-card.js?v=10"></script>
   <script>
     (function () {
       var picks = Array.prototype.slice.call(document.querySelectorAll(".plan-pick"));

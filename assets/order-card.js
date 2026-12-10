@@ -4,6 +4,7 @@
   "use strict";
 
   var PLANS = {
+    onepage: { name: "OnePage", price: 15, meta: "1 page · average price" },
     starter: { name: "Starter", price: 149, meta: "1–3 pages" },
     business: { name: "Business", price: 249, meta: "4–6 pages" },
     premium: { name: "Premium", price: 399, meta: "7–10 pages" }
@@ -345,6 +346,7 @@
   function makeOrderId(planKey) {
     var d = new Date();
     var code = planKey.slice(0, 2).toUpperCase();
+    if (planKey === "onepage") code = "OP";
     return code + "-" + (d.getFullYear() % 100) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
   }
 

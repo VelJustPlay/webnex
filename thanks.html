@@ -37,7 +37,7 @@
         <a href="index.html#faq">FAQ</a>
         <a class="nav-panel-cta" href="order.html">Change your package</a>
       </nav>
-      <a class="btn btn--solid header-cta" href="mailto:webnex@gmail.com?subject=WebNex%20order">
+      <a class="btn btn--solid header-cta" href="mailto:webnex.web@proton.me?subject=WebNex%20order">
         Email us
         <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M9.5 2.5H3.4M9.5 2.5V8.6" stroke="currentColor" stroke-width="1.4"/></svg>
       </a>
@@ -69,7 +69,7 @@
             <p class="thanks-extras" data-plan-wish hidden></p>
           </div>
           <div class="thanks-actions">
-            <a class="btn btn--wide" href="mailto:webnex@gmail.com?subject=WebNex%20order">
+            <a class="btn btn--wide" href="mailto:webnex.web@proton.me?subject=WebNex%20order">
               Email us
               <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M9.5 2.5H3.4M9.5 2.5V8.6" stroke="currentColor" stroke-width="1.4"/></svg>
             </a>
@@ -134,7 +134,7 @@
         <div class="footer-col">
           <h3>Contact</h3>
           <ul>
-            <li><a href="mailto:webnex@gmail.com">webnex@gmail.com</a></li>
+            <li><a href="mailto:webnex.web@proton.me">webnex.web@proton.me</a></li>
             <li>Prices in EUR</li>
             <li>50% upfront, 50% before delivery</li>
           </ul>
@@ -213,7 +213,7 @@
 
       var mailLink = document.querySelector(".thanks-actions .btn");
       var mailHref =
-        "mailto:webnex@gmail.com?subject=" +
+        "mailto:webnex.web@proton.me?subject=" +
         encodeURIComponent("WebNex order – " + plan.name + " – €" + price(total)) +
         "&body=" +
         encodeURIComponent(body.join("\n"));
@@ -255,7 +255,7 @@
           paint();
         } catch (error) {
           var failed = document.querySelector(".order-card-note");
-          if (failed) failed.textContent = "The picture did not build in this browser. Write to webnex@gmail.com and we send it to you.";
+          if (failed) failed.textContent = "The picture did not build in this browser. Write to webnex.web@proton.me and we send it to you.";
           return;
         }
 

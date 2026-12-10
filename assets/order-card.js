@@ -10,7 +10,7 @@
     premium: { name: "Premium", price: 399, meta: "7–10 pages" }
   };
 
-  var EMAIL = "webnex@gmail.com";
+  var EMAIL = "webnex.web@proton.me";
   var W = 1080;
   var H = 1600;
   var PAD = 80;

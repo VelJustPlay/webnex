@@ -60,7 +60,7 @@
         <h1 class="page-title">Thank you for<br><em>choosing us.</em></h1>
         <div class="page-hero-foot">
           <p class="lede">Send us one email with the list below. We reply with the next steps and the price we agree together.</p>
-          <p class="currency">Your package<br>OnePage: paysafecard<br>Others: 50% / 50%</p>
+          <p class="currency">Bank transfer only<br>OnePage: full €7<br>Others: 50% / 50%</p>
         </div>
 
         <div class="thanks-card reveal">
@@ -199,7 +199,7 @@
       var noteNode = document.querySelector("[data-plan-note]");
       if (noteNode) {
         if (key === "onepage") {
-          noteNode.textContent = "OnePage is for one person or a small group of friends. It is not for a business, a firm, a shop or a restaurant. You pay the full €7 with paysafecard, and we wait 3 days before we start so you can change your mind.";
+          noteNode.textContent = "OnePage is for one person or a small group of friends. It is not for a business, a firm, a shop or a restaurant. You send the full €7 by bank transfer, and you have 3 days to send it and to change your mind.";
           noteNode.hidden = false;
         } else if (custom) {
           noteNode.textContent = "A custom order starts at €30. Each page and extra you add goes on top at its list price. If your order matches one of our packages, you pay the package price.";
@@ -228,7 +228,7 @@
       body.push("The price is negotiable.");
       body.push("");
       if (key === "onepage") {
-        body.push("Payment: I pay the full amount by paysafecard.");
+        body.push("Payment: I pay the full amount by bank transfer, inside 3 days.");
       } else {
         body.push("Payment: I pay 50% at the start and 50% before delivery by bank transfer.");
       }

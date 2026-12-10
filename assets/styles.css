@@ -3282,3 +3282,12 @@ h4 {
   border-color: var(--gold);
   color: #0a0a0a;
 }
+
+/* ---------- note under a counted extra ---------- */
+
+.extra-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}

@@ -94,19 +94,41 @@
                 <option value="5">5 · €125</option>
               </select>
             </label>
-            <label class="extra">
-              <input type="checkbox" data-extra data-price="15" data-label="Additional design section">
-              <span class="extra-box" aria-hidden="true"></span>
-              <span class="extra-name">Additional design section</span>
+            <label class="extra extra--select">
+              <span class="extra-name">Link buttons</span>
               <span class="extra-dots"></span>
-              <span class="extra-price">€15</span>
+              <select data-links data-price="5" aria-label="Number of link buttons">
+                <option value="0">None</option>
+                <option value="1">1 · €5</option>
+                <option value="2">2 · €10</option>
+                <option value="3">3 · €15</option>
+                <option value="4">4 · €20</option>
+                <option value="5">5 · €25</option>
+                <option value="6">6 · €30</option>
+                <option value="7">7 · €35</option>
+                <option value="8">8 · €40</option>
+                <option value="9">9 · €45</option>
+                <option value="10">10 · €50</option>
+              </select>
             </label>
-            <label class="extra">
-              <input type="checkbox" data-extra data-price="20" data-label="Image gallery">
-              <span class="extra-box" aria-hidden="true"></span>
-              <span class="extra-name">Image gallery</span>
+            <label class="extra extra--select">
+              <span class="extra-name">Images</span>
               <span class="extra-dots"></span>
-              <span class="extra-price">€20</span>
+              <select data-images data-price="2" aria-label="Number of images">
+                <option value="0">None</option>
+                <option value="1">1 · €2</option>
+                <option value="2">2 · €4</option>
+                <option value="3">3 · €6</option>
+                <option value="4">4 · €8</option>
+                <option value="5">5 · €10</option>
+                <option value="10">10 · €20</option>
+                <option value="15">15 · €30</option>
+                <option value="20">20 · €40</option>
+                <option value="25">25 · €50</option>
+                <option value="30">30 · €60</option>
+                <option value="35">35 · €70</option>
+                <option value="40">40 · €80</option>
+              </select>
             </label>
             <label class="extra">
               <input type="checkbox" data-extra data-price="5" data-label="Google Maps integration">
@@ -116,18 +138,11 @@
               <span class="extra-price">€5</span>
             </label>
             <label class="extra">
-              <input type="checkbox" data-extra data-price="5" data-label="Social media links">
-              <span class="extra-box" aria-hidden="true"></span>
-              <span class="extra-name">Social media links</span>
-              <span class="extra-dots"></span>
-              <span class="extra-price">€5</span>
-            </label>
-            <label class="extra">
-              <input type="checkbox" data-extra data-price="40" data-label="Priority delivery">
+              <input type="checkbox" data-extra data-price="7" data-label="Priority delivery">
               <span class="extra-box" aria-hidden="true"></span>
               <span class="extra-name">Priority delivery</span>
               <span class="extra-dots"></span>
-              <span class="extra-price">€30–50</span>
+              <span class="extra-price">€7</span>
             </label>
             <label class="extra">
               <input type="checkbox" data-extra data-price="30" data-label="Custom animation">
@@ -136,13 +151,17 @@
               <span class="extra-dots"></span>
               <span class="extra-price">€20–40</span>
             </label>
-            <label class="extra">
-              <input type="checkbox" data-extra data-price="55" data-label="Additional language">
-              <span class="extra-box" aria-hidden="true"></span>
-              <span class="extra-name">Additional language</span>
+            <label class="extra extra--select">
+              <span class="extra-name">Updates</span>
               <span class="extra-dots"></span>
-              <span class="extra-price">€40–70</span>
+              <select data-updates aria-label="Number of updates">
+                <option value="0">None</option>
+                <option value="1" data-price="5">1 update · €5</option>
+                <option value="2" data-price="8">2 updates · €8</option>
+                <option value="3" data-price="12">3 updates · €12</option>
+              </select>
             </label>
+            <p class="extra-note">Updates are not part of the OnePage package.</p>
 
             <div class="wish">
               <label class="wish-label" for="wish-text">Anything else you want</label>
@@ -188,7 +207,7 @@
             <ul class="plan-list">
               <li>1 static page</li>
               <li>3 link buttons</li>
-              <li>Picture gallery up to 10 pictures</li>
+              <li>Up to 10 pictures</li>
               <li>Small help to set the site up on GitHub</li>
             </ul>
             <p class="plan-out">Not included: more pages, more pictures, more links and updates. These cost extra. Send your logo, banner, colours and your idea. All of them are optional, and more detail gives a better site.</p>
@@ -316,6 +335,9 @@
       var picks = Array.prototype.slice.call(document.querySelectorAll(".plan-pick"));
       var extras = Array.prototype.slice.call(document.querySelectorAll("[data-extra]"));
       var pageSelect = document.querySelector("[data-qty]");
+      var linksSelect = document.querySelector("[data-links]");
+      var imagesSelect = document.querySelector("[data-images]");
+      var updatesSelect = document.querySelector("[data-updates]");
       var totalNode = document.querySelector("[data-total]");
       var linesNode = document.querySelector("[data-breakdown]");
       var saveNote = document.querySelector("[data-save-note]");
@@ -327,17 +349,24 @@
         return wish ? wish.value.trim() : "";
       }
 
-      // The extras that are ticked now, with their prices.
-      function readItems() {
-        var items = [];
-        var pages = pageSelect ? Number(pageSelect.value) : 0;
+      // A counted extra, for example "3 pages" at 25 each.
+      function counted(items, select, one, many) {
+        if (!select) return;
+        var count = Number(select.value);
+        if (!count) return;
+        items.push({
+          label: count + " " + (count === 1 ? one : many),
+          price: count * Number(select.getAttribute("data-price"))
+        });
+      }
 
-        if (pages > 0) {
-          items.push({
-            label: pages + (pages === 1 ? " page" : " pages"),
-            price: pages * Number(pageSelect.getAttribute("data-price"))
-          });
-        }
+      // The extras that are picked now, with their prices.
+      // The OnePage package never carries updates.
+      function readItems(planKey) {
+        var items = [];
+        counted(items, pageSelect, "page", "pages");
+        counted(items, linksSelect, "link button", "link buttons");
+        counted(items, imagesSelect, "image", "images");
 
         extras.forEach(function (box) {
           if (!box.checked) return;
@@ -346,6 +375,17 @@
             price: Number(box.getAttribute("data-price"))
           });
         });
+
+        if (updatesSelect && planKey !== "onepage") {
+          var count = Number(updatesSelect.value);
+          if (count > 0) {
+            var option = updatesSelect.options[updatesSelect.selectedIndex];
+            items.push({
+              label: count + (count === 1 ? " update" : " updates"),
+              price: Number(option.getAttribute("data-price"))
+            });
+          }
+        }
 
         return items;
       }
@@ -380,7 +420,8 @@
         // Every package button shows the full price, extras included.
         picks.forEach(function (button) {
           var planPrice = Number(button.getAttribute("data-price"));
-          button.textContent = "Choose " + button.getAttribute("data-name") + " · €" + price(round2(planPrice + total));
+          var own = readItems(button.getAttribute("data-plan"));
+          button.textContent = "Choose " + button.getAttribute("data-name") + " · €" + price(round2(planPrice + sumOf(own)));
         });
       }
 
@@ -397,7 +438,7 @@
       function go(button) {
         if (busy) return;
 
-        var items = readItems();
+        var items = readItems(button.getAttribute("data-plan"));
         var planPrice = Number(button.getAttribute("data-price"));
         var total = round2(planPrice + sumOf(items));
         var next = nextPageFor(button, items, total);
@@ -475,6 +516,9 @@
       });
 
       if (pageSelect) pageSelect.addEventListener("change", update);
+      if (linksSelect) linksSelect.addEventListener("change", update);
+      if (imagesSelect) imagesSelect.addEventListener("change", update);
+      if (updatesSelect) updatesSelect.addEventListener("change", update);
 
       var wish = document.querySelector("[data-wish]");
       if (wish) {

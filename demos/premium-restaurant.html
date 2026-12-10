@@ -10,69 +10,199 @@
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="demo.css">
   <style>
-    /* Layout: a sticky menu rail on the left, the content on the right, a booking strip at the end. */
-    .demo-head { border-bottom: 0; }
-    .layout {
+    /* Warm split screen: a wine-red panel on the left, the menu on cream paper on the right. */
+    body {
+      --bg: #f7efe6;
+      --fg: #2a1216;
+      --muted: #7d5f5a;
+      --line: rgba(42, 18, 22, 0.16);
+      --card: #fffaf4;
+      --accent: #a33a2b;
+      --accent-ink: #fff6ee;
+      --radius: 4px;
+      --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --font-head: Georgia, "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    .split {
       display: grid;
-      grid-template-columns: 186px minmax(0, 1fr);
-      gap: clamp(24px, 4vw, 56px);
-      border-top: 1px solid var(--line);
-      padding-top: 30px;
+      grid-template-columns: 322px minmax(0, 1fr);
+      align-items: start;
     }
-    .rail { position: sticky; top: 60px; align-self: start; display: grid; gap: 2px; }
-    .rail p {
-      margin: 0 0 10px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
+
+    /* left panel */
+    .panel {
+      position: sticky;
+      top: 43px;
+      height: calc(100vh - 43px);
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      padding: 36px 30px 30px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      overflow-y: auto;
     }
-    .rail a {
-      padding: 7px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
+    .panel .brand {
+      font-family: var(--font-head);
+      font-size: 25px;
+      font-style: italic;
+      line-height: 1.15;
       text-decoration: none;
-      color: var(--muted);
+      color: var(--accent-ink);
     }
-    .rail a:hover { color: var(--ink); }
-    .rail-note { margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .panel .brand small {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-style: normal;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+    .panel nav { display: grid; gap: 0; }
+    .panel nav a {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 246, 238, 0.22);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 14.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel nav a span { font-family: var(--font-mono); font-size: 10px; opacity: 0.6; }
+    .panel nav a:hover { padding-left: 5px; }
+    .panel .hours { font-size: 13px; line-height: 1.7; opacity: 0.86; margin: 0; }
+    .panel .hours strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .panel .white-btn {
+      margin-top: auto;
+      display: inline-flex;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .panel .white-btn:hover { background: #fff; }
+
+    /* right content */
+    .content {
+      padding: 0 clamp(20px, 5vw, 64px) 56px;
+      max-width: 980px;
+    }
+    .content .demo-sec { padding: 46px 0; border-bottom: 1px solid var(--line); }
+    .content .demo-sec:first-child { border-bottom: 1px solid var(--line); }
+    .content .demo-sec:last-of-type { border-bottom: 0; }
+    .content .demo-sec h2 {
+      font-family: var(--font-head);
+      font-weight: 400;
+      font-size: clamp(26px, 3.6vw, 38px);
+      letter-spacing: -0.02em;
+    }
     .content h1 {
       margin: 0 0 18px;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-head);
       font-weight: 400;
-      font-size: clamp(38px, 6vw, 74px);
+      font-size: clamp(40px, 6.6vw, 82px);
       line-height: 0.95;
       letter-spacing: -0.035em;
     }
-    .content h1 em { font-style: italic; }
-    .content .demo-sec { padding: 40px 0; }
-    .content .demo-sec h2 { font-size: clamp(22px, 3vw, 30px); }
-    .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 44px; }
+    .content h1 em { font-style: italic; color: var(--accent); }
+    .content .demo-lede { font-size: 17px; }
+    .demo-kicker { color: var(--accent); }
+
+    /* menu with dotted leaders */
+    .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 10px; }
+    .menu ul { list-style: none; margin: 0; padding: 0; }
+    .menu li { display: flex; align-items: baseline; gap: 8px; padding: 11px 0; font-size: 15px; }
+    .menu li .dish { font-family: var(--font-head); }
+    .menu li .note { display: block; font-family: var(--font-body); font-size: 12px; color: var(--muted); font-style: normal; }
+    .menu li .dots { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-3px); }
+    .menu li .price { font-family: var(--font-mono); font-size: 13.5px; color: var(--accent); }
+
+    /* gallery */
+    .gallery { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+    .gallery .tall { grid-row: span 2; min-height: 260px; }
+    .gallery .demo-block { min-height: 124px; border-radius: 3px; }
+
+    /* booking strip */
     .booking {
+      margin-top: 26px;
+      padding: 26px clamp(20px, 3vw, 32px);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: 4px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-top: 34px;
-      padding: 24px 26px;
-      border: 1px solid var(--ink);
-      border-radius: var(--radius);
-      background: #fff;
     }
-    .booking p { margin: 0; font-size: 15px; }
-    .booking strong { display: block; font-size: 18px; letter-spacing: -0.01em; }
-    @media (max-width: 780px) {
-      .layout { grid-template-columns: 1fr; }
-      .rail { position: static; display: flex; flex-wrap: wrap; gap: 8px 18px; }
-      .rail p, .rail-note { display: none; }
-      .rail a { border-bottom: 0; text-decoration: underline; }
-      .menu-cols { grid-template-columns: 1fr; }
+    .booking p { margin: 0; font-size: 14px; }
+    .booking strong {
+      display: block;
+      font-family: var(--font-head);
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .booking .btn-light {
+      display: inline-flex;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* facts row */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 8px; }
+    .facts div { border-top: 1px solid var(--line); padding-top: 10px; }
+    .facts span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .facts strong { font-family: var(--font-head); font-weight: 400; font-size: 18px; }
+
+    .demo-note { margin-top: 22px; }
+
+    @media (max-width: 860px) {
+      .split { grid-template-columns: 1fr; }
+      .panel {
+        position: static;
+        height: auto;
+        overflow: visible;
+        border-radius: 0 0 18px 18px;
+        gap: 18px;
+        padding: 26px 22px;
+      }
+      .panel nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+      .panel .white-btn { width: 100%; }
+      .content { padding-top: 8px; }
+      .menu { grid-template-columns: 1fr; gap: 0; }
+      .gallery { grid-template-columns: 1fr; }
+      .gallery .tall { grid-row: auto; min-height: 200px; }
     }
   </style>
 </head>
-<body class="theme-serif">
+<body>
   <div class="demo-bar">
     <strong>WebNex demo</strong>
     <span>Premium &middot; &euro;399 &middot; 8 pages</span>
@@ -83,103 +213,132 @@
     </div>
   </div>
 
-  <div class="demo-site">
-    <header class="demo-head">
-      <a class="demo-brand" href="#top"><span class="demo-mark">M</span> Zur alten M&uuml;hle</a>
-      <a class="demo-btn" href="#reservation">Book a table</a>
-    </header>
-
-    <div class="layout">
-      <nav class="rail" aria-label="Demo sections">
-        <p>On this page</p>
-        <a href="#menu">Menu</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#about">About</a>
-        <a href="#hours">Hours</a>
-        <a href="#map">Map</a>
-        <a href="#reservation">Reservation</a>
-        <p class="rail-note">The garden is open from April to October. Dogs are welcome.</p>
+  <div class="split">
+    <aside class="panel" id="top">
+      <a class="brand" href="#top">
+        Zur alten M&uuml;hle
+        <small>Kitchen and garden &middot; since 1978</small>
+      </a>
+      <nav aria-label="Demo sections">
+        <a href="#menu">Menu <span>01</span></a>
+        <a href="#gallery">Gallery <span>02</span></a>
+        <a href="#about">About <span>03</span></a>
+        <a href="#hours">Hours <span>04</span></a>
+        <a href="#map">Map <span>05</span></a>
+        <a href="#reservation">Reservation <span>06</span></a>
       </nav>
+      <p class="hours">
+        <strong>This week</strong>
+        Tuesday to Friday 17:00 &ndash; 23:00<br>
+        Saturday 12:00 &ndash; 23:00<br>
+        Sunday and Monday closed
+      </p>
+      <a class="white-btn" href="#reservation">Book a table</a>
+    </aside>
 
-      <main class="content" id="top">
-        <section class="demo-sec" id="hero">
-          <p class="demo-kicker">Kitchen and garden &middot; since 1978</p>
-          <h1>Seasonal food.<br><em>A long table.</em></h1>
-          <p class="demo-lede">A small kitchen with a weekly menu, bread from the oven next door, and a garden that is open from April to October.</p>
-          <div class="demo-actions">
-            <a class="demo-btn" href="#reservation">Book a table</a>
-            <a class="demo-btn demo-btn--ghost" href="#menu">Read the menu</a>
-          </div>
-        </section>
+    <main class="content">
+      <section class="demo-sec">
+        <p class="demo-kicker">Seasonal kitchen &middot; Freiburg</p>
+        <h1>Seasonal food.<br><em>A long table.</em></h1>
+        <p class="demo-lede">A small kitchen with a weekly menu, bread from the oven next door, and a garden that opens in April.</p>
+        <div class="demo-actions">
+          <a class="demo-btn" href="#reservation">Book a table</a>
+          <a class="demo-btn demo-btn--ghost" href="#menu">Read the menu</a>
+        </div>
+      </section>
 
-        <section class="demo-sec" id="menu">
-          <h2>This week</h2>
-          <div class="menu-cols">
-            <ul class="demo-list">
-              <li><span>Pumpkin soup, roasted seeds</span><span>&euro;9</span></li>
-              <li><span>Trout, potatoes, brown butter</span><span>&euro;24</span></li>
-            </ul>
-            <ul class="demo-list">
-              <li><span>Mushroom ragout, polenta</span><span>&euro;19</span></li>
-              <li><span>Pear, almond, cream</span><span>&euro;8</span></li>
-            </ul>
-          </div>
-          <p class="demo-note">The menu page is updated by us. Three updates come with Premium.</p>
-        </section>
-
-        <section class="demo-sec" id="gallery">
-          <h2>Inside and outside</h2>
-          <div class="demo-grid">
-            <div class="demo-block">Dining room</div>
-            <div class="demo-block">Garden</div>
-            <div class="demo-block">Kitchen</div>
-          </div>
-        </section>
-
-        <section class="demo-sec" id="about">
-          <h2>About us</h2>
-          <p class="demo-lede">Two families, one kitchen. The menu changes with the market, and the wine list stays short on purpose.</p>
-        </section>
-
-        <section class="demo-sec" id="hours">
-          <h2>Hours</h2>
-          <ul class="demo-list">
-            <li><span>Tuesday to Friday</span><span>17:00 &ndash; 23:00</span></li>
-            <li><span>Saturday</span><span>12:00 &ndash; 23:00</span></li>
-            <li><span>Sunday and Monday</span><span>Closed</span></li>
+      <section class="demo-sec" id="menu">
+        <h2>This week</h2>
+        <div class="menu">
+          <ul>
+            <li>
+              <span><span class="dish">Pumpkin soup</span><span class="note">roasted seeds, brown butter</span></span>
+              <span class="dots"></span><span class="price">&euro;9</span>
+            </li>
+            <li>
+              <span><span class="dish">Trout</span><span class="note">potatoes, lemon, herbs</span></span>
+              <span class="dots"></span><span class="price">&euro;24</span>
+            </li>
+            <li>
+              <span><span class="dish">Pear and almond</span><span class="note">cream, warm sugar</span></span>
+              <span class="dots"></span><span class="price">&euro;8</span>
+            </li>
           </ul>
-        </section>
+          <ul>
+            <li>
+              <span><span class="dish">Mushroom ragout</span><span class="note">soft polenta, thyme</span></span>
+              <span class="dots"></span><span class="price">&euro;19</span>
+            </li>
+            <li>
+              <span><span class="dish">Bread and butter</span><span class="note">from the oven next door</span></span>
+              <span class="dots"></span><span class="price">&euro;4</span>
+            </li>
+            <li>
+              <span><span class="dish">Cheese from the region</span><span class="note">quince, walnuts</span></span>
+              <span class="dots"></span><span class="price">&euro;11</span>
+            </li>
+          </ul>
+        </div>
+        <p class="demo-note">The menu page is updated by us. Three updates come with Premium.</p>
+      </section>
 
-        <section class="demo-sec" id="map">
-          <h2>Find us</h2>
-          <div class="demo-block">Google Maps &middot; M&uuml;hlenweg 5, 79098 Freiburg</div>
-        </section>
+      <section class="demo-sec" id="gallery">
+        <h2>Inside and outside</h2>
+        <div class="gallery">
+          <div class="demo-block tall">Dining room</div>
+          <div class="demo-block">Garden</div>
+          <div class="demo-block">Kitchen</div>
+        </div>
+      </section>
 
-        <section class="demo-sec" id="reservation">
-          <h2>Book a table</h2>
-          <div class="demo-grid">
-            <div class="demo-card">
-              <h3>Phone</h3>
-              <p>0761 000 000</p>
-            </div>
-            <div class="demo-card">
-              <h3>Email</h3>
-              <p>tisch@muehle.example</p>
-            </div>
+      <section class="demo-sec" id="about">
+        <h2>About us</h2>
+        <p style="color: var(--muted); margin: 0 0 22px;">Two families, one kitchen. The menu follows the market, and the wine list stays short on purpose. The tables are old, the chairs do not match, and nobody minds.</p>
+        <div class="facts">
+          <div><span>Open since</span><strong>1978</strong></div>
+          <div><span>Seats</span><strong>48 inside, 30 outside</strong></div>
+          <div><span>Kitchen</span><strong>Two cooks, one oven</strong></div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="hours">
+        <h2>Hours</h2>
+        <ul class="demo-list">
+          <li><span>Tuesday to Friday</span><span>17:00 &ndash; 23:00</span></li>
+          <li><span>Saturday</span><span>12:00 &ndash; 23:00</span></li>
+          <li><span>Sunday and Monday</span><span>Closed</span></li>
+        </ul>
+      </section>
+
+      <section class="demo-sec" id="map">
+        <h2>Find us</h2>
+        <div class="demo-block">Google Maps &middot; M&uuml;hlenweg 5, 79098 Freiburg</div>
+      </section>
+
+      <section class="demo-sec" id="reservation">
+        <h2>Book a table</h2>
+        <div class="demo-grid">
+          <div class="demo-card">
+            <h3>Phone</h3>
+            <p>0761 000 000</p>
           </div>
-          <div class="booking">
-            <p><strong>Saturday is often full.</strong>Call before noon, or write us and we keep a table for you.</p>
-            <a class="demo-btn" href="#reservation">Call the kitchen</a>
+          <div class="demo-card">
+            <h3>Email</h3>
+            <p>tisch@muehle.example</p>
           </div>
-          <p class="demo-note">Premium has 8 pages, 10 link buttons, 40 pictures, a map, an animation and 3 updates inside the price.</p>
-        </section>
+        </div>
+        <div class="booking">
+          <p><strong>Saturday is often full.</strong>Call before noon, or write to us and we keep a table for you.</p>
+          <a class="btn-light" href="#reservation">Call the kitchen</a>
+        </div>
+        <p class="demo-note">Premium has 8 pages, 10 link buttons, 40 pictures, a map, an animation and 3 updates inside the price.</p>
+      </section>
 
-        <footer class="demo-foot">
-          <span>Zur alten M&uuml;hle &mdash; demo site by WebNex</span>
-          <span>Premium, &euro;399</span>
-        </footer>
-      </main>
-    </div>
+      <footer class="demo-foot">
+        <span>Zur alten M&uuml;hle &mdash; demo site by WebNex</span>
+        <span>Premium, &euro;399</span>
+      </footer>
+    </main>
   </div>
 </body>
 </html>

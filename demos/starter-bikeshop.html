@@ -3,92 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demo — Radwerk (Starter) | WebNex</title>
-  <meta name="description" content="WebNex demo site for a bicycle repair shop. Starter package, €149, four pages with services, prices and contact.">
+  <title>Demo — Kette &amp; Speiche bike repair (Starter) | WebNex</title>
+  <meta name="description" content="WebNex demo: a bicycle repair shop website with a sticky side rail and an orange accent. Starter package, €149, four pages.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="demo.css">
   <style>
-    /* Layout: a sticky left rail with the brand, the links and the hours, and the content on the right. */
-    .shop { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(26px, 4vw, 56px); align-items: start; }
+    body {
+      --bg: #f2f4f0;
+      --fg: #10161a;
+      --muted: #5f6a70;
+      --line: rgba(16, 22, 26, 0.14);
+      --card: #ffffff;
+      --accent: #e8542a;
+      --accent-ink: #ffffff;
+      --radius: 10px;
+      --font-body: "Archivo", sans-serif;
+      --font-head: "Archivo", sans-serif;
+    }
 
-    .shop-rail {
-      position: sticky;
-      top: 74px;
+    .bike-shell {
       display: grid;
-      gap: 22px;
-      padding: 26px 0 0;
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+      align-items: start;
+    }
+
+    /* left rail */
+    .bike-rail {
+      position: sticky;
+      top: 72px;
       align-self: start;
+      padding: 28px 22px 24px;
+      border-right: 1px solid var(--line);
+      min-height: 460px;
     }
-    .shop-rail .demo-brand { font-size: 20px; }
-    .shop-rail nav { display: grid; gap: 10px; }
-    .shop-rail nav a {
+    .bike-rail::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 28px;
+      width: 4px;
+      height: 84px;
+      background: var(--accent);
+    }
+    .bike-brand {
       display: flex;
-      justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       text-decoration: none;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 30px;
     }
-    .shop-rail nav a span {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: rgba(255, 255, 255, 0.4);
-    }
-    .shop-hours {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11.5px;
-      line-height: 1.9;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.55);
-    }
-    .shop-hours b { display: block; color: #fff; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 10px; margin-bottom: 4px; }
-    .shop-rail .demo-btn { background: #fff; color: var(--ink); border-color: #fff; justify-content: center; }
-
-    .shop-main { padding: 44px 0 64px; }
-    .shop-main .demo-hero {
-      padding: 0 0 48px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .shop-main .demo-hero h1 { font-size: clamp(38px, 6vw, 74px); max-width: 14ch; }
-    .shop-main .demo-sec { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
-    .shop-main .demo-sec:last-of-type { border-bottom: 0; }
-
-    /* wide photo slot where the workshop picture sits */
-    .shop-photo {
-      min-height: 200px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background:
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 10px),
-        #151515;
+    .bike-brand span {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
       display: grid;
       place-items: center;
-      margin-top: 26px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.45);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .bike-nav { display: grid; gap: 2px; margin-bottom: 30px; }
+    .bike-nav a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 0;
+      text-decoration: none;
+      font-size: 15px;
+      border-bottom: 1px solid var(--line);
+      color: var(--fg);
+    }
+    .bike-nav a:hover { color: var(--accent); }
+    .bike-nav em {
+      font-family: var(--font-mono);
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .bike-hours {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .bike-hours b { display: block; color: var(--fg); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; font-size: 10px; margin-bottom: 6px; }
+    .bike-rail .demo-btn { width: 100%; justify-content: center; }
+
+    /* content */
+    .bike-main { min-width: 0; padding-top: 4px; }
+    .bike-hero { padding: clamp(40px, 6vw, 76px) 0 clamp(32px, 4vw, 52px); border-bottom: 1px solid var(--line); }
+    .bike-hero h1 {
+      margin: 0 0 20px;
+      font-size: clamp(44px, 7.6vw, 92px);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      font-weight: 800;
+    }
+    .bike-hero h1 em { font-style: normal; color: var(--accent); }
+    .bike-hero .demo-lede { max-width: 44ch; }
+    .bike-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .bike-stats li { font-size: 14px; color: var(--muted); }
+    .bike-stats b {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: var(--fg);
+      letter-spacing: -0.02em;
     }
 
-    @media (max-width: 780px) {
-      .shop { grid-template-columns: 1fr; gap: 0; }
-      .shop-rail { position: static; padding: 12px 0 0; }
-      .shop-rail nav { grid-auto-flow: column; justify-content: start; gap: 18px; }
-      .shop-rail nav a { border-bottom: 0; padding-bottom: 0; }
-      .shop-rail nav a span { display: none; }
-      .shop-hours { display: none; }
-      .shop-rail .demo-btn { justify-self: start; }
-      .shop-main { padding-top: 26px; }
+    .bike-sec { padding: clamp(36px, 5vw, 60px) 0; border-bottom: 1px solid var(--line); }
+    .bike-sec h2 {
+      margin: 0 0 20px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      letter-spacing: -0.035em;
+    }
+    .bike-sec-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .bike-shot {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        repeating-linear-gradient(135deg, rgba(232, 84, 42, 0.14) 0 3px, transparent 3px 12px),
+        #fff;
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+    .bike-shot::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, transparent 50%, var(--accent) 50%);
+      opacity: 0.9;
+    }
+    .bike-shot span { position: relative; z-index: 1; padding: 0 24px; text-align: center; }
+
+    .bike-rows { list-style: none; margin: 0; padding: 0; }
+    .bike-rows li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .bike-rows h3 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+    .bike-rows p { margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 46ch; }
+    .bike-rows b {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .bike-contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-top: 26px;
+    }
+    .bike-contact h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; }
+    .bike-contact p { margin: 0; font-size: 14px; color: var(--muted); }
+    .bike-note { margin-top: 22px; }
+
+    @media (max-width: 800px) {
+      .bike-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .bike-rail {
+        position: static;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 22px 0;
+        min-height: 0;
+      }
+      .bike-rail::before { display: none; }
+      .bike-nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 0; }
+      .bike-nav a { border-bottom: 0; padding: 0; }
+      .bike-hours, .bike-rail .demo-btn { display: none; }
+      .bike-contact { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
-<body class="theme-invert">
+<body>
   <div class="demo-bar">
     <strong>WebNex demo</strong>
     <span>Starter &middot; &euro;149 &middot; 4 pages</span>
@@ -99,87 +237,96 @@
     </div>
   </div>
 
-  <div class="demo-site">
-    <div class="shop">
-      <aside class="shop-rail">
-        <a class="demo-brand" href="#top"><span class="demo-mark">R</span> Radwerk</a>
-        <nav aria-label="Demo sections">
-          <a href="#services">Repairs <span>01</span></a>
-          <a href="#prices">Prices <span>02</span></a>
-          <a href="#contact">Contact <span>03</span></a>
-        </nav>
-        <div class="shop-hours">
-          <b>Workshop</b>
-          Mon to Fri<br>08:00 &ndash; 18:00<br>Saturday<br>10:00 &ndash; 14:00
+  <div class="bike-shell">
+    <aside class="bike-rail">
+      <a class="bike-brand" href="#top"><span>K</span> Kette &amp; Speiche</a>
+      <nav class="bike-nav" aria-label="Demo sections">
+        <a href="#repairs"><em>01</em> Repairs</a>
+        <a href="#prices"><em>02</em> Prices</a>
+        <a href="#visit"><em>03</em> Visit</a>
+      </nav>
+      <p class="bike-hours">
+        <b>Workshop</b>
+        Mon&ndash;Fri 08&ndash;18<br>
+        Sat 09&ndash;13
+      </p>
+      <a class="demo-btn" href="#visit">Bring your bike</a>
+    </aside>
+
+    <main class="bike-main" id="top">
+      <section class="bike-hero">
+        <p class="bike-sec-label">Bike repair &middot; since 2011</p>
+        <h1>Back on<br><em>the road.</em></h1>
+        <p class="demo-lede">Gears, brakes, wheels and the small noises you cannot name. We fix bikes, not only sell them.</p>
+        <div class="demo-actions">
+          <a class="demo-btn" href="#prices">What a repair costs</a>
+          <a class="demo-btn demo-btn--ghost" href="#visit">Opening hours</a>
         </div>
-        <a class="demo-btn" href="#contact">Bring your bike</a>
-      </aside>
+        <ul class="bike-stats">
+          <li><b>2 days</b> usual repair time</li>
+          <li><b>14</b> years on this street</li>
+          <li><b>4,000+</b> bikes repaired</li>
+        </ul>
+      </section>
 
-      <main class="shop-main" id="top">
-        <section class="demo-hero">
-          <p class="demo-kicker">Bike repair &middot; workshop since 2011</p>
-          <h1>Back on<br><em>the road.</em></h1>
-          <p class="demo-lede">Brakes, gears, tyres and full service. Most repairs are done the same day, and we call you before we start.</p>
+      <section class="bike-sec" id="repairs">
+        <p class="bike-sec-label">01 / Repairs</p>
+        <h2>What we fix.</h2>
+        <ul class="bike-rows">
+          <li>
+            <div><h3>Gears and shifting</h3><p>Cables, derailleur, chain wear. The bike shifts clean again.</p></div>
+            <b>&euro;35</b>
+          </li>
+          <li>
+            <div><h3>Brakes</h3><p>New pads, cable tension, a test ride on the yard.</p></div>
+            <b>&euro;29</b>
+          </li>
+          <li>
+            <div><h3>Wheel trueing</h3><p>Spokes, rim and hub. Small wobbles go away.</p></div>
+            <b>&euro;24</b>
+          </li>
+          <li>
+            <div><h3>Full service</h3><p>The whole bike, cleaned and checked, ready for the season.</p></div>
+            <b>&euro;89</b>
+          </li>
+        </ul>
+        <div class="bike-shot" role="img" aria-label="Placeholder for a photo of the workshop">
+          <span>Workshop photo goes here</span>
+        </div>
+      </section>
+
+      <section class="bike-sec" id="prices">
+        <p class="bike-sec-label">02 / Prices</p>
+        <h2>No surprise on the bill.</h2>
+        <ul class="demo-list">
+          <li><span>Look at the bike, first check</span><span>free</span></li>
+          <li><span>Hour of work</span><span>&euro;60</span></li>
+          <li><span>New inner tube</span><span>&euro;9</span></li>
+          <li><span>Parts</span><span>at cost</span></li>
+        </ul>
+        <p class="demo-note bike-note">Starter demo. The real Starter package has 4 pages, 3 link buttons, up to 10 pictures and 1 update inside the price.</p>
+      </section>
+
+      <section class="bike-sec" id="visit">
+        <p class="bike-sec-label">03 / Visit</p>
+        <h2>Drop it off, pick it up.</h2>
+        <div class="bike-contact">
+          <div>
+            <h3>Kette &amp; Speiche, Hofweg 12</h3>
+            <p>04109 Leipzig &middot; in the yard behind the bakery<br>Mon&ndash;Fri 08:00&ndash;18:00, Sat 09:00&ndash;13:00</p>
+          </div>
           <div class="demo-actions">
-            <a class="demo-btn" href="#prices">Repair prices</a>
-            <a class="demo-btn demo-btn--ghost" href="#contact">Opening hours</a>
+            <a class="demo-btn" href="#top">Call us</a>
+            <a class="demo-btn demo-btn--ghost" href="#top">Write to us</a>
           </div>
-          <div class="shop-photo" role="img" aria-label="Placeholder for a workshop photo">Photo of the workshop</div>
-        </section>
+        </div>
+      </section>
 
-        <section class="demo-sec" id="services">
-          <h2>What we fix</h2>
-          <div class="demo-grid">
-            <div class="demo-card">
-              <h3>Brakes and gears</h3>
-              <p>Cables, pads and adjustment, tested on the stand.</p>
-            </div>
-            <div class="demo-card">
-              <h3>Tyres and tubes</h3>
-              <p>New tube, new tyre or a puncture patch while you wait.</p>
-            </div>
-            <div class="demo-card">
-              <h3>Full service</h3>
-              <p>The whole bike in pieces, cleaned, greased and set up.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="demo-sec" id="prices">
-          <h2>Prices</h2>
-          <ul class="demo-list">
-            <li><span>Puncture repair</span><span>&euro;12</span></li>
-            <li><span>Brake service</span><span>&euro;35</span></li>
-            <li><span>Gear service</span><span>&euro;39</span></li>
-            <li><span>Full service</span><span>&euro;89</span></li>
-          </ul>
-        </section>
-
-        <section class="demo-sec" id="contact">
-          <h2>Find the workshop</h2>
-          <p class="demo-note">Starter has 4 pages, 3 link buttons, 10 pictures and 1 update inside the price. This demo shows three of those pages as one scroll.</p>
-          <div class="demo-grid">
-            <div class="demo-card">
-              <h3>Address</h3>
-              <p>Werkstra&szlig;e 22, 04103 Leipzig</p>
-            </div>
-            <div class="demo-card">
-              <h3>Call</h3>
-              <p>0341 000 000</p>
-            </div>
-            <div class="demo-card">
-              <h3>Hours</h3>
-              <p>Mon to Fri, 08:00 &ndash; 18:00</p>
-            </div>
-          </div>
-        </section>
-
-        <footer class="demo-foot">
-          <span>Radwerk &mdash; demo site by WebNex</span>
-          <span>Starter, &euro;149</span>
-        </footer>
-      </main>
-    </div>
+      <footer class="demo-foot">
+        <span>Kette &amp; Speiche &mdash; demo site by WebNex</span>
+        <span>Starter &middot; &euro;149 &middot; 4 pages</span>
+      </footer>
+    </main>
   </div>
 </body>
 </html>

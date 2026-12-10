@@ -1,11 +1,36 @@
-/* WebNex demo sites — shared black and white styles */
+/* WebNex demo sites — shared base.
+   Every demo sets its own palette and type in a small <style> block:
+
+   body {
+     --bg: #f7f3ec;        page background
+     --fg: #17140f;        main text and lines
+     --muted: #6f675a;     second text
+     --line: rgba(23,20,15,.16);
+     --card: #ffffff;      cards and panels
+     --accent: #20473a;    links, fills, small marks
+     --accent-ink: #ffffff; text on the accent colour
+     --radius: 18px;
+     --font-body: "Archivo", sans-serif;
+     --font-head: Georgia, serif;
+     --font-mono: "JetBrains Mono", monospace;
+   }
+
+   The defaults below are only a fallback. Use the shared parts (.demo-bar,
+   .demo-btn, .demo-card, .demo-list, .demo-block, .demo-note, .demo-foot)
+   and add your own layout rules in the page style block. */
 
 :root {
-  --ink: #0b0b0b;
-  --paper: #f5f4f1;
-  --line: rgba(11, 11, 11, 0.16);
+  --bg: #f5f4f1;
+  --fg: #0b0b0b;
   --muted: #5d5a55;
+  --line: rgba(11, 11, 11, 0.16);
+  --card: #ffffff;
+  --accent: #0b0b0b;
+  --accent-ink: #ffffff;
   --radius: 18px;
+  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -14,9 +39,9 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -25,6 +50,8 @@ body {
 img { max-width: 100%; display: block; }
 
 a { color: inherit; }
+
+::selection { background: var(--accent); color: var(--accent-ink); }
 
 /* ---------- demo bar ---------- */
 
@@ -37,9 +64,9 @@ a { color: inherit; }
   align-items: center;
   gap: 10px 18px;
   padding: 12px 20px;
-  background: var(--ink);
+  background: #0b0b0b;
   color: #fff;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -47,12 +74,12 @@ a { color: inherit; }
 }
 
 .demo-bar strong { font-weight: 500; color: #fff; }
-.demo-bar span { color: rgba(255, 255, 255, 0.62); }
+.demo-bar > span { color: rgba(255, 255, 255, 0.62); }
 .demo-bar .demo-bar-links { margin-left: auto; display: flex; gap: 16px; }
 .demo-bar a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.4); padding-bottom: 1px; }
 .demo-bar a:hover { border-color: #fff; }
 
-/* ---------- demo site ---------- */
+/* ---------- page shell ---------- */
 
 .demo-site { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
 
@@ -66,6 +93,7 @@ a { color: inherit; }
 }
 
 .demo-brand {
+  font-family: var(--font-head);
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -78,17 +106,20 @@ a { color: inherit; }
 .demo-brand .demo-mark {
   width: 26px;
   height: 26px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--fg);
   border-radius: 50%;
   display: grid;
   place-items: center;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
 }
 
 .demo-nav { display: flex; gap: 20px; font-size: 14px; }
 .demo-nav a { text-decoration: none; color: var(--muted); }
-.demo-nav a:hover { color: var(--ink); }
+.demo-nav a:hover { color: var(--fg); }
+
+/* ---------- parts ---------- */
 
 .demo-btn {
   display: inline-flex;
@@ -96,30 +127,41 @@ a { color: inherit; }
   gap: 8px;
   padding: 11px 20px;
   border-radius: 999px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: #fff;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  transition: filter 0.18s ease, transform 0.18s ease;
 }
 
-.demo-btn--ghost { background: transparent; color: var(--ink); }
-.demo-btn:hover { opacity: 0.88; }
+.demo-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
 
-.demo-hero { padding: 84px 0 72px; border-bottom: 1px solid var(--line); }
+.demo-btn--ghost {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--line);
+}
+
+.demo-btn--ghost:hover { border-color: var(--fg); filter: none; }
+
 .demo-kicker {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
   margin: 0 0 20px;
 }
 
+.demo-hero { padding: 84px 0 72px; border-bottom: 1px solid var(--line); }
+
 .demo-hero h1 {
   margin: 0 0 22px;
+  font-family: var(--font-head);
   font-size: clamp(40px, 8vw, 92px);
   line-height: 0.94;
   letter-spacing: -0.04em;
@@ -138,6 +180,7 @@ a { color: inherit; }
 
 .demo-sec h2 {
   margin: 0 0 18px;
+  font-family: var(--font-head);
   font-size: clamp(26px, 4vw, 40px);
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -149,7 +192,7 @@ a { color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 22px;
-  background: #fff;
+  background: var(--card);
 }
 
 .demo-card h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.01em; }
@@ -173,22 +216,26 @@ a { color: inherit; }
   display: grid;
   place-items: center;
   background:
-    repeating-linear-gradient(135deg, rgba(11, 11, 11, 0.05) 0 2px, transparent 2px 10px),
-    #fff;
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent) 0 2px, transparent 2px 10px),
+    var(--card);
   color: var(--muted);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-align: center;
+  padding: 18px;
 }
 
 .demo-note {
   margin: 0;
   padding: 14px 18px;
   border: 1px dashed var(--line);
+  border-left: 3px solid var(--accent);
   border-radius: 12px;
   color: var(--muted);
   font-size: 13.5px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .demo-foot {
@@ -202,34 +249,6 @@ a { color: inherit; }
   font-size: 13px;
   color: var(--muted);
 }
-
-/* ---------- theme variants ---------- */
-
-.theme-serif .demo-hero h1,
-.theme-serif .demo-sec h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.02em; }
-
-.theme-serif .demo-brand { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
-
-.theme-mono .demo-hero h1 { text-transform: uppercase; letter-spacing: -0.02em; }
-.theme-mono .demo-kicker { letter-spacing: 0.24em; }
-
-.theme-invert { background: var(--ink); color: #fff; }
-.theme-invert .demo-bar { background: #000; }
-.theme-invert .demo-sec,
-.theme-invert .demo-head,
-.theme-invert .demo-hero { border-color: rgba(255, 255, 255, 0.16); }
-.theme-invert .demo-lede,
-.theme-invert .demo-nav a,
-.theme-invert .demo-card p,
-.theme-invert .demo-kicker,
-.theme-invert .demo-list span:last-child { color: rgba(255, 255, 255, 0.66); }
-.theme-invert .demo-card,
-.theme-invert .demo-block { background-color: #151515; border-color: rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.6); }
-.theme-invert .demo-btn { background: #fff; color: var(--ink); border-color: #fff; }
-.theme-invert .demo-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.5); }
-.theme-invert .demo-brand .demo-mark { border-color: #fff; }
-.theme-invert .demo-note { border-color: rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.6); }
-.theme-invert .demo-foot { border-color: rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.6); }
 
 /* ---------- demo index page ---------- */
 
@@ -260,11 +279,11 @@ a { color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
-  background: #fff;
+  background: var(--card);
   text-decoration: none;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.demo-pick:hover { border-color: var(--ink); transform: translateY(-2px); }
+.demo-pick:hover { border-color: var(--fg); transform: translateY(-2px); }
 .demo-pick h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
 .demo-pick p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
 .demo-pick .demo-pick-foot {
@@ -272,7 +291,7 @@ a { color: inherit; }
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--fg);
 }
 
 @media (max-width: 720px) {

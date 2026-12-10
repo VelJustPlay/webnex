@@ -3785,6 +3785,19 @@ h4 {
   color: var(--muted);
 }
 
+.example-swatch {
+  display: flex;
+  gap: 6px;
+}
+
+.example-swatch i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: block;
+}
+
 .example-go {
   margin-top: auto;
   padding-top: 10px;

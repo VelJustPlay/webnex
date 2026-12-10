@@ -3223,3 +3223,62 @@ h4 {
     font-size: clamp(32px, 9vw, 42px);
   }
 }
+
+/* ---------- gold for the best deal ---------- */
+
+.plan--gold {
+  --gold: #c9a227;
+  --gold-soft: #e3c576;
+  --gold-line: rgba(201, 162, 39, 0.45);
+  --gold-dim: #b3a681;
+  background: #12100a;
+  border-color: var(--gold-line);
+}
+
+.plan--gold:hover {
+  border-color: var(--gold);
+}
+
+.plan--gold .plan-badge {
+  background: var(--gold);
+  color: #0a0a0a;
+}
+
+.plan--gold .plan-head {
+  border-bottom-color: var(--gold-line);
+}
+
+.plan--gold h3,
+.plan--gold .plan-price {
+  color: var(--gold-soft);
+}
+
+.plan--gold .plan-pages,
+.plan--gold .plan-desc,
+.plan--gold .plan-out {
+  color: var(--gold-dim);
+}
+
+.plan--gold .plan-out {
+  border-top-color: var(--gold-line);
+}
+
+.plan--gold .plan-list li::before {
+  background: var(--gold);
+}
+
+.plan--gold .plan-list li {
+  color: #efe8d4;
+}
+
+.plan--gold .plan-pick {
+  border-color: var(--gold);
+  color: var(--gold-soft);
+}
+
+.plan--gold .plan-pick:hover,
+.plan--gold.is-selected .plan-pick {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0a0a0a;
+}

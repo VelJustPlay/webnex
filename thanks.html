@@ -148,11 +148,11 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=10"></script>
+  <script src="assets/order-card.js?v=11"></script>
   <script>
     (function () {
       var plans = {
-        onepage: { name: "OnePage", price: 15, meta: "1 page · average price" },
+        onepage: { name: "OnePage", price: 20, meta: "1 page · €15–25" },
         starter: { name: "Starter", price: 149, meta: "1–3 pages" },
         business: { name: "Business", price: 249, meta: "4–6 pages" },
         premium: { name: "Premium", price: 399, meta: "7–10 pages" }
@@ -268,20 +268,25 @@
         download.addEventListener("click", function (event) {
           if (!order) return;
           event.preventDefault();
-          card.save(card.makePicture(order), card.fileName(order), function (ok, mode) {
+
+          // A new id for this press, so a second press never overwrites the first file.
+          var fresh = Object.assign({}, order, { id: card.makeOrderId(order.key) });
+          var name = card.fileName(fresh);
+
+          card.save(card.makePicture(fresh), name, function (ok, mode) {
             if (!ok && mode !== "cancel") download.textContent = "Try again";
 
+            // The picture link keeps the name of the last saved file.
+            var linkEl = document.querySelector("[data-order-link]");
+            if (linkEl && ok) linkEl.download = name;
+
             var note = document.querySelector(".order-card-note");
-            if (mode === "cancel") {
-              note.textContent = "Nothing was saved. Press the button again when you are ready.";
-            } else if (!ok) {
+            if (!ok) {
               note.textContent = "Your browser did not start the file. Press and hold the picture, then save it.";
-            } else if (mode === "file") {
-              note.textContent = "Saved as " + card.fileName(order) + " where you picked.";
             } else if (mode === "share") {
-              note.textContent = "Choose where to keep it in the menu. The file is " + card.fileName(order) + ".";
+              note.textContent = "Choose where to keep it in the menu. The file is " + name + ".";
             } else {
-              note.textContent = "Saved as " + card.fileName(order) + ". Check your downloads folder.";
+              note.textContent = "Saved as " + name + ". Check your downloads folder.";
             }
           });
         });

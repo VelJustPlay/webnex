@@ -4,7 +4,7 @@
   "use strict";
 
   var PLANS = {
-    onepage: { name: "OnePage", price: 15, meta: "1 page · average price" },
+    onepage: { name: "OnePage", price: 20, meta: "1 page · €15–25" },
     starter: { name: "Starter", price: 149, meta: "1–3 pages" },
     business: { name: "Business", price: 249, meta: "4–6 pages" },
     premium: { name: "Premium", price: 399, meta: "7–10 pages" }
@@ -343,11 +343,13 @@
 
   }
 
+  // Plan, date and time. The time keeps every file name different, so a second order is never lost.
   function makeOrderId(planKey) {
     var d = new Date();
     var code = planKey.slice(0, 2).toUpperCase();
     if (planKey === "onepage") code = "OP";
-    return code + "-" + (d.getFullYear() % 100) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    return code + "-" + (d.getFullYear() % 100) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") +
+      "-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + String(d.getSeconds()).padStart(2, "0");
   }
 
   // Reads the order from the page address: ?plan=&total=&extras=
@@ -445,21 +447,6 @@
     return window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   }
 
-  function savePng(dataUrl, name) {
-    return fetch(dataUrl)
-      .then(function (response) { return response.blob(); })
-      .then(function (blob) {
-        return window.showSaveFilePicker({
-          suggestedName: name,
-          types: [{ description: "PNG image", accept: { "image/png": [".png"] } }]
-        }).then(function (handle) {
-          return handle.createWritable().then(function (writer) {
-            return writer.write(blob).then(function () { return writer.close(); });
-          });
-        });
-      });
-  }
-
   // Saves the file as a PNG. All of it runs inside the click, so no browser blocks it.
   function save(canvas, name, next) {
     var answered = false;
@@ -490,23 +477,7 @@
       } catch (error) {}
     }
 
-    // Computers with a file picker get a real "Save as" dialog for a .png file.
-    if (!isPhone() && window.showSaveFilePicker) {
-      try {
-        savePng(dataUrl, name).then(
-          function () { done(true, "file"); },
-          function (error) {
-            if (error && error.name === "AbortError") {
-              done(false, "cancel");
-              return;
-            }
-            done(clickLink(dataUrl, name), "download");
-          }
-        );
-        return;
-      } catch (error) {}
-    }
-
+    // A computer saves the file with one click. No dialog, nothing to block it.
     done(clickLink(dataUrl, name), "download");
   }
 

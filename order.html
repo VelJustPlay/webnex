@@ -314,7 +314,7 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=10"></script>
+  <script src="assets/order-card.js?v=11"></script>
   <script>
     (function () {
       var picks = Array.prototype.slice.call(document.querySelectorAll(".plan-pick"));
@@ -440,7 +440,11 @@
           return;
         }
 
+        // A new id for this press, so a second press never overwrites the first file.
         var order = current;
+        if (window.webnexOrderCard && order) {
+          order = Object.assign({}, order, { id: window.webnexOrderCard.makeOrderId(order.key) });
+        }
         var next = nextPage;
 
         if (saveNote) {
@@ -486,7 +490,7 @@
 
               // A cancelled dialog stays on this page. Anything else goes on.
               if (mode === "cancel") return;
-              goOn(ok ? 900 : 2200);
+              goOn(ok ? 1800 : 2400);
             }
           );
         } catch (error) {

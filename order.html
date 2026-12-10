@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start an order — WebNex</title>
-  <meta name="description" content="Choose a WebNex package and start your order: OnePage €7, Starter €149, Business €249 or Premium €399. Average price, 50% upfront.">
+  <meta name="description" content="Choose a WebNex package or build a custom order: OnePage €7, Starter €149, Business €249, Premium €399, or your own mix with a €30 build fee.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <meta property="og:title" content="Start an order — WebNex">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,800;1,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,6 +62,8 @@
         <nav class="jump" aria-label="Page sections">
           <a href="#customize">Extras</a>
           <a href="#plans">Packages</a>
+          <a href="#custom">Custom order</a>
+          <a href="assets/webnex-price-list.pdf" data-pdf>Price list (PDF)</a>
           <a href="pricing.html#conditions">Business conditions</a>
         </nav>
       </div>
@@ -193,7 +195,7 @@
             <p class="eyebrow"><span class="num">02</span> Packages</p>
             <h2 class="section-title">Four packages. One choice.</h2>
           </div>
-          <p class="section-note reveal">Pick the package you want and your order page opens with it. OnePage is our best deal: a full one-page site for the lowest price. Every price is negotiable.</p>
+          <p class="section-note reveal">Pick the package you want and your order page opens with it. OnePage is our best deal: a full one-page site for the lowest price. Every price is negotiable. <a class="link-quiet" href="assets/webnex-price-list.pdf" data-pdf>All prices as a PDF</a></p>
         </div>
         <div class="plans plans--four">
           <article class="plan plan--dark plan--gold reveal">
@@ -203,6 +205,7 @@
               <span class="plan-pages">1 page</span>
             </div>
             <p class="plan-price"><span class="cur">€</span>7</p>
+            <p class="plan-tag">Private customers only</p>
             <p class="plan-desc">A full one-page site for the lowest price. Our best deal.</p>
             <ul class="plan-list">
               <li>1 static page</li>
@@ -259,6 +262,28 @@
             <button class="btn btn--wide plan-pick" type="button" data-plan="premium" data-name="Premium" data-price="399" data-meta="7–10 pages" aria-pressed="false">Choose Premium · €399</button>
           </article>
         </div>
+
+        <article class="custom-build reveal" id="custom">
+          <div class="custom-copy">
+            <p class="eyebrow">Custom order</p>
+            <h3 class="custom-title">Build your own order.</h3>
+            <p class="custom-text">Take every feature we offer, in the size you need. The price is the parts you pick, plus a €30 custom build fee. The package that covers your pages is the base, so a custom order never costs less than the package.</p>
+            <ul class="custom-points">
+              <li>Any number of pages and extras</li>
+              <li>One fixed fee of €30, agreed in writing</li>
+              <li>Private customer with one page? OnePage costs €7</li>
+            </ul>
+            <p class="custom-note">If your custom order matches one of our packages, you pay the package price.</p>
+          </div>
+          <div class="custom-sum">
+            <p class="sum-label">Custom order price</p>
+            <p class="sum-total"><span class="cur">€</span><span data-custom-total>179</span></p>
+            <p class="sum-lines" data-custom-lines>Starter package €149 · Custom build fee €30</p>
+            <p class="sum-note" data-custom-hint>Pick your extras above. The Starter package is the base until your parts cost more.</p>
+            <button class="btn btn--solid btn--wide plan-pick" type="button" data-plan="custom" data-name="Custom order" data-price="0" data-meta="your own mix" data-note="custom price" aria-pressed="false">Choose Custom order</button>
+          </div>
+        </article>
+
         <div class="includes reveal">
           <span>Custom design</span>
           <span>Mobile-friendly build</span>
@@ -321,6 +346,7 @@
           </ul>
         </div>
       </div>
+      <p class="footer-fineprint">If your custom order matches one of our packages, you pay the package price. OnePage at €7 is for private customers only, not for businesses or firms.</p>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> WebNex. All rights reserved.</span>
         <span>Websites for small business</span>
@@ -329,7 +355,7 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=12"></script>
+  <script src="assets/order-card.js?v=13"></script>
   <script>
     (function () {
       var picks = Array.prototype.slice.call(document.querySelectorAll(".plan-pick"));
@@ -342,6 +368,9 @@
       var linesNode = document.querySelector("[data-breakdown]");
       var saveNote = document.querySelector("[data-save-note]");
       var fallback = document.querySelector("[data-fallback]");
+      var customTotal = document.querySelector("[data-custom-total]");
+      var customLines = document.querySelector("[data-custom-lines]");
+      var customHint = document.querySelector("[data-custom-hint]");
       var busy = false;
 
       function wishText() {
@@ -406,9 +435,55 @@
         return String(round2(value));
       }
 
+      // Custom order: a fixed fee on top of the parts. The package that covers
+      // the pages is the base, so a custom order never undercuts the package.
+      var FEE = 30;
+      var FLOOR = [
+        { max: 3, name: "Starter", price: 149 },
+        { max: 6, name: "Business", price: 249 },
+        { max: 10, name: "Premium", price: 399 }
+      ];
+
+      function basePackage() {
+        var pages = pageSelect ? Number(pageSelect.value) : 0;
+        if (!pages) return FLOOR[0];
+        for (var i = 0; i < FLOOR.length; i++) {
+          if (pages <= FLOOR[i].max) return FLOOR[i];
+        }
+        return FLOOR[FLOOR.length - 1];
+      }
+
+      function customBuild() {
+        var items = readItems("custom");
+        var base = basePackage();
+        var parts = sumOf(items);
+        var under = parts <= base.price;
+        var rows = under ? [{ label: base.name + " package", price: base.price }] : items;
+        var total = round2((under ? base.price : parts) + FEE);
+        return {
+          rows: rows.concat([{ label: "Custom build fee", price: FEE }]),
+          total: total,
+          base: base,
+          under: under
+        };
+      }
+
       function update() {
         var items = readItems();
         var total = sumOf(items);
+        var custom = customBuild();
+
+        if (customTotal) customTotal.textContent = price(custom.total);
+        if (customLines) {
+          customLines.textContent = custom.rows
+            .map(function (row) { return row.label + " €" + price(row.price); })
+            .join(" · ");
+        }
+        if (customHint) {
+          customHint.textContent = custom.under
+            ? "Your picks fit the " + custom.base.name + " package, so the package price is the base. Then the €30 custom fee."
+            : "Your picks cost more than the " + custom.base.name + " package, so the parts price is the base. Then the €30 custom fee.";
+        }
 
         if (totalNode) totalNode.textContent = price(total);
         if (linesNode) {
@@ -419,9 +494,11 @@
 
         // Every package button shows the full price, extras included.
         picks.forEach(function (button) {
-          var planPrice = Number(button.getAttribute("data-price"));
-          var own = readItems(button.getAttribute("data-plan"));
-          button.textContent = "Choose " + button.getAttribute("data-name") + " · €" + price(round2(planPrice + sumOf(own)));
+          var key = button.getAttribute("data-plan");
+          var full = key === "custom"
+            ? custom.total
+            : round2(Number(button.getAttribute("data-price")) + sumOf(readItems(key)));
+          button.textContent = "Choose " + button.getAttribute("data-name") + " · €" + price(full);
         });
       }
 
@@ -438,9 +515,20 @@
       function go(button) {
         if (busy) return;
 
-        var items = readItems(button.getAttribute("data-plan"));
+        var key = button.getAttribute("data-plan");
         var planPrice = Number(button.getAttribute("data-price"));
-        var total = round2(planPrice + sumOf(items));
+        var items;
+        var total;
+
+        if (key === "custom") {
+          var custom = customBuild();
+          items = custom.rows;
+          total = custom.total;
+        } else {
+          items = readItems(key);
+          total = round2(planPrice + sumOf(items));
+        }
+
         var next = nextPageFor(button, items, total);
 
         if (fallback) fallback.setAttribute("href", next);

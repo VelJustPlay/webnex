@@ -7,7 +7,8 @@
     onepage: { name: "OnePage", price: 7, meta: "1 page", note: "fixed price" },
     starter: { name: "Starter", price: 149, meta: "1–3 pages" },
     business: { name: "Business", price: 249, meta: "4–6 pages" },
-    premium: { name: "Premium", price: 399, meta: "7–10 pages" }
+    premium: { name: "Premium", price: 399, meta: "7–10 pages" },
+    custom: { name: "Custom order", price: 0, meta: "your own mix", note: "custom price" }
   };
 
   var EMAIL = "webnex.web@proton.me";
@@ -164,7 +165,8 @@
     ctx.fillText("INGREDIENTS", PAD, y);
     y += 46;
 
-    var rows = [{ label: data.name + " package", price: data.price }].concat(data.extras);
+    // A custom order has no package price of its own, only the parts and the fee.
+    var rows = (data.price ? [{ label: data.name + " package", price: data.price }] : []).concat(data.extras);
     var rowGap = rows.length > 9 ? 38 : rows.length > 6 ? 44 : rows.length > 4 ? 54 : rows.length > 2 ? 62 : 74;
     var stepGap = rows.length > 9 ? 40 : rows.length > 6 ? 44 : rows.length > 4 ? 50 : rows.length > 2 ? 56 : 64;
     var footerTop = H - 130;
@@ -189,6 +191,13 @@
       ctx.fillStyle = FAINT;
       ctx.font = "400 24px " + FONT;
       ctx.fillText("No extras. Just the package.", PAD, y - 18);
+      y += 22;
+    }
+
+    if (!rows.length) {
+      ctx.fillStyle = FAINT;
+      ctx.font = "400 24px " + FONT;
+      ctx.fillText("Write to us for a custom price.", PAD, y - 18);
       y += 22;
     }
 
@@ -354,6 +363,7 @@
     var d = new Date();
     var code = planKey.slice(0, 2).toUpperCase();
     if (planKey === "onepage") code = "OP";
+    if (planKey === "custom") code = "CU";
     return code + "-" + (d.getFullYear() % 100) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") +
       "-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + String(d.getSeconds()).padStart(2, "0");
   }

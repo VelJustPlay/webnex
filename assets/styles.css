@@ -3310,3 +3310,280 @@ h4 {
   margin-top: 0;
   font-size: 0.5em;
 }
+
+/* =========================================================
+   Custom order, private-only note and the fine print
+   ========================================================= */
+
+.plan-tag {
+  margin-top: 12px;
+  align-self: flex-start;
+  padding: 4px 9px;
+  border: 1px solid var(--gold-line, var(--line-2));
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.plan--gold .plan-tag {
+  border-color: var(--gold-line);
+  color: var(--gold-dim);
+}
+
+.gate-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-note a.link-quiet {
+  display: inline;
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+/* ---------- build your own ---------- */
+
+.custom-build {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 3.4vw, 56px);
+  margin-top: 18px;
+  padding: clamp(24px, 3vw, 40px);
+  padding-top: calc(clamp(24px, 3vw, 40px) + 12px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.custom-build::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ink) 0 8px,
+    var(--paper-2) 8px 16px
+  );
+  opacity: 0.85;
+}
+
+.custom-title {
+  margin-top: 16px;
+  font-size: clamp(26px, calc(2.6vw + 10px), 42px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.custom-text {
+  margin-top: 16px;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.custom-points {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.custom-points li {
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.custom-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 9px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.custom-note {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-2);
+  max-width: 46ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.custom-sum {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+
+.custom-sum .sum-total {
+  font-size: clamp(38px, 4.4vw, 54px);
+}
+
+.custom-sum .plan-pick {
+  margin-top: 6px;
+}
+
+/* ---------- custom order on the price page ---------- */
+
+.price-card--custom {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(22px, 3.4vw, 54px);
+  align-items: start;
+}
+
+.price-card-head {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.price-card-head .btn {
+  margin-top: 8px;
+}
+
+.price-card--custom .price-list {
+  margin-top: 8px;
+}
+
+.thanks-note {
+  margin-top: 12px;
+  max-width: 40ch;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-2);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.footer-fineprint {
+  padding-top: 22px;
+  border-top: 1px dashed #d8d8cf;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #5c5c55;
+}
+
+.footer-fineprint + .footer-bottom {
+  margin-top: 6px;
+}
+
+/* a little more air and balance in the big type */
+.section-title,
+.page-title,
+.display {
+  text-wrap: balance;
+}
+
+.lede,
+.section-note {
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .custom-build,
+  .price-card--custom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =========================================================
+   Look and feel: a little more scale, a little less flat
+   ========================================================= */
+
+.display {
+  font-size: clamp(32px, 5vw, 64px);
+}
+
+.section-title,
+.page-title {
+  font-size: clamp(26px, 3.5vw, 44px);
+  max-width: 20ch;
+}
+
+.section-head {
+  margin-bottom: clamp(30px, 3.6vw, 52px);
+}
+
+/* The cards answer the pointer, without moving. */
+.plan,
+.price-card,
+.term,
+.service {
+  border-color: var(--line);
+}
+
+.plan:hover,
+.price-card:hover,
+.term:hover {
+  border-color: var(--line-2);
+}
+
+.plan--gold:hover {
+  border-color: var(--gold);
+}
+
+/* The price band is one line of type, not a gap. */
+.gate-num--text {
+  gap: 1px;
+}
+
+.gate-num--text .lead {
+  margin-right: 0;
+}
+
+.gate-buttons .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+/* Softer tape on the custom order block. */
+.custom-build::before {
+  height: 6px;
+  opacity: 0.55;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ink) 0 6px,
+    var(--paper-2) 6px 12px
+  );
+}
+
+/* The plan cards no longer need the badge gap when they wrap. */
+@media (max-width: 1180px) {
+  .plans--four .plan:not(.plan--dark) {
+    padding-top: var(--plan-pad);
+  }
+}
+
+@media (max-width: 720px) {
+  .custom-build {
+    padding-top: calc(clamp(24px, 3vw, 40px) + 10px);
+  }
+
+  .custom-sum .sum-total {
+    font-size: 44px;
+  }
+}

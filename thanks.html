@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,800;1,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +67,7 @@
             <p class="thanks-price" data-plan-price>Write us for the price</p>
             <p class="thanks-extras" data-plan-extras hidden></p>
             <p class="thanks-extras" data-plan-wish hidden></p>
+            <p class="thanks-note" data-plan-note hidden></p>
           </div>
           <div class="thanks-actions">
             <a class="btn btn--wide" href="mailto:webnex.web@proton.me?subject=WebNex%20order">
@@ -140,6 +141,7 @@
           </ul>
         </div>
       </div>
+      <p class="footer-fineprint">If your custom order matches one of our packages, you pay the package price. OnePage at €7 is for private customers only, not for businesses or firms.</p>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> WebNex. All rights reserved.</span>
         <span>Websites for small business</span>
@@ -148,14 +150,15 @@
   </footer>
 
   <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=12"></script>
+  <script src="assets/order-card.js?v=13"></script>
   <script>
     (function () {
       var plans = {
         onepage: { name: "OnePage", price: 7, meta: "1 page" },
         starter: { name: "Starter", price: 149, meta: "1–3 pages" },
         business: { name: "Business", price: 249, meta: "4–6 pages" },
-        premium: { name: "Premium", price: 399, meta: "7–10 pages" }
+        premium: { name: "Premium", price: 399, meta: "7–10 pages" },
+        custom: { name: "Custom order", price: 0, meta: "your own mix" }
       };
       var params = new URLSearchParams(window.location.search);
       var key = String(params.get("plan") || "").toLowerCase();
@@ -175,15 +178,29 @@
       var lib = window.webnexOrderCard;
       var parsed = lib ? lib.readOrder(window.location.search) : null;
       var total = parsed ? parsed.total : plan.price;
-      var priceText = "€" + plan.price + " · " + plan.meta;
+      var custom = key === "custom";
+      var priceText = custom
+        ? "€" + price(total) + " · your own mix"
+        : "€" + plan.price + " · " + plan.meta;
 
       document.querySelector("[data-plan-name]").textContent = plan.name;
       document.querySelector("[data-plan-price]").textContent = priceText;
-      document.querySelector("[data-plan-meta]").textContent = priceText + " · average price";
+      document.querySelector("[data-plan-meta]").textContent = priceText + (custom ? " · custom price" : " · average price");
+
+      var noteNode = document.querySelector("[data-plan-note]");
+      if (noteNode) {
+        if (key === "onepage") {
+          noteNode.textContent = "OnePage is for private customers only. A business or a firm starts at Starter, €149.";
+          noteNode.hidden = false;
+        } else if (custom) {
+          noteNode.textContent = "A custom order carries a fixed €30 build fee. If your order matches one of our packages, you pay the package price.";
+          noteNode.hidden = false;
+        }
+      }
 
       var extrasNode = document.querySelector("[data-plan-extras]");
       if (extras) {
-        extrasNode.textContent = "Extras: " + extras + " — about €" + price(total) + " in total.";
+        extrasNode.textContent = (custom ? "Your order: " : "Extras: ") + extras + " — about €" + price(total) + " in total.";
         extrasNode.hidden = false;
       }
 

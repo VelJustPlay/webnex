@@ -67,6 +67,23 @@
     });
   }
 
+  var MAIL = "webnex.web@proton.me";
+
+  function fixMail() {
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+      var href = link.getAttribute("href") || "";
+      var address = href.slice(7).split("?")[0];
+      if (address === MAIL) return;
+      link.setAttribute("href", href.replace(address, MAIL));
+      if (link.children.length === 0 && link.textContent.indexOf("@") > -1) {
+        link.textContent = MAIL;
+      }
+    });
+  }
+
+  fixMail();
+  window.addEventListener("pageshow", fixMail);
+
   window.__webnexReady = true;
 
   document.querySelectorAll("[data-year]").forEach(function (node) {

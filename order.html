@@ -267,19 +267,19 @@
           <div class="custom-copy">
             <p class="eyebrow">Custom order</p>
             <h3 class="custom-title">Build your own order.</h3>
-            <p class="custom-text">Take every feature we offer, in the size you need. The price is the parts you pick, plus a €30 custom build fee. The package that covers your pages is the base, so a custom order never costs less than the package.</p>
+            <p class="custom-text">Take every feature we offer, in the size you need. A custom order starts at €30. Each page, link, image and extra you add goes on top at its list price.</p>
             <ul class="custom-points">
-              <li>Pages, links, images and extras in one price</li>
-              <li>One fixed fee of €30, agreed in writing</li>
+              <li>Starts at €30, no package needed</li>
+              <li>Every part you add at its list price</li>
               <li>Private customer with one page? OnePage costs €7</li>
             </ul>
             <p class="custom-note">If your custom order matches one of our packages, you pay the package price.</p>
           </div>
           <div class="custom-sum">
             <p class="sum-label">Custom order price</p>
-            <p class="sum-total"><span class="cur">€</span><span data-custom-total>179</span></p>
-            <p class="sum-lines" data-custom-lines>Starter package €149 · Custom build fee €30</p>
-            <p class="sum-note" data-custom-hint>Pick your extras above. The Starter package is the base until your parts cost more.</p>
+            <p class="sum-total"><span class="cur">€</span><span data-custom-total>30</span></p>
+            <p class="sum-lines" data-custom-lines>Custom order base €30</p>
+            <p class="sum-note" data-custom-hint>Starts at €30. Pick the pages and extras above and they go on top.</p>
             <button class="btn btn--solid btn--wide plan-pick" type="button" data-plan="custom" data-name="Custom order" data-price="0" data-meta="your own mix" data-note="custom price" aria-pressed="false">Choose Custom order</button>
           </div>
         </article>
@@ -435,36 +435,14 @@
         return String(round2(value));
       }
 
-      // Custom order: a fixed fee on top of the parts. The package that covers
-      // the pages is the base, so a custom order never undercuts the package.
+      // Custom order: it starts at €30, then every part goes on top at list price.
       var FEE = 30;
-      var FLOOR = [
-        { max: 3, name: "Starter", price: 149 },
-        { max: 6, name: "Business", price: 249 },
-        { max: 10, name: "Premium", price: 399 }
-      ];
-
-      function basePackage() {
-        var pages = pageSelect ? Number(pageSelect.value) : 0;
-        if (!pages) return FLOOR[0];
-        for (var i = 0; i < FLOOR.length; i++) {
-          if (pages <= FLOOR[i].max) return FLOOR[i];
-        }
-        return FLOOR[FLOOR.length - 1];
-      }
 
       function customBuild() {
         var items = readItems("custom");
-        var base = basePackage();
-        var parts = sumOf(items);
-        var under = parts <= base.price;
-        var rows = under ? [{ label: base.name + " package", price: base.price }] : items;
-        var total = round2((under ? base.price : parts) + FEE);
         return {
-          rows: rows.concat([{ label: "Custom build fee", price: FEE }]),
-          total: total,
-          base: base,
-          under: under
+          rows: [{ label: "Custom order base", price: FEE }].concat(items),
+          total: round2(FEE + sumOf(items))
         };
       }
 
@@ -478,11 +456,6 @@
           customLines.textContent = custom.rows
             .map(function (row) { return row.label + " €" + price(row.price); })
             .join(" · ");
-        }
-        if (customHint) {
-          customHint.textContent = custom.under
-            ? "Your picks fit the " + custom.base.name + " package, so the package price is the base. Then the €30 custom fee."
-            : "Your picks cost more than the " + custom.base.name + " package, so the parts price is the base. Then the €30 custom fee.";
         }
 
         if (totalNode) totalNode.textContent = price(total);

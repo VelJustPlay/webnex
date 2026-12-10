@@ -4,7 +4,7 @@
   "use strict";
 
   var PLANS = {
-    onepage: { name: "OnePage", price: 19.99, meta: "1 page", note: "fixed price" },
+    onepage: { name: "OnePage", price: 7, meta: "1 page", note: "fixed price" },
     starter: { name: "Starter", price: 149, meta: "1–3 pages" },
     business: { name: "Business", price: 249, meta: "4–6 pages" },
     premium: { name: "Premium", price: 399, meta: "7–10 pages" }
@@ -40,7 +40,7 @@
     ctx.closePath();
   }
 
-  // Whole euros stay short (€149). Cents always show two digits (€19.99).
+  // Whole euros stay short (€7). Cents always show two digits (€12.99).
   function formatPrice(value) {
     var rounded = Math.round(Number(value) * 100) / 100;
     return rounded % 1 === 0 ? String(rounded) : rounded.toFixed(2);

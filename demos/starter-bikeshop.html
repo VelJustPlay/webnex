@@ -9,6 +9,84 @@
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="demo.css">
+  <style>
+    /* Layout: a sticky left rail with the brand, the links and the hours, and the content on the right. */
+    .shop { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(26px, 4vw, 56px); align-items: start; }
+
+    .shop-rail {
+      position: sticky;
+      top: 74px;
+      display: grid;
+      gap: 22px;
+      padding: 26px 0 0;
+      align-self: start;
+    }
+    .shop-rail .demo-brand { font-size: 20px; }
+    .shop-rail nav { display: grid; gap: 10px; }
+    .shop-rail nav a {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      text-decoration: none;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .shop-rail nav a span {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .shop-hours {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      line-height: 1.9;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .shop-hours b { display: block; color: #fff; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 10px; margin-bottom: 4px; }
+    .shop-rail .demo-btn { background: #fff; color: var(--ink); border-color: #fff; justify-content: center; }
+
+    .shop-main { padding: 44px 0 64px; }
+    .shop-main .demo-hero {
+      padding: 0 0 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .shop-main .demo-hero h1 { font-size: clamp(38px, 6vw, 74px); max-width: 14ch; }
+    .shop-main .demo-sec { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .shop-main .demo-sec:last-of-type { border-bottom: 0; }
+
+    /* wide photo slot where the workshop picture sits */
+    .shop-photo {
+      min-height: 200px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 10px),
+        #151515;
+      display: grid;
+      place-items: center;
+      margin-top: 26px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 780px) {
+      .shop { grid-template-columns: 1fr; gap: 0; }
+      .shop-rail { position: static; padding: 12px 0 0; }
+      .shop-rail nav { grid-auto-flow: column; justify-content: start; gap: 18px; }
+      .shop-rail nav a { border-bottom: 0; padding-bottom: 0; }
+      .shop-rail nav a span { display: none; }
+      .shop-hours { display: none; }
+      .shop-rail .demo-btn { justify-self: start; }
+      .shop-main { padding-top: 26px; }
+    }
+  </style>
 </head>
 <body class="theme-invert">
   <div class="demo-bar">
@@ -22,79 +100,86 @@
   </div>
 
   <div class="demo-site">
-    <header class="demo-head">
-      <a class="demo-brand" href="#top"><span class="demo-mark">R</span> Radwerk</a>
-      <nav class="demo-nav" aria-label="Demo sections">
-        <a href="#services">Repairs</a>
-        <a href="#prices">Prices</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="demo-btn" href="#contact">Bring your bike</a>
-    </header>
-
-    <main id="top">
-      <section class="demo-hero">
-        <p class="demo-kicker">Bike repair &middot; workshop since 2011</p>
-        <h1>Back on<br><em>the road.</em></h1>
-        <p class="demo-lede">Brakes, gears, tyres and full service. Most repairs are done the same day, and we call you before we start.</p>
-        <div class="demo-actions">
-          <a class="demo-btn" href="#prices">Repair prices</a>
-          <a class="demo-btn demo-btn--ghost" href="#contact">Opening hours</a>
+    <div class="shop">
+      <aside class="shop-rail">
+        <a class="demo-brand" href="#top"><span class="demo-mark">R</span> Radwerk</a>
+        <nav aria-label="Demo sections">
+          <a href="#services">Repairs <span>01</span></a>
+          <a href="#prices">Prices <span>02</span></a>
+          <a href="#contact">Contact <span>03</span></a>
+        </nav>
+        <div class="shop-hours">
+          <b>Workshop</b>
+          Mon to Fri<br>08:00 &ndash; 18:00<br>Saturday<br>10:00 &ndash; 14:00
         </div>
-      </section>
+        <a class="demo-btn" href="#contact">Bring your bike</a>
+      </aside>
 
-      <section class="demo-sec" id="services">
-        <h2>What we fix</h2>
-        <div class="demo-grid">
-          <div class="demo-card">
-            <h3>Brakes and gears</h3>
-            <p>Cables, pads and adjustment, tested on the stand.</p>
+      <main class="shop-main" id="top">
+        <section class="demo-hero">
+          <p class="demo-kicker">Bike repair &middot; workshop since 2011</p>
+          <h1>Back on<br><em>the road.</em></h1>
+          <p class="demo-lede">Brakes, gears, tyres and full service. Most repairs are done the same day, and we call you before we start.</p>
+          <div class="demo-actions">
+            <a class="demo-btn" href="#prices">Repair prices</a>
+            <a class="demo-btn demo-btn--ghost" href="#contact">Opening hours</a>
           </div>
-          <div class="demo-card">
-            <h3>Tyres and tubes</h3>
-            <p>New tube, new tyre or a puncture patch while you wait.</p>
-          </div>
-          <div class="demo-card">
-            <h3>Full service</h3>
-            <p>The whole bike in pieces, cleaned, greased and set up.</p>
-          </div>
-        </div>
-      </section>
+          <div class="shop-photo" role="img" aria-label="Placeholder for a workshop photo">Photo of the workshop</div>
+        </section>
 
-      <section class="demo-sec" id="prices">
-        <h2>Prices</h2>
-        <ul class="demo-list">
-          <li><span>Puncture repair</span><span>&euro;12</span></li>
-          <li><span>Brake service</span><span>&euro;35</span></li>
-          <li><span>Gear service</span><span>&euro;39</span></li>
-          <li><span>Full service</span><span>&euro;89</span></li>
-        </ul>
-      </section>
+        <section class="demo-sec" id="services">
+          <h2>What we fix</h2>
+          <div class="demo-grid">
+            <div class="demo-card">
+              <h3>Brakes and gears</h3>
+              <p>Cables, pads and adjustment, tested on the stand.</p>
+            </div>
+            <div class="demo-card">
+              <h3>Tyres and tubes</h3>
+              <p>New tube, new tyre or a puncture patch while you wait.</p>
+            </div>
+            <div class="demo-card">
+              <h3>Full service</h3>
+              <p>The whole bike in pieces, cleaned, greased and set up.</p>
+            </div>
+          </div>
+        </section>
 
-      <section class="demo-sec" id="contact">
-        <h2>Find the workshop</h2>
-        <p class="demo-note">Starter has 4 pages, 3 link buttons, 10 pictures and 1 update inside the price. This demo shows three of those pages as one scroll.</p>
-        <div class="demo-grid">
-          <div class="demo-card">
-            <h3>Address</h3>
-            <p>Werkstra&szlig;e 22, 04103 Leipzig</p>
-          </div>
-          <div class="demo-card">
-            <h3>Call</h3>
-            <p>0341 000 000</p>
-          </div>
-          <div class="demo-card">
-            <h3>Hours</h3>
-            <p>Mon to Fri, 08:00 &ndash; 18:00</p>
-          </div>
-        </div>
-      </section>
+        <section class="demo-sec" id="prices">
+          <h2>Prices</h2>
+          <ul class="demo-list">
+            <li><span>Puncture repair</span><span>&euro;12</span></li>
+            <li><span>Brake service</span><span>&euro;35</span></li>
+            <li><span>Gear service</span><span>&euro;39</span></li>
+            <li><span>Full service</span><span>&euro;89</span></li>
+          </ul>
+        </section>
 
-      <footer class="demo-foot">
-        <span>Radwerk &mdash; demo site by WebNex</span>
-        <span>Starter, &euro;149</span>
-      </footer>
-    </main>
+        <section class="demo-sec" id="contact">
+          <h2>Find the workshop</h2>
+          <p class="demo-note">Starter has 4 pages, 3 link buttons, 10 pictures and 1 update inside the price. This demo shows three of those pages as one scroll.</p>
+          <div class="demo-grid">
+            <div class="demo-card">
+              <h3>Address</h3>
+              <p>Werkstra&szlig;e 22, 04103 Leipzig</p>
+            </div>
+            <div class="demo-card">
+              <h3>Call</h3>
+              <p>0341 000 000</p>
+            </div>
+            <div class="demo-card">
+              <h3>Hours</h3>
+              <p>Mon to Fri, 08:00 &ndash; 18:00</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="demo-foot">
+          <span>Radwerk &mdash; demo site by WebNex</span>
+          <span>Starter, &euro;149</span>
+        </footer>
+      </main>
+    </div>
   </div>
 </body>
 </html>

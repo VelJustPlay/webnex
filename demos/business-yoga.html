@@ -9,6 +9,72 @@
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="demo.css">
+  <style>
+    /* Layout: one centred column of type, a row of three numbers and a two-column timetable. */
+    .demo-site { max-width: 900px; text-align: center; }
+    .demo-head { justify-content: center; border-bottom: 0; }
+    .demo-nav { display: none; }
+    .demo-hero { border-bottom: 0; padding: 70px 0 34px; }
+    .demo-hero h1 { margin-inline: auto; max-width: 16ch; font-size: clamp(38px, 7vw, 76px); }
+    .demo-lede { margin-inline: auto; max-width: 46ch; }
+    .demo-actions { justify-content: center; }
+    .demo-sec { border-bottom: 0; padding: 34px 0; }
+    .demo-sec h2 {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 22px;
+    }
+    .numbers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 26px 0 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .numbers div { padding: 26px 8px; }
+    .numbers div + div { border-left: 1px solid rgba(255, 255, 255, 0.18); }
+    .numbers strong {
+      display: block;
+      font-size: clamp(32px, 6vw, 58px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .numbers span {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .tt {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 44px;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .tt div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+      font-size: 14.5px;
+    }
+    .tt div span:last-child { color: rgba(255, 255, 255, 0.62); }
+    .demo-grid { text-align: left; }
+    .demo-list { max-width: 480px; margin: 0 auto; }
+    @media (max-width: 640px) {
+      .tt { grid-template-columns: 1fr; }
+      .demo-hero { padding-top: 48px; }
+    }
+  </style>
 </head>
 <body class="theme-invert">
   <div class="demo-bar">
@@ -45,6 +111,12 @@
         </div>
       </section>
 
+      <div class="numbers" aria-label="The studio in numbers">
+        <div><strong>4</strong><span>classes each week</span></div>
+        <div><strong>12</strong><span>mats in the room</span></div>
+        <div><strong>75</strong><span>minutes per class</span></div>
+      </div>
+
       <section class="demo-sec" id="classes">
         <h2>Classes</h2>
         <div class="demo-grid">
@@ -65,12 +137,12 @@
 
       <section class="demo-sec" id="timetable">
         <h2>This week</h2>
-        <ul class="demo-list">
-          <li><span>Monday 18:00</span><span>Hatha, slow</span></li>
-          <li><span>Wednesday 19:30</span><span>Vinyasa, flow</span></li>
-          <li><span>Friday 17:00</span><span>Restorative</span></li>
-          <li><span>Saturday 10:00</span><span>Open class</span></li>
-        </ul>
+        <div class="tt">
+          <div><span>Monday 18:00</span><span>Hatha, slow</span></div>
+          <div><span>Wednesday 19:30</span><span>Vinyasa, flow</span></div>
+          <div><span>Friday 17:00</span><span>Restorative</span></div>
+          <div><span>Saturday 10:00</span><span>Open class</span></div>
+        </div>
       </section>
 
       <section class="demo-sec" id="prices">

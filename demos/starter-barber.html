@@ -9,6 +9,76 @@
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="demo.css">
+  <style>
+    /* Layout: two-column hero (type left, hours panel right), a wide price table, a dark contact strip. */
+    .barber-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: end;
+      padding: 78px 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+    .barber-panel {
+      border: 1px solid var(--ink);
+      border-radius: 20px;
+      padding: 24px;
+      background: #fff;
+    }
+    .barber-panel h2 {
+      margin: 0 0 14px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .barber-panel .demo-list { margin-bottom: 18px; }
+    .barber-panel .demo-btn { width: 100%; justify-content: center; }
+
+    .barber-table { margin-top: 22px; border-top: 1px solid var(--line); }
+    .barber-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 90px;
+      gap: 18px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15.5px;
+    }
+    .barber-row strong { font-weight: 600; letter-spacing: -0.01em; }
+    .barber-row span { color: var(--muted); font-size: 14px; }
+    .barber-row span:last-child {
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+    }
+
+    .barber-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 40px 0 0;
+      padding: 30px 32px;
+      border-radius: 22px;
+      background: var(--ink);
+      color: #fff;
+    }
+    .barber-strip p { margin: 0; max-width: 40ch; font-size: 15px; color: rgba(255, 255, 255, 0.7); }
+    .barber-strip strong { display: block; font-size: 21px; letter-spacing: -0.02em; color: #fff; }
+    .barber-strip .demo-btn { background: #fff; color: var(--ink); border-color: #fff; }
+    .barber-strip .demo-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+
+    @media (max-width: 780px) {
+      .barber-hero { grid-template-columns: 1fr; align-items: start; }
+      .barber-row { grid-template-columns: minmax(0, 1fr) 80px; }
+      .barber-row span:nth-child(2) { display: none; }
+      .barber-strip { padding: 24px; }
+    }
+  </style>
 </head>
 <body class="theme-mono">
   <div class="demo-bar">
@@ -33,14 +103,25 @@
     </header>
 
     <main id="top">
-      <section class="demo-hero">
-        <p class="demo-kicker">Barber shop &middot; city centre</p>
-        <h1>Clean cuts.<br><em>No waiting.</em></h1>
-        <p class="demo-lede">Haircut, beard trim and a hot towel. Three chairs, walk in or call ahead for the same day.</p>
-        <div class="demo-actions">
-          <a class="demo-btn" href="#prices">See the prices</a>
-          <a class="demo-btn demo-btn--ghost" href="#contact">Opening hours</a>
+      <section class="barber-hero">
+        <div>
+          <p class="demo-kicker">Barber shop &middot; city centre</p>
+          <h1>Clean cuts.<br><em>No waiting.</em></h1>
+          <p class="demo-lede">Haircut, beard trim and a hot towel. Three chairs, walk in or call ahead for the same day.</p>
+          <div class="demo-actions">
+            <a class="demo-btn" href="#prices">See the prices</a>
+            <a class="demo-btn demo-btn--ghost" href="#services">What we do</a>
+          </div>
         </div>
+        <aside class="barber-panel">
+          <h2>Open today</h2>
+          <ul class="demo-list">
+            <li><span>Tuesday to Friday</span><span>09:00 &ndash; 19:00</span></li>
+            <li><span>Saturday</span><span>09:00 &ndash; 16:00</span></li>
+            <li><span>Sunday, Monday</span><span>Closed</span></li>
+          </ul>
+          <a class="demo-btn" href="#contact">Call the shop</a>
+        </aside>
       </section>
 
       <section class="demo-sec" id="services">
@@ -63,29 +144,25 @@
 
       <section class="demo-sec" id="prices">
         <h2>Prices</h2>
-        <ul class="demo-list">
-          <li><span>Haircut</span><span>&euro;28</span></li>
-          <li><span>Beard trim</span><span>&euro;16</span></li>
-          <li><span>Cut and beard</span><span>&euro;40</span></li>
-          <li><span>Child under 12</span><span>&euro;18</span></li>
-        </ul>
+        <div class="barber-table">
+          <div class="barber-row"><strong>Haircut</strong><span>Scissor or clipper, washed</span><span>&euro;28</span></div>
+          <div class="barber-row"><strong>Beard trim</strong><span>Shape, line and hot towel</span><span>&euro;16</span></div>
+          <div class="barber-row"><strong>Cut and beard</strong><span>About forty minutes</span><span>&euro;40</span></div>
+          <div class="barber-row"><strong>Child under 12</strong><span>With a parent in the shop</span><span>&euro;18</span></div>
+        </div>
       </section>
 
       <section class="demo-sec" id="contact">
         <h2>Find the shop</h2>
         <p class="demo-note">Starter has 4 pages, 3 link buttons, 10 pictures and 1 update inside the price. This demo shows three of those pages as one scroll.</p>
-        <div class="demo-grid">
-          <div class="demo-card">
-            <h3>Address</h3>
-            <p>Marktstra&szlig;e 3, 50667 K&ouml;ln</p>
+        <div class="barber-strip">
+          <div>
+            <strong>Marktstra&szlig;e 3, 50667 K&ouml;ln</strong>
+            <p>Three minutes from the cathedral. Call ahead and we keep a chair for you.</p>
           </div>
-          <div class="demo-card">
-            <h3>Call</h3>
-            <p>0221 000 000</p>
-          </div>
-          <div class="demo-card">
-            <h3>Hours</h3>
-            <p>Tue to Sat, 09:00 &ndash; 19:00</p>
+          <div class="demo-actions">
+            <a class="demo-btn" href="#top">0221 000 000</a>
+            <a class="demo-btn demo-btn--ghost" href="#top">Map</a>
           </div>
         </div>
       </section>

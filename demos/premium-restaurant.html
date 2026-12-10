@@ -9,6 +9,68 @@
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="demo.css">
+  <style>
+    /* Layout: a sticky menu rail on the left, the content on the right, a booking strip at the end. */
+    .demo-head { border-bottom: 0; }
+    .layout {
+      display: grid;
+      grid-template-columns: 186px minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      border-top: 1px solid var(--line);
+      padding-top: 30px;
+    }
+    .rail { position: sticky; top: 60px; align-self: start; display: grid; gap: 2px; }
+    .rail p {
+      margin: 0 0 10px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .rail a {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .rail a:hover { color: var(--ink); }
+    .rail-note { margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .content h1 {
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(38px, 6vw, 74px);
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+    }
+    .content h1 em { font-style: italic; }
+    .content .demo-sec { padding: 40px 0; }
+    .content .demo-sec h2 { font-size: clamp(22px, 3vw, 30px); }
+    .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 44px; }
+    .booking {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 34px;
+      padding: 24px 26px;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    .booking p { margin: 0; font-size: 15px; }
+    .booking strong { display: block; font-size: 18px; letter-spacing: -0.01em; }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+      .rail { position: static; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+      .rail p, .rail-note { display: none; }
+      .rail a { border-bottom: 0; text-decoration: underline; }
+      .menu-cols { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body class="theme-serif">
   <div class="demo-bar">
@@ -24,87 +86,100 @@
   <div class="demo-site">
     <header class="demo-head">
       <a class="demo-brand" href="#top"><span class="demo-mark">M</span> Zur alten M&uuml;hle</a>
-      <nav class="demo-nav" aria-label="Demo sections">
+      <a class="demo-btn" href="#reservation">Book a table</a>
+    </header>
+
+    <div class="layout">
+      <nav class="rail" aria-label="Demo sections">
+        <p>On this page</p>
         <a href="#menu">Menu</a>
         <a href="#gallery">Gallery</a>
         <a href="#about">About</a>
         <a href="#hours">Hours</a>
         <a href="#map">Map</a>
         <a href="#reservation">Reservation</a>
+        <p class="rail-note">The garden is open from April to October. Dogs are welcome.</p>
       </nav>
-      <a class="demo-btn" href="#reservation">Book a table</a>
-    </header>
 
-    <main id="top">
-      <section class="demo-hero">
-        <p class="demo-kicker">Kitchen and garden &middot; since 1978</p>
-        <h1>Seasonal food.<br><em>A long table.</em></h1>
-        <p class="demo-lede">A small kitchen with a weekly menu, bread from the oven next door, and a garden that is open from April to October.</p>
-        <div class="demo-actions">
-          <a class="demo-btn" href="#reservation">Book a table</a>
-          <a class="demo-btn demo-btn--ghost" href="#menu">Read the menu</a>
-        </div>
-      </section>
-
-      <section class="demo-sec" id="menu">
-        <h2>This week</h2>
-        <ul class="demo-list">
-          <li><span>Pumpkin soup, roasted seeds</span><span>&euro;9</span></li>
-          <li><span>Trout, potatoes, brown butter</span><span>&euro;24</span></li>
-          <li><span>Mushroom ragout, polenta</span><span>&euro;19</span></li>
-          <li><span>Pear, almond, cream</span><span>&euro;8</span></li>
-        </ul>
-        <p class="demo-note">The menu page is updated by us. Three updates come with Premium.</p>
-      </section>
-
-      <section class="demo-sec" id="gallery">
-        <h2>Inside and outside</h2>
-        <div class="demo-grid">
-          <div class="demo-block">Dining room</div>
-          <div class="demo-block">Garden</div>
-          <div class="demo-block">Kitchen</div>
-        </div>
-      </section>
-
-      <section class="demo-sec" id="about">
-        <h2>About us</h2>
-        <p class="demo-lede">Two families, one kitchen. The menu changes with the market, and the wine list stays short on purpose.</p>
-      </section>
-
-      <section class="demo-sec" id="hours">
-        <h2>Hours</h2>
-        <ul class="demo-list">
-          <li><span>Tuesday to Friday</span><span>17:00 &ndash; 23:00</span></li>
-          <li><span>Saturday</span><span>12:00 &ndash; 23:00</span></li>
-          <li><span>Sunday and Monday</span><span>Closed</span></li>
-        </ul>
-      </section>
-
-      <section class="demo-sec" id="map">
-        <h2>Find us</h2>
-        <div class="demo-block">Google Maps &middot; M&uuml;hlenweg 5, 79098 Freiburg</div>
-      </section>
-
-      <section class="demo-sec" id="reservation">
-        <h2>Book a table</h2>
-        <div class="demo-grid">
-          <div class="demo-card">
-            <h3>Phone</h3>
-            <p>0761 000 000</p>
+      <main class="content" id="top">
+        <section class="demo-sec" id="hero">
+          <p class="demo-kicker">Kitchen and garden &middot; since 1978</p>
+          <h1>Seasonal food.<br><em>A long table.</em></h1>
+          <p class="demo-lede">A small kitchen with a weekly menu, bread from the oven next door, and a garden that is open from April to October.</p>
+          <div class="demo-actions">
+            <a class="demo-btn" href="#reservation">Book a table</a>
+            <a class="demo-btn demo-btn--ghost" href="#menu">Read the menu</a>
           </div>
-          <div class="demo-card">
-            <h3>Email</h3>
-            <p>tisch@muehle.example</p>
-          </div>
-        </div>
-        <p class="demo-note">Premium has 8 pages, 10 link buttons, 40 pictures, a map, an animation and 3 updates inside the price.</p>
-      </section>
+        </section>
 
-      <footer class="demo-foot">
-        <span>Zur alten M&uuml;hle &mdash; demo site by WebNex</span>
-        <span>Premium, &euro;399</span>
-      </footer>
-    </main>
+        <section class="demo-sec" id="menu">
+          <h2>This week</h2>
+          <div class="menu-cols">
+            <ul class="demo-list">
+              <li><span>Pumpkin soup, roasted seeds</span><span>&euro;9</span></li>
+              <li><span>Trout, potatoes, brown butter</span><span>&euro;24</span></li>
+            </ul>
+            <ul class="demo-list">
+              <li><span>Mushroom ragout, polenta</span><span>&euro;19</span></li>
+              <li><span>Pear, almond, cream</span><span>&euro;8</span></li>
+            </ul>
+          </div>
+          <p class="demo-note">The menu page is updated by us. Three updates come with Premium.</p>
+        </section>
+
+        <section class="demo-sec" id="gallery">
+          <h2>Inside and outside</h2>
+          <div class="demo-grid">
+            <div class="demo-block">Dining room</div>
+            <div class="demo-block">Garden</div>
+            <div class="demo-block">Kitchen</div>
+          </div>
+        </section>
+
+        <section class="demo-sec" id="about">
+          <h2>About us</h2>
+          <p class="demo-lede">Two families, one kitchen. The menu changes with the market, and the wine list stays short on purpose.</p>
+        </section>
+
+        <section class="demo-sec" id="hours">
+          <h2>Hours</h2>
+          <ul class="demo-list">
+            <li><span>Tuesday to Friday</span><span>17:00 &ndash; 23:00</span></li>
+            <li><span>Saturday</span><span>12:00 &ndash; 23:00</span></li>
+            <li><span>Sunday and Monday</span><span>Closed</span></li>
+          </ul>
+        </section>
+
+        <section class="demo-sec" id="map">
+          <h2>Find us</h2>
+          <div class="demo-block">Google Maps &middot; M&uuml;hlenweg 5, 79098 Freiburg</div>
+        </section>
+
+        <section class="demo-sec" id="reservation">
+          <h2>Book a table</h2>
+          <div class="demo-grid">
+            <div class="demo-card">
+              <h3>Phone</h3>
+              <p>0761 000 000</p>
+            </div>
+            <div class="demo-card">
+              <h3>Email</h3>
+              <p>tisch@muehle.example</p>
+            </div>
+          </div>
+          <div class="booking">
+            <p><strong>Saturday is often full.</strong>Call before noon, or write us and we keep a table for you.</p>
+            <a class="demo-btn" href="#reservation">Call the kitchen</a>
+          </div>
+          <p class="demo-note">Premium has 8 pages, 10 link buttons, 40 pictures, a map, an animation and 3 updates inside the price.</p>
+        </section>
+
+        <footer class="demo-foot">
+          <span>Zur alten M&uuml;hle &mdash; demo site by WebNex</span>
+          <span>Premium, &euro;399</span>
+        </footer>
+      </main>
+    </div>
   </div>
 </body>
 </html>

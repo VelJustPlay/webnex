@@ -9,6 +9,63 @@
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="demo.css">
+  <style>
+    /* Layout: sticky section bar, then wide and narrow rows that change sides. */
+    .demo-head { border-bottom: 0; padding-bottom: 14px; }
+    .mag-nav {
+      position: sticky;
+      top: 43px;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      padding: 12px 0;
+      margin-bottom: 8px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .mag-nav a { text-decoration: none; color: var(--muted); }
+    .mag-nav a:hover { color: var(--ink); }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+      padding: 46px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .row--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+    .row h2 { margin: 0 0 16px; font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.03em; }
+    .row .demo-block { min-height: 200px; }
+    .treat { list-style: none; margin: 0; padding: 0; counter-reset: t; display: grid; gap: 16px; }
+    .treat li {
+      counter-increment: t;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .treat li::before {
+      content: counter(t, decimal-leading-zero);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .treat h3 { margin: 0 0 4px; font-size: 17px; }
+    .treat p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .row .demo-list { max-width: 420px; }
+    @media (max-width: 760px) {
+      .mag-nav { position: static; }
+      .row, .row--flip { grid-template-columns: 1fr; padding: 34px 0; }
+    }
+  </style>
 </head>
 <body class="theme-mono">
   <div class="demo-bar">
@@ -24,101 +81,111 @@
   <div class="demo-site">
     <header class="demo-head">
       <a class="demo-brand" href="#top"><span class="demo-mark">P</span> Praxis am Park</a>
-      <nav class="demo-nav" aria-label="Demo sections">
-        <a href="#treatments">Treatments</a>
-        <a href="#team">Team</a>
-        <a href="#prices">Prices</a>
-        <a href="#questions">Questions</a>
-        <a href="#map">Map</a>
-        <a href="#contact">Contact</a>
-      </nav>
       <a class="demo-btn" href="#contact">Book a visit</a>
     </header>
 
+    <nav class="mag-nav" aria-label="Demo sections">
+      <a href="#top">Start</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#team">Team</a>
+      <a href="#prices">Prices</a>
+      <a href="#questions">Questions</a>
+      <a href="#map">Map</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
     <main id="top">
-      <section class="demo-hero">
-        <p class="demo-kicker">Dental practice &middot; Munich</p>
-        <h1>Calm hands.<br><em>Clear answers.</em></h1>
-        <p class="demo-lede">Check-ups, fillings and cleaning in one practice. We explain every step before we start, and every price before you agree.</p>
-        <div class="demo-actions">
-          <a class="demo-btn" href="#contact">Book a visit</a>
-          <a class="demo-btn demo-btn--ghost" href="#prices">See prices</a>
+      <section class="row" id="hero">
+        <div>
+          <p class="demo-kicker">Dental practice &middot; Munich</p>
+          <h1 style="margin:0 0 18px;font-size:clamp(34px,5.4vw,62px);line-height:1;letter-spacing:-0.03em;">Calm hands.<br>Clear answers.</h1>
+          <p class="demo-lede">Check-ups, fillings and cleaning in one practice. We explain every step before we start, and every price before you agree.</p>
+          <div class="demo-actions">
+            <a class="demo-btn" href="#contact">Book a visit</a>
+            <a class="demo-btn demo-btn--ghost" href="#prices">See prices</a>
+          </div>
+        </div>
+        <div class="demo-block">Practice photo</div>
+      </section>
+
+      <section class="row row--flip" id="treatments">
+        <div class="demo-block">Treatment room</div>
+        <div>
+          <h2>Treatments</h2>
+          <ol class="treat">
+            <li><div><h3>Check-up</h3><p>Twenty minutes, plus a short talk about what we see.</p></div></li>
+            <li><div><h3>Cleaning</h3><p>Remove tartar and soft deposits. Once or twice a year.</p></div></li>
+            <li><div><h3>Fillings</h3><p>Tooth-coloured fillings, done in one visit in most cases.</p></div></li>
+          </ol>
         </div>
       </section>
 
-      <section class="demo-sec" id="treatments">
-        <h2>Treatments</h2>
-        <div class="demo-grid">
-          <div class="demo-card">
-            <h3>Check-up</h3>
-            <p>Twenty minutes, plus a short talk about what we see.</p>
-          </div>
-          <div class="demo-card">
-            <h3>Cleaning</h3>
-            <p>Remove tartar and soft deposits. Once or twice a year.</p>
-          </div>
-          <div class="demo-card">
-            <h3>Fillings</h3>
-            <p>Tooth-coloured fillings, done in one visit in most cases.</p>
-          </div>
+      <section class="row" id="team">
+        <div>
+          <h2>Team</h2>
+          <p>Two dentists and a reception that knows your name. The practice photographs sit here in the finished site.</p>
+        </div>
+        <div class="demo-block">Dr. Anna Reiter</div>
+      </section>
+
+      <section class="row row--flip" id="prices">
+        <div class="demo-block">Reception</div>
+        <div>
+          <h2>Prices</h2>
+          <ul class="demo-list">
+            <li><span>Check-up</span><span>&euro;45</span></li>
+            <li><span>Cleaning</span><span>&euro;90</span></li>
+            <li><span>Filling, small</span><span>from &euro;80</span></li>
+          </ul>
         </div>
       </section>
 
-      <section class="demo-sec" id="team">
-        <h2>Team</h2>
-        <div class="demo-grid">
-          <div class="demo-block">Dr. Anna Reiter</div>
-          <div class="demo-block">Dr. Jonas Wilk</div>
-          <div class="demo-block">Team, reception</div>
-        </div>
-        <p class="demo-note">The practice photographs sit here in the finished site. Pictures are &euro;2 each above the package.</p>
-      </section>
-
-      <section class="demo-sec" id="prices">
-        <h2>Prices</h2>
-        <ul class="demo-list">
-          <li><span>Check-up</span><span>&euro;45</span></li>
-          <li><span>Cleaning</span><span>&euro;90</span></li>
-          <li><span>Filling, small</span><span>from &euro;80</span></li>
-        </ul>
-      </section>
-
-      <section class="demo-sec" id="questions">
-        <h2>Questions</h2>
-        <div class="demo-grid">
-          <div class="demo-card">
-            <h3>Do you take new patients?</h3>
-            <p>Yes. Call or write, and we find a first date within two weeks.</p>
-          </div>
-          <div class="demo-card">
-            <h3>Does my insurance pay?</h3>
-            <p>Public insurance covers the basics. We list the rest before we start.</p>
+      <section class="row" id="questions">
+        <div>
+          <h2>Questions</h2>
+          <div class="demo-grid">
+            <div class="demo-card">
+              <h3>Do you take new patients?</h3>
+              <p>Yes. Call or write, and we find a first date within two weeks.</p>
+            </div>
+            <div class="demo-card">
+              <h3>Does my insurance pay?</h3>
+              <p>Public insurance covers the basics. We list the rest before we start.</p>
+            </div>
           </div>
         </div>
+        <div class="demo-block">Waiting room</div>
       </section>
 
-      <section class="demo-sec" id="map">
-        <h2>Find us</h2>
+      <section class="row row--flip" id="map">
         <div class="demo-block">Google Maps &middot; Parkstra&szlig;e 21, 80331 Munich</div>
+        <div>
+          <h2>Find us</h2>
+          <p>Two minutes from the park gate, on the ground floor. Buses stop in front of the door.</p>
+        </div>
       </section>
 
-      <section class="demo-sec" id="contact">
-        <h2>Book a visit</h2>
-        <div class="demo-grid">
-          <div class="demo-card">
-            <h3>Phone</h3>
-            <p>089 000 000</p>
-          </div>
-          <div class="demo-card">
-            <h3>Email</h3>
-            <p>termin@praxisampark.example</p>
-          </div>
-          <div class="demo-card">
-            <h3>Hours</h3>
-            <p>Monday to Friday, 08:00 to 17:00</p>
+      <section class="row" id="contact">
+        <div>
+          <h2>Book a visit</h2>
+          <div class="demo-grid">
+            <div class="demo-card">
+              <h3>Phone</h3>
+              <p>089 000 000</p>
+            </div>
+            <div class="demo-card">
+              <h3>Email</h3>
+              <p>termin@praxisampark.example</p>
+            </div>
+            <div class="demo-card">
+              <h3>Hours</h3>
+              <p>Monday to Friday, 08:00 to 17:00</p>
+            </div>
           </div>
         </div>
-        <p class="demo-note">Premium has 8 pages, 10 link buttons, 40 pictures, a map, an animation and 3 updates inside the price.</p>
+        <div>
+          <p class="demo-note">Premium has 8 pages, 10 link buttons, 40 pictures, a map, an animation and 3 updates inside the price.</p>
+        </div>
       </section>
 
       <footer class="demo-foot">

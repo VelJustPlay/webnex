@@ -9,6 +9,50 @@
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="demo.css">
+  <style>
+    /* Layout: full-bleed cover, then a two-column work grid and one wide quote row. */
+    body { overflow-x: hidden; }
+    .demo-head { border-bottom: 0; }
+    .demo-cover {
+      margin-inline: calc(50% - 50vw);
+      background: var(--ink);
+      color: #fff;
+      padding: 96px 20px 84px;
+    }
+    .demo-cover-inner { max-width: 1120px; margin: 0 auto; }
+    .demo-cover .demo-kicker { color: rgba(255, 255, 255, 0.6); }
+    .demo-cover h1 {
+      margin: 0 0 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(44px, 9vw, 108px);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      max-width: 15ch;
+    }
+    .demo-cover h1 em { font-style: italic; }
+    .demo-cover .demo-lede { color: rgba(255, 255, 255, 0.7); max-width: 46ch; }
+    .demo-cover .demo-btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .work-grid .demo-block { min-height: 240px; }
+    .work-grid .demo-block:first-child { grid-column: 1 / -1; min-height: 340px; }
+    .quote-row {
+      margin: 8px 0 0;
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(22px, 3.2vw, 36px);
+      line-height: 1.25;
+      color: var(--ink);
+      max-width: 26ch;
+    }
+    @media (max-width: 640px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .demo-cover { padding: 64px 16px 56px; }
+    }
+  </style>
 </head>
 <body class="theme-serif">
   <div class="demo-bar">
@@ -35,24 +79,28 @@
     </header>
 
     <main id="top">
-      <section class="demo-hero">
-        <p class="demo-kicker">Weddings and portraits &middot; Hamburg</p>
-        <h1>Quiet frames.<br><em>Long memory.</em></h1>
-        <p class="demo-lede">I photograph weddings, families and small business portraits in daylight, without posing people into a picture they do not recognise.</p>
-        <div class="demo-actions">
-          <a class="demo-btn" href="#packages">See packages</a>
-          <a class="demo-btn demo-btn--ghost" href="#work">View the work</a>
+      <section class="demo-cover">
+        <div class="demo-cover-inner">
+          <p class="demo-kicker">Weddings and portraits &middot; Hamburg</p>
+          <h1>Quiet frames.<br><em>Long memory.</em></h1>
+          <p class="demo-lede">I photograph weddings, families and small business portraits in daylight, without posing people into a picture they do not recognise.</p>
+          <div class="demo-actions">
+            <a class="demo-btn" href="#packages">See packages</a>
+            <a class="demo-btn demo-btn--ghost" href="#work">View the work</a>
+          </div>
         </div>
       </section>
 
       <section class="demo-sec" id="work">
         <h2>Recent work</h2>
-        <div class="demo-grid">
+        <div class="work-grid">
           <div class="demo-block">Wedding, Altona</div>
           <div class="demo-block">Portrait, studio</div>
           <div class="demo-block">Family, park</div>
         </div>
       </section>
+
+      <p class="quote-row">&ldquo;She was there for the quiet minutes, and those are the pictures we keep on the wall.&rdquo;</p>
 
       <section class="demo-sec" id="packages">
         <h2>Packages</h2>

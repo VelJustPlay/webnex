@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo — Mira, about me (OnePage) | WebNex</title>
+  <meta name="description" content="WebNex demo: a one-page about me site for one person. OnePage package, €7, with a profile picture, a short text and contact links.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    /* This page uses its own layout: a centred column, one photo, one short text. */
+    .demo-site--about { max-width: 720px; }
+    .demo-site--about .demo-head { justify-content: center; border-bottom: 0; padding: 30px 0 0; }
+    .demo-site--about .demo-nav { display: none; }
+    .demo-site--about .demo-hero {
+      text-align: center;
+      padding: 46px 0 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    .demo-site--about .demo-avatar {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: #fff;
+    }
+    .demo-site--about .demo-hero h1 { max-width: none; font-size: clamp(34px, 7vw, 62px); }
+    .demo-site--about .demo-lede { margin-inline: auto; font-size: 17px; }
+    .demo-site--about .demo-actions { justify-content: center; }
+    .demo-site--about .demo-sec { padding: 40px 0; text-align: left; max-width: 520px; margin-inline: auto; }
+    .demo-site--about .demo-sec h2 { font-size: 20px; }
+    .demo-about-facts { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: 8px; }
+    .demo-about-facts div {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .demo-about-facts div span:first-child { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <strong>WebNex demo</strong>
+    <span>OnePage &middot; &euro;7 &middot; for one person</span>
+    <div class="demo-bar-links">
+      <a href="../order.html#plans">Order this style</a>
+      <a href="../demos.html">All demos</a>
+      <a href="../index.html">WebNex</a>
+    </div>
+  </div>
+
+  <div class="demo-site demo-site--about">
+    <header class="demo-head">
+      <a class="demo-brand" href="#top"><span class="demo-mark">M</span> Mira K.</a>
+    </header>
+
+    <main id="top">
+      <section class="demo-hero">
+        <div class="demo-avatar" aria-hidden="true">MK</div>
+        <p class="demo-kicker">Leipzig &middot; Illustration student</p>
+        <h1>Hello, I am Mira.</h1>
+        <p class="demo-lede">I draw, I take slow photos of streets, and I am learning to make websites. This page is my corner of the internet: a short hello, a few facts, and the best way to reach me.</p>
+        <div class="demo-actions">
+          <a class="demo-btn" href="#contact">Write to me</a>
+          <a class="demo-btn demo-btn--ghost" href="#about">A little more</a>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="about">
+        <h2>About me</h2>
+        <p>I study illustration in my third year. Most of my work is ink on paper, and lately a lot of it is buildings that I pass on my way to the tram. I keep one drawing every day.</p>
+        <p>This page has no shop and no booking. It is only me, my pictures and my links.</p>
+      </section>
+
+      <section class="demo-sec" id="facts">
+        <h2>Facts</h2>
+        <div class="demo-about-facts">
+          <div><span>City</span><span>Leipzig</span></div>
+          <div><span>Work</span><span>Ink, pencil, a little code</span></div>
+          <div><span>Open to</span><span>Small commissions, friendly mail</span></div>
+          <div><span>Updates</span><span>Not in OnePage, but I can update this page by email</span></div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="contact">
+        <h2>Contact</h2>
+        <p>The quickest way is a message. I answer in a day or two.</p>
+        <div class="demo-actions">
+          <a class="demo-btn" href="#top">Email me</a>
+          <a class="demo-btn demo-btn--ghost" href="#top">Instagram</a>
+          <a class="demo-btn demo-btn--ghost" href="#top">My sketchbook</a>
+        </div>
+      </section>
+
+      <footer class="demo-foot">
+        <span>Mira K. &mdash; demo site by WebNex</span>
+        <span>One page, &euro;7, one person</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

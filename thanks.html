@@ -4,43 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thank you — WebNex</title>
-  <meta name="description" content="Thank you for choosing WebNex. Send us one email with your package and we start the work.">
+  <meta name="description" content="Thank you for choosing WebNex. Keep your order picture and send us one email with your package.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <meta property="og:title" content="Thank you — WebNex">
-  <meta property="og:description" content="Thank you for choosing WebNex. Send us an email to start.">
+  <meta property="og:description" content="Your WebNex order is ready. Save the picture and send one email.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://veljustplay.github.io/webnex/assets/webnex-share.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://veljustplay.github.io/webnex/assets/webnex-share.png">
+  <meta property="og:image" content="assets/webnex-share.png">
   <script>
     document.documentElement.classList.add("js");
     window.setTimeout(function () {
       if (!window.__webnexReady) document.documentElement.classList.remove("js");
     }, 2500);
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=5">
+  <link rel="stylesheet" href="assets/styles.css?v=9">
+  <link rel="stylesheet" href="assets/liquid.css?v=13">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header site-header--liquid">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="WebNex home">
         <img src="assets/logo-white.png" alt="WebNex" width="700" height="215">
       </a>
       <nav class="nav" id="primary-nav" aria-label="Main">
-        <a href="index.html#what">What we do</a>
+        <a href="index.html#process">How it works</a>
         <a href="demos.html">Examples</a>
-        <a href="pricing.html">Prices</a>
-        <a href="order.html">Order</a>
-        <a href="index.html#faq">FAQ</a>
-        <a class="nav-panel-cta" href="order.html">Change your package</a>
+        <a href="packages.html">Packages</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-panel-cta" href="mailto:webnex.web@proton.me?subject=WebNex%20order">Email us</a>
       </nav>
-      <a class="btn btn--solid header-cta" href="mailto:webnex.web@proton.me?subject=WebNex%20order">
+      <a class="btn header-cta" href="mailto:webnex.web@proton.me?subject=WebNex%20order">
         Email us
         <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M9.5 2.5H3.4M9.5 2.5V8.6" stroke="currentColor" stroke-width="1.4"/></svg>
       </a>
@@ -51,59 +47,85 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero liquid-hero edit-hero">
       <div class="wrap">
         <div class="hero-top">
-          <p class="eyebrow"><span class="num">WebNex</span> Order</p>
+          <p class="eyebrow">Order ready</p>
           <span class="mono muted" data-plan-meta>Average price. Always negotiable.</span>
         </div>
         <h1 class="page-title">Thank you for<br><em>choosing us.</em></h1>
         <div class="page-hero-foot">
-          <p class="lede">Send us one email with the list below. We reply with the next steps and the price we agree together.</p>
+          <p class="lede">Your picture is made. Keep it, and send us one email with the list below. We reply with the next steps and the price we agree together.</p>
           <p class="currency">Bank transfer only<br>OnePage: full €7<br>Others: 50% / 50%</p>
         </div>
+        <nav class="flow" aria-label="Order steps">
+          <ol>
+            <li class="is-done"><a href="packages.html"><span class="flow__num">1</span><span><b>Pick a package</b><em>Done.</em></span></a></li>
+            <li class="is-done"><a href="packages.html"><span class="flow__num">2</span><span><b>Add extras</b><em>Done.</em></span></a></li>
+            <li class="is-current"><span class="flow__num">3</span><span><b>Save and email</b><em>Keep the picture, then write to us.</em></span></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
 
-        <div class="thanks-card reveal">
-          <div>
+    <section class="section" style="padding-top: clamp(20px, 3vw, 34px);">
+      <div class="wrap">
+        <div class="thanks-wrap" data-thanks hidden>
+          <div class="thanks-summary liquid-card reveal">
             <p class="thanks-label">Your package</p>
-            <p class="thanks-plan" data-plan-name>Your plan</p>
+            <h2 class="thanks-plan" data-plan-name>Your plan</h2>
             <p class="thanks-price" data-plan-price>Write us for the price</p>
             <p class="thanks-extras" data-plan-extras hidden></p>
-            <p class="thanks-extras" data-plan-wish hidden></p>
+            <p class="thanks-extras thanks-wish" data-plan-wish hidden></p>
             <p class="thanks-note" data-plan-note hidden></p>
+
+            <div class="thanks-actions">
+              <a class="btn btn--solid" href="mailto:webnex.web@proton.me?subject=WebNex%20order">
+                Email us
+                <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M9.5 2.5H3.4M9.5 2.5V8.6" stroke="currentColor" stroke-width="1.4"/></svg>
+              </a>
+              <a class="link-quiet" href="packages.html">All 26 packages</a>
+            </div>
+
+            <div class="thanks-steps">
+              <h3>What happens next</h3>
+              <ol>
+                <li>You send the email with your logo, pictures and contact details.</li>
+                <li>We confirm the package, the extras and the final price in writing.</li>
+                <li>You pay half, we build, and you pay the rest before we hand over the files.</li>
+              </ol>
+            </div>
+
+            <a class="thanks-email" href="mailto:webnex.web@proton.me">webnex.web@proton.me</a>
+            <p class="edit-sum__note" style="margin-top: 10px;">The email on the picture is always the same. We answer in 1 working day.</p>
           </div>
+
+          <div class="thanks-picture liquid-card reveal">
+            <div class="order-card-wrap" data-order-wrap>
+              <p class="order-card-label">Your confirmation picture</p>
+              <a class="order-card-link" data-order-link href="#" download type="image/png" rel="noopener">
+                <img class="order-card" data-order-image alt="Your WebNex order picture" width="1080" height="1600">
+              </a>
+              <canvas data-order-canvas width="1080" height="1600" hidden></canvas>
+              <p class="order-card-note">Keep this picture. It shows your order and our name. If the button does not save it, press and hold the picture and save it.</p>
+              <p class="order-card-file" data-order-file hidden></p>
+              <button class="btn btn--solid btn--wide order-card-btn" type="button" data-order-download>
+                Save the picture as a PNG file
+                <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg>
+              </button>
+            </div>
+            <p class="order-card-note" data-card-error hidden>The picture did not build in this browser. Write to webnex.web@proton.me and we send it to you.</p>
+          </div>
+        </div>
+
+        <div class="liquid-card thanks-summary" data-empty>
+          <p class="thanks-label">No order yet</p>
+          <h2 class="thanks-plan">Pick a package first.</h2>
+          <p class="thanks-note">Choose one of the 26 packages, edit it, and your picture will be here.</p>
           <div class="thanks-actions">
-            <a class="btn btn--wide" href="mailto:webnex.web@proton.me?subject=WebNex%20order">
-              Email us
-              <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M9.5 2.5H3.4M9.5 2.5V8.6" stroke="currentColor" stroke-width="1.4"/></svg>
-            </a>
-            <a class="link-quiet" href="order.html">Change package</a>
+            <a class="btn btn--solid" href="packages.html">See all 26 packages</a>
+            <a class="link-quiet" href="packages.html#custom">Build a custom order</a>
           </div>
-        </div>
-
-        <div class="send-list reveal">
-          <p class="send-list-title">Put this in the email</p>
-          <ul>
-            <li><span>Logo</span>A file, PNG or SVG if you have it</li>
-            <li><span>Pictures</span>Your best photos. Good to have, not required</li>
-            <li><span>Colours and layout</span>Colours you like, or a site you like</li>
-            <li><span>Contact details</span>Phone, email, opening hours</li>
-            <li><span>Address</span>Optional, if people come to your door</li>
-          </ul>
-        </div>
-
-        <div class="order-card-wrap" data-order-wrap hidden>
-          <p class="order-card-label">Your confirmation</p>
-          <a class="order-card-link" data-order-link href="#" download type="image/png" rel="noopener">
-            <img class="order-card" data-order-image alt="Your order card with the WebNex logo" width="1080" height="1600">
-          </a>
-          <canvas data-order-canvas width="1080" height="1600" hidden></canvas>
-          <p class="order-card-note">Keep this picture. It shows your order and our name. If the button does not save it, press and hold the picture and save it.</p>
-          <p class="order-card-file" data-order-file hidden></p>
-          <button class="btn btn--wide order-card-btn" type="button" data-order-download>
-            Save the picture as a PNG file
-            <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg>
-          </button>
         </div>
       </div>
     </section>
@@ -114,7 +136,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <img src="assets/logo-black.png" alt="WebNex" width="700" height="215">
-          <p>A two-person web studio. We design and build websites for small businesses — negotiable prices, clean builds, files handed over.</p>
+          <p>A two-person web studio. We design and build websites for small businesses. Negotiable prices, clean builds, files handed over.</p>
         </div>
         <div class="footer-col">
           <h3>Site</h3>
@@ -122,19 +144,17 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="index.html#what">What we do</a></li>
             <li><a href="demos.html">Examples</a></li>
-            <li><a href="index.html#process">Process</a></li>
-            <li><a href="index.html#need">What we need</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="packages.html#custom">Custom order</a></li>
             <li><a href="index.html#faq">FAQ</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h3>Prices</h3>
           <ul>
-            <li><a href="pricing.html#packages">Packages</a></li>
-            <li><a href="order.html">Start an order</a></li>
-            <li><a href="pricing.html#extras">Extra services</a></li>
-            <li><a href="pricing.html#updates">Paid updates</a></li>
-            <li><a href="pricing.html#conditions">Conditions</a></li>
+            <li><a href="packages.html#packages">All 26 packages</a></li>
+            <li><a href="edit.html?plan=onepage">OnePage €7</a></li>
+            <li><a href="packages.html#custom">Build a custom order</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -158,83 +178,86 @@
     </div>
   </footer>
 
-  <script src="assets/main.js"></script>
-  <script src="assets/order-card.js?v=13"></script>
+  <script src="assets/plans.js?v=4"></script>
+  <script src="assets/order-card.js?v=18"></script>
   <script>
     (function () {
-      var plans = {
-        onepage: { name: "OnePage", price: 7, meta: "1 page" },
-        starter: { name: "Starter", price: 149, meta: "1–3 pages" },
-        business: { name: "Business", price: 249, meta: "4–6 pages" },
-        premium: { name: "Premium", price: 399, meta: "7–10 pages" },
-        custom: { name: "Custom order", price: 0, meta: "your own mix" }
-      };
-      var params = new URLSearchParams(window.location.search);
-      var key = String(params.get("plan") || "").toLowerCase();
-      var plan = plans[key];
-      if (!plan) return;
+      "use strict";
 
-      var extras = (params.get("extras") || "").trim();
+      var data = window.webnexPlans;
+      var lib = window.webnexOrderCard;
+      var order = lib ? lib.readOrder(window.location.search) : null;
+      var wrap = document.querySelector("[data-thanks]");
+      var empty = document.querySelector("[data-empty]");
 
-      // Whole euros stay short. Cents show two digits.
-      function price(value) {
-        if (lib && lib.formatPrice) return lib.formatPrice(value);
-        var rounded = Math.round(Number(value) * 100) / 100;
-        return rounded % 1 === 0 ? String(rounded) : rounded.toFixed(2);
+      if (!order) {
+        if (empty) empty.hidden = false;
+        return;
       }
 
-      // The shown total comes from the plan and the listed extras, never from the address bar.
-      var lib = window.webnexOrderCard;
-      var parsed = lib ? lib.readOrder(window.location.search) : null;
-      var total = parsed ? parsed.total : plan.price;
-      var custom = key === "custom";
-      var priceText = custom
-        ? "€" + price(total) + " · your own mix"
-        : "€" + plan.price + " · " + plan.meta;
+      if (wrap) wrap.hidden = false;
+      if (empty) empty.hidden = true;
 
-      document.querySelector("[data-plan-name]").textContent = plan.name;
+      var plan = data.byKey(order.key);
+      var params = new URLSearchParams(window.location.search);
+      var extras = (params.get("extras") || "").trim();
+      var gold = order.key === "onepage";
+      var custom = order.key === "custom";
+
+      var wish = "";
+      try { wish = (window.sessionStorage.getItem("webnex-wish") || "").trim(); } catch (error) {}
+      order.wish = wish;
+
+      function price(value) {
+        return data.formatPrice(value);
+      }
+
+      var priceText = custom
+        ? "€" + price(order.total) + " · your own mix · custom price"
+        : "€" + price(order.total) + " total · " + order.meta + " · average price";
+
+      document.querySelector("[data-plan-name]").textContent = order.name;
       document.querySelector("[data-plan-price]").textContent = priceText;
-      document.querySelector("[data-plan-meta]").textContent = priceText + (custom ? " · custom price" : " · average price");
+      document.querySelector("[data-plan-meta]").textContent = priceText;
+      document.title = "Thank you — " + order.name + " — WebNex";
 
       var noteNode = document.querySelector("[data-plan-note]");
       if (noteNode) {
-        if (key === "onepage") {
-          noteNode.textContent = "OnePage is for one person or a small group of friends. It is not for a business, a firm, a shop or a restaurant. You send the full €7 by bank transfer, and you have 3 days to send it and to change your mind.";
+        if (gold) {
+          noteNode.textContent = "OnePage is for one person or a small group of friends. It is not for a business, a firm, a shop or a restaurant. It starts at €7, and each extra goes on top at its list price. You send the full total by bank transfer, and you have 3 days after our confirmation to send it and to change your mind.";
           noteNode.hidden = false;
         } else if (custom) {
-          noteNode.textContent = "A custom order starts at €30. Each page and extra you add goes on top at its list price. If your order matches one of our packages, you pay the package price.";
+          noteNode.textContent = "A custom order starts at €22. Each page and extra goes on top at its list price. If your order matches one of our packages, you pay the package price.";
           noteNode.hidden = false;
         }
       }
 
       var extrasNode = document.querySelector("[data-plan-extras]");
       if (extras) {
-        extrasNode.textContent = (custom ? "Your order: " : "Extras: ") + extras + " — about €" + price(total) + " in total.";
+        extrasNode.textContent = (custom ? "Your order: " : "Extras: ") + extras + " — about €" + price(order.total) + " in total.";
         extrasNode.hidden = false;
       }
 
-      var wish = "";
-      try { wish = (window.sessionStorage.getItem("webnex-wish") || "").trim(); } catch (error) {}
-
-      if (wish) {
-        var wishNode = document.querySelector("[data-plan-wish]");
-        wishNode.textContent = "Your wish: " + wish;
+      var wishNode = document.querySelector("[data-plan-wish]");
+      if (wish && wishNode) {
+        wishNode.textContent = "Your note: " + wish;
         wishNode.hidden = false;
       }
 
-      var body = ["Package: " + plan.name + " (" + priceText + ")"];
+      // The email text carries the same order as the picture.
+      var body = ["Package: " + order.name + " (" + priceText + ")"];
       if (extras) body.push("Extras: " + extras);
-      body.push("Average total: €" + price(total));
+      body.push("Average total: €" + price(order.total));
       body.push("The price is negotiable.");
       body.push("");
-      if (key === "onepage") {
+      if (gold) {
         body.push("Payment: I pay the full amount by bank transfer, inside 3 days.");
       } else {
         body.push("Payment: I pay 50% at the start and 50% before delivery by bank transfer.");
       }
       body.push("Please send me the written confirmation and the payment details.");
       body.push("If you start earlier than 14 days after the order and I cancel, I pay for the work already done.");
-      if (wish) body.push("My wish: " + wish);
+      if (wish) body.push("My note: " + wish);
       body.push("");
       body.push("My business: ");
       body.push("");
@@ -246,99 +269,71 @@
       body.push("- Optional: address");
 
       var mailLink = document.querySelector(".thanks-actions .btn");
-      var mailHref =
-        "mailto:webnex.web@proton.me?subject=" +
-        encodeURIComponent("WebNex order – " + plan.name + " – €" + price(total)) +
-        "&body=" +
-        encodeURIComponent(body.join("\n"));
-      mailLink.href = mailHref;
-      document.title = "Thank you — " + plan.name + " — WebNex";
+      if (mailLink) {
+        mailLink.href = "mailto:webnex.web@proton.me?subject=" +
+          encodeURIComponent("WebNex order – " + order.name + " – €" + price(order.total)) +
+          "&body=" + encodeURIComponent(body.join("\n"));
+      }
 
-      var card = lib;
-      var order = parsed;
       var canvas = document.querySelector("[data-order-canvas]");
+      var image = document.querySelector("[data-order-image]");
+      var link = document.querySelector("[data-order-link]");
+      var file = document.querySelector("[data-order-file]");
       var download = document.querySelector("[data-order-download]");
-      // The picture on the page is a real PNG image, not a drawing area.
+      var picture = document.querySelector(".thanks-picture");
+
       function paint() {
-        card.draw(canvas, order);
+        if (!canvas || !lib) return;
+        lib.draw(canvas, order);
 
         var dataUrl = canvas.toDataURL("image/png");
-        var name = card.fileName(order);
-        var image = document.querySelector("[data-order-image]");
-        var link = document.querySelector("[data-order-link]");
+        var name = lib.fileName(order);
 
         if (image) image.src = dataUrl;
         if (link) {
           link.href = dataUrl;
           link.download = name;
         }
-
-
-        var file = document.querySelector("[data-order-file]");
         if (file) {
           file.textContent = "File name: " + name;
           file.hidden = false;
         }
       }
 
-      function ready() {
-        if (!order || !canvas || !card) return;
-        window.__webnexCardOrder = order;
-
-        try {
-          paint();
-        } catch (error) {
-          var failed = document.querySelector(".order-card-note");
-          if (failed) failed.textContent = "The picture did not build in this browser. Write to webnex.web@proton.me and we send it to you.";
-          return;
-        }
-
-        document.querySelector("[data-order-wrap]").hidden = false;
+      try {
+        paint();
+      } catch (error) {
+        if (picture) picture.classList.add("is-failed");
+        var errorNode = document.querySelector("[data-card-error]");
+        if (errorNode) errorNode.hidden = false;
+        return;
       }
 
-      function repaint() {
-        if (!order) return;
+      // The logo may still load. Paint again when it does.
+      if (lib.whenReady) lib.whenReady(function () {
         try { paint(); } catch (error) {}
-      }
+      });
 
-      var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : null;
-      if (fonts) fonts.then(repaint);
-      if (card && card.whenReady) card.whenReady(repaint);
-
-      if (canvas && download && card) {
+      if (download && lib) {
         download.addEventListener("click", function (event) {
-          if (!order) return;
           event.preventDefault();
+          var fresh = Object.assign({}, order, { id: lib.makeOrderId(order.key) });
+          var name = lib.fileName(fresh);
 
-          // A new id for this press, so a second press never overwrites the first file.
-          var fresh = Object.assign({}, order, { id: card.makeOrderId(order.key) });
-          var name = card.fileName(fresh);
-
-          card.save(card.makePicture(fresh), name, function (ok, mode) {
-            if (!ok && mode !== "cancel") download.textContent = "Try again";
-
-            // The picture link keeps the name of the last saved file.
-            var linkEl = document.querySelector("[data-order-link]");
-            if (linkEl && ok) linkEl.download = name;
-
+          lib.save(lib.makePicture(fresh), name, function (ok, mode) {
             var note = document.querySelector(".order-card-note");
             if (!ok) {
-              note.textContent = "Your browser did not start the file. Press and hold the picture, then save it.";
+              if (note) note.textContent = "Your browser did not start the file. Press and hold the picture, then save it.";
             } else if (mode === "share") {
-              note.textContent = "Choose where to keep it in the menu. The file is " + name + ".";
+              if (note) note.textContent = "Choose where to keep it in the menu. The file is " + name + ".";
             } else {
-              note.textContent = "Saved as " + name + ". Check your downloads folder.";
+              if (note) note.textContent = "Saved as " + name + ". Check your downloads folder.";
             }
           });
         });
       }
-
-      var saved = "";
-      try { saved = (window.sessionStorage.getItem("webnex-wish") || "").trim(); } catch (error) {}
-      if (saved) order.wish = saved;
-
-      ready();
     })();
   </script>
+  <script src="assets/main.js"></script>
 </body>
 </html>

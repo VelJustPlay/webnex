@@ -1,4 +1,6 @@
 .cloud-attachments/
 .freebuff/
 .DS_Store
+Thumbs.db
 tools/
+webnex-tests/

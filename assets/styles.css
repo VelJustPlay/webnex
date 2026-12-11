@@ -1596,20 +1596,21 @@ body.nav-open {
 .jump {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 34px;
+  gap: 6px 24px;
+  margin-top: 30px;
 }
 
 .jump a {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
-  border: 1px solid var(--line-2);
-  padding: 13px 14px;
-  border-radius: var(--r-sm);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  border: 0;
+  padding: 3px 0;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 /* price rows */
@@ -2237,18 +2238,9 @@ body::after {
   color: var(--ink);
 }
 
-.jump a {
-  background: linear-gradient(var(--ink), var(--ink)) no-repeat left center;
-  background-size: 0% 100%;
-  transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-    color 0.3s ease, border-color 0.3s ease;
-}
-
 .jump a:hover {
-  background-color: transparent;
-  background-size: 100% 100%;
-  border-color: var(--ink);
-  color: var(--paper);
+  color: var(--ink);
+  border-bottom-color: currentColor;
 }
 
 .brand img {
@@ -3958,4 +3950,69 @@ h4 {
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--muted) !important;
+}
+
+/* ---------- no template tells ---------- */
+
+/* Square buttons, not pills. */
+.btn {
+  border-radius: 6px;
+}
+
+/* No sparkle, no glowing rings, no drifting orb. */
+.hero-star,
+.brandband::before,
+.cta-art {
+  display: none;
+}
+
+/* Content is simply there. No blur-in, no lift. */
+.js .reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+
+/* Footer facts read as text, not as a tiny cap row. */
+.footer-bottom {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+}
+
+/* Include rows and demo tags read as text too. */
+.includes span,
+.example-tag,
+.example-go {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.includes span {
+  font-size: 12px;
+}
+
+.example-tag,
+.example-go {
+  font-size: 12px;
+}
+
+/* Small labels on the thank you page. */
+.thanks-label,
+.link-quiet,
+.thanks-steps h3 {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.thanks-label,
+.link-quiet {
+  font-size: 12.5px;
+}
+
+.thanks-steps h3 {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
 }

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit your order — WebNex</title>
+  <meta name="description" content="Choose your WebNex extras, see the full price, then save your order picture and finish. OnePage starts at €7.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <meta property="og:title" content="Edit your order — WebNex">
+  <meta property="og:description" content="Edit your package, see the price, save the picture and go.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/webnex-share.png">
+  <script>
+    document.documentElement.classList.add("js");
+    window.setTimeout(function () {
+      if (!window.__webnexReady) document.documentElement.classList.remove("js");
+    }, 2500);
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9">
+  <link rel="stylesheet" href="assets/liquid.css?v=13">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header site-header--liquid">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="WebNex home">
+        <img src="assets/logo-white.png" alt="WebNex" width="700" height="215">
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="Main">
+        <a href="index.html#process">How it works</a>
+        <a href="demos.html">Examples</a>
+        <a href="packages.html">Packages</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-panel-cta" href="packages.html">Back to packages</a>
+      </nav>
+      <a class="btn header-cta" href="packages.html">Back to packages</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero liquid-hero edit-hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <p class="eyebrow">Edit your order</p>
+          <span class="mono muted" data-hero-meta>Average price. Always negotiable.</span>
+        </div>
+        <h1 class="page-title">Make it<br><em>yours.</em></h1>
+        <div class="page-hero-foot">
+          <p class="lede" data-hero-lede>Pick the extras that fit. The price changes with you. When it is right, save the picture and finish.</p>
+          <p class="currency">One picture<br>One email<br>One clear total</p>
+        </div>
+        <noscript>
+          <p class="section-note">This page needs JavaScript to show your package and the price. Turn it on, or <a class="link-quiet" href="mailto:webnex.web@proton.me?subject=WebNex%20order">write to us</a>.</p>
+        </noscript>
+        <nav class="flow" aria-label="Order steps">
+          <ol>
+            <li class="is-done"><a href="packages.html"><span class="flow__num">1</span><span><b>Pick a package</b><em>Change it any time.</em></span></a></li>
+            <li class="is-current"><span class="flow__num">2</span><span><b>Add extras</b><em>The total on the right follows.</em></span></li>
+            <li><span class="flow__num">3</span><span><b>Save and email</b><em>You keep the picture.</em></span></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="edit">
+      <div class="wrap edit-grid">
+        <div class="edit-col">
+          <article class="plan-card liquid-card reveal" data-plan-card>
+            <div class="plan-card__top">
+              <div>
+                <span class="plan-card__tag" data-plan-tag>Package</span>
+                <h2 class="plan-card__name" data-plan-name>Package</h2>
+              </div>
+              <p class="plan-card__price"><span class="cur">€</span><span data-plan-price>0</span></p>
+            </div>
+            <p class="plan-card__meta" data-plan-meta>1 page</p>
+            <p class="plan-card__desc" data-plan-desc>Loading your package.</p>
+            <ul class="plan-card__list" data-plan-list></ul>
+            <a class="plan-card__change" href="packages.html">All 26 packages</a>
+          </article>
+
+          <div class="edit-form liquid-card reveal">
+            <div class="edit-form__head">
+              <h2 class="edit-form__title">Edit the order</h2>
+              <p class="edit-form__note" data-form-note>Only the part above the package is charged.</p>
+            </div>
+            <div data-fields></div>
+
+            <label class="field" style="margin-top: 18px;">
+              <span class="field-label">Anything else you want <em><span data-wish-count>0</span> / 400</em></span>
+              <textarea data-wish rows="4" maxlength="400" placeholder="Example: a page for our menu, or the colours of our shop."></textarea>
+            </label>
+          </div>
+        </div>
+
+        <aside class="edit-sum liquid-card reveal">
+          <p class="edit-sum__label">Your total</p>
+          <p class="edit-sum__total"><span class="cur">€</span><span data-total>0</span></p>
+          <div class="edit-sum__lines" data-lines></div>
+          <p class="edit-sum__note" data-sum-note>Average price. The price stays negotiable.</p>
+          <button class="btn btn--solid btn--wide btn--lg" type="button" data-save>Save picture and finish</button>
+          <a class="edit-sum__fallback" href="packages.html" data-fallback>Nothing happens? Open the thank you page</a>
+          <p class="edit-sum__note">This saves your order as a PNG picture and opens the thank you page. The email on the picture is always webnex.web@proton.me.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo-black.png" alt="WebNex" width="700" height="215">
+          <p>A two-person web studio. We design and build websites for small businesses. Negotiable prices, clean builds, files handed over.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#what">What we do</a></li>
+            <li><a href="demos.html">Examples</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="packages.html#custom">Custom order</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Prices</h3>
+          <ul>
+            <li><a href="packages.html#packages">All 26 packages</a></li>
+            <li><a href="edit.html?plan=onepage">OnePage €7</a></li>
+            <li><a href="packages.html#custom">Build a custom order</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:webnex.web@proton.me">webnex.web@proton.me</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="impressum.html#datenschutz">Datenschutz</a></li>
+            <li>We answer in 1 working day</li>
+            <li>Prices in EUR</li>
+            <li>50% upfront, 50% before delivery</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-fineprint">If your custom order matches one of our packages, you pay the package price. OnePage at €7 is for one person or a small group of friends, not for a business, a firm, a shop or a restaurant. The demo sites are examples: the names are made up.</p>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> WebNex. All rights reserved.</span>
+        <span class="footer-date">Last update: 10 December 2026</span>
+        <span>Websites for small business</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/plans.js?v=4"></script>
+  <script src="assets/order-card.js?v=18"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var data = window.webnexPlans;
+      var params = new URLSearchParams(window.location.search);
+      var plan = data.byKey(String(params.get("plan") || "").toLowerCase());
+
+      if (!plan) {
+        window.location.replace("packages.html");
+        return;
+      }
+
+      var fieldsNode = document.querySelector("[data-fields]");
+      var totalNode = document.querySelector("[data-total]");
+      var linesNode = document.querySelector("[data-lines]");
+      var sumNote = document.querySelector("[data-sum-note]");
+      var formNote = document.querySelector("[data-form-note]");
+      var planCard = document.querySelector("[data-plan-card]");
+      var wishNode = document.querySelector("[data-wish]");
+      var wishCount = document.querySelector("[data-wish-count]");
+      var saveButton = document.querySelector("[data-save]");
+      var fallback = document.querySelector("[data-fallback]");
+      var busy = false;
+
+      // Fill the card with the package the user picked.
+      document.title = "Edit " + plan.name + " — WebNex";
+      document.querySelector("[data-plan-name]").textContent = plan.name;
+      document.querySelector("[data-plan-tag]").textContent = plan.gold ? "Best deal · OnePage" : plan.tag;
+      document.querySelector("[data-plan-price]").textContent = data.formatPrice(plan.price);
+      document.querySelector("[data-plan-meta]").textContent = plan.meta + " · average price";
+      document.querySelector("[data-plan-desc]").textContent = plan.desc;
+      document.querySelector("[data-plan-list]").innerHTML = plan.includes.map(function (item) {
+        return "<li>" + item + "</li>";
+      }).join("");
+      document.querySelector("[data-hero-meta]").textContent = plan.name + " · €" + data.formatPrice(plan.price);
+
+      if (plan.gold) planCard.classList.add("plan-card--gold");
+      if (plan.gold) {
+        document.querySelector("[data-hero-lede]").textContent = "OnePage starts at €7. Add the extras you need, then save your picture and finish.";
+      }
+
+      // Reusable markup for a count select.
+      function selectField(label, price, options, name) {
+        return '<label class="field">' +
+          '<span class="field-label">' + label + ' <em>' + price + "</em></span>" +
+          '<select data-extra="' + name + '">' + options + "</select>" +
+        "</label>";
+      }
+
+      function optionList(items) {
+        return items.map(function (item) {
+          return '<option value="' + item.value + '">' + item.label + "</option>";
+        }).join("");
+      }
+
+      // The extras that sit above the package.
+      var pageOptions = [{ value: 0, label: "None" }];
+      for (var p = 1; p <= 5; p += 1) {
+        pageOptions.push({ value: p, label: p + " extra " + (p === 1 ? "page" : "pages") + " · €" + p * data.extras.page });
+      }
+
+      var linkOptions = [{ value: 0, label: "None" }];
+      for (var l = 1; l <= 10; l += 1) {
+        linkOptions.push({ value: l, label: "+" + l + " " + (l === 1 ? "link" : "links") + " · €" + l * data.extras.link });
+      }
+
+      var imageOptions = [{ value: 0, label: "None" }];
+      [5, 10, 15, 20, 25, 30, 35, 40].forEach(function (count) {
+        imageOptions.push({ value: count, label: "+" + count + " pictures · €" + count * data.extras.image });
+      });
+
+      var updateOptions = [{ value: 0, label: "None" }];
+      [1, 2, 3].forEach(function (count) {
+        updateOptions.push({ value: count, label: "+" + count + " " + (count === 1 ? "update" : "updates") + " · €" + data.extras.update[count] });
+      });
+
+      function checkItem(key, label, included) {
+        if (included) {
+          return '<label class="tick is-included"><input type="checkbox" checked disabled> ' + label + " <em>inside</em></label>";
+        }
+        var price = key === "map" ? data.extras.map : key === "priority" ? data.extras.priority : data.extras.animation;
+        return '<label class="tick"><input type="checkbox" data-extra="' + key + '" data-price="' + price + '"> ' + label + " <em>€" + price + "</em></label>";
+      }
+
+      fieldsNode.innerHTML =
+        '<div class="edit-fields">' +
+          selectField("Extra pages", "€19 each", optionList(pageOptions), "pages") +
+          selectField("Extra links", "€4 each", optionList(linkOptions), "links") +
+          selectField("Extra pictures", "€1 each", optionList(imageOptions), "images") +
+          (plan.updates < 3 ? selectField("Extra updates", "from €4", optionList(updateOptions), "updates") : "") +
+        "</div>" +
+        '<p class="edit-block-title">Extras inside your package</p>' +
+        '<div class="maker-checks">' +
+          checkItem("map", "Google Maps", plan.maps) +
+          checkItem("priority", "Priority delivery", plan.priority) +
+          checkItem("animation", "Custom animation", plan.animation) +
+        "</div>" +
+        '<p class="edit-note">' + plan.links + " link buttons and " + plan.images + " pictures are inside " + plan.name + ". You pay only for the part above that. Updates inside: " + plan.updates + ".</p>";
+
+      var selects = Array.prototype.slice.call(fieldsNode.querySelectorAll("select[data-extra]"));
+      var checks = Array.prototype.slice.call(fieldsNode.querySelectorAll('input[type="checkbox"][data-extra]'));
+
+      function readExtras() {
+        var items = [];
+
+        {
+          var pages = document.querySelector('[data-extra="pages"]');
+          var links = document.querySelector('[data-extra="links"]');
+          var images = document.querySelector('[data-extra="images"]');
+          var updates = document.querySelector('[data-extra="updates"]');
+
+          if (pages && Number(pages.value)) {
+            var pageCount = Number(pages.value);
+            items.push({ label: pageCount + (pageCount === 1 ? " extra page" : " extra pages"), price: pageCount * data.extras.page });
+          }
+          if (links && Number(links.value)) {
+            var linkCount = Number(links.value);
+            items.push({ label: linkCount + (linkCount === 1 ? " extra link button" : " extra link buttons"), price: linkCount * data.extras.link });
+          }
+          if (images && Number(images.value)) {
+            var imageCount = Number(images.value);
+            items.push({ label: imageCount + " extra pictures", price: imageCount * data.extras.image });
+          }
+          if (updates && Number(updates.value)) {
+            var updateCount = Number(updates.value);
+            items.push({ label: updateCount + (updateCount === 1 ? " extra update" : " extra updates"), price: data.extras.update[updateCount] });
+          }
+
+          checks.forEach(function (box) {
+            if (!box.checked) return;
+            if (box.getAttribute("data-extra") === "map") items.push({ label: "Google Maps integration", price: data.extras.map });
+            if (box.getAttribute("data-extra") === "priority") items.push({ label: "Priority delivery", price: data.extras.priority });
+            if (box.getAttribute("data-extra") === "animation") items.push({ label: "Custom animation", price: data.extras.animation });
+          });
+        }
+
+        return items;
+      }
+
+      function sum(items) {
+        return items.reduce(function (total, item) { return total + item.price; }, 0);
+      }
+
+      function update() {
+        var items = readExtras();
+        var total = plan.price + sum(items);
+
+        totalNode.textContent = data.formatPrice(total);
+        linesNode.innerHTML = '<span><b>' + plan.name + '</b><em>€' + data.formatPrice(plan.price) + "</em></span>" +
+          items.map(function (item) {
+            return "<span>" + item.label + "<em>€" + data.formatPrice(item.price) + "</em></span>";
+          }).join("");
+
+        sumNote.textContent = "Average price. The price stays negotiable.";
+
+        if (fallback) {
+          fallback.href = thanksUrl({ extras: items });
+        }
+      }
+
+      function readWish() {
+        return wishNode ? wishNode.value.trim() : "";
+      }
+
+      function thanksUrl(order) {
+        var items = order.extras || [];
+        var href = "thanks.html?plan=" + encodeURIComponent(plan.key) +
+          "&total=" + (plan.price + sum(items));
+        if (items.length) {
+          href += "&extras=" + encodeURIComponent(
+            items.map(function (item) { return item.label + " €" + item.price; }).join(" · ")
+          );
+        }
+        return href;
+      }
+
+      selects.forEach(function (element) {
+        element.addEventListener("change", update);
+      });
+      checks.forEach(function (element) {
+        element.addEventListener("change", update);
+      });
+      if (wishNode) {
+        wishNode.addEventListener("input", function () {
+          wishCount.textContent = String(wishNode.value.length);
+        });
+      }
+
+      // Remember the note for the thank you page and the picture.
+      try {
+        var savedWish = window.sessionStorage.getItem("webnex-wish");
+        if (savedWish && wishNode) {
+          wishNode.value = savedWish;
+          wishCount.textContent = String(savedWish.length);
+        }
+      } catch (error) {}
+
+      update();
+
+      function orderNow() {
+        var extras = readExtras();
+        return {
+          key: plan.key,
+          name: plan.name,
+          meta: plan.meta,
+          note: "average price",
+          price: plan.price,
+          extras: extras,
+          total: plan.price + sum(extras),
+          wish: readWish(),
+          id: window.webnexOrderCard ? window.webnexOrderCard.makeOrderId(plan.key) : plan.key.toUpperCase()
+        };
+      }
+
+      if (saveButton) {
+        saveButton.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (busy) return;
+
+          var order = orderNow();
+          var url = thanksUrl(order);
+          if (fallback) fallback.href = url;
+
+          try {
+            if (order.wish) window.sessionStorage.setItem("webnex-wish", order.wish);
+          } catch (error) {}
+
+          busy = true;
+          saveButton.classList.add("edit-busy");
+          saveButton.textContent = "Saving your picture…";
+
+          var moved = false;
+          function move() {
+            if (moved) return;
+            moved = true;
+            window.location.href = url;
+          }
+
+          if (!window.webnexOrderCard) {
+            move();
+            return;
+          }
+
+          try {
+            window.webnexOrderCard.save(
+              window.webnexOrderCard.makePicture(order),
+              window.webnexOrderCard.fileName(order),
+              move
+            );
+          } catch (error) {
+            move();
+          }
+
+          // On a computer the page always goes on, even if the file is blocked.
+          // On a phone the share menu needs time, so the page waits for the callback.
+          if (!window.webnexOrderCard.isPhone || !window.webnexOrderCard.isPhone()) {
+            window.setTimeout(move, 4000);
+          }
+        });
+      }
+    })();
+  </script>
+  <script src="assets/main.js"></script>
+</body>
+</html>

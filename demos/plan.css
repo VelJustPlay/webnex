@@ -1,0 +1,167 @@
+/* Shared shell for the 25 package demos.
+   Each demo adds its own palette and layout with a small CSS block. */
+
+* { box-sizing: border-box; }
+
+.demo-site {
+  min-height: 60vh;
+}
+
+.demo-site .demo-head {
+  margin-bottom: 0;
+}
+
+.demo-head .demo-brand {
+  color: var(--fg);
+}
+
+.demo-head .demo-mark {
+  color: var(--fg);
+}
+
+.demo-head .demo-nav a {
+  color: var(--muted);
+}
+
+.demo-head .demo-nav a:hover {
+  color: var(--fg);
+}
+
+.demo-foot a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+}
+
+/* Small shared parts the demos use. */
+
+.p-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.p-shot {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.p-shot::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.p-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.p-rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+.p-link {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.p-link:hover {
+  border-color: var(--fg);
+}
+
+/* Lightbox, used by Gallery and Studio. */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  padding: 28px;
+  background: rgba(8, 8, 8, 0.9);
+}
+
+.lightbox.is-open {
+  display: grid;
+}
+
+.lightbox__art {
+  width: min(820px, 84vw);
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox__cap {
+  margin: 14px 0 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  padding: 8px 12px;
+  font: 500 10px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lightbox__close:hover {
+  border-color: #fff;
+}
+
+/* Motion demo. */
+
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.motion-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Multilingual demo. */
+
+.lang-btn {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -4,10 +4,32 @@
   "use strict";
 
   var PLANS = {
-    onepage: { name: "OnePage", price: 7, meta: "1 page", note: "fixed price" },
-    starter: { name: "Starter", price: 149, meta: "1–3 pages" },
-    business: { name: "Business", price: 249, meta: "4–6 pages" },
-    premium: { name: "Premium", price: 399, meta: "7–10 pages" },
+    onepage: { name: "OnePage", price: 7, meta: "1 page", note: "average price" },
+    landing: { name: "Landing", price: 74, meta: "1 page" },
+    essential: { name: "Essential", price: 89, meta: "2 pages" },
+    gallery: { name: "Gallery", price: 104, meta: "2 pages" },
+    starter: { name: "Starter", price: 112, meta: "3 pages" },
+    split: { name: "Split", price: 127, meta: "3 pages" },
+    cards: { name: "Cards", price: 134, meta: "3 pages" },
+    journal: { name: "Journal", price: 142, meta: "4 pages" },
+    map: { name: "Map", price: 149, meta: "4 pages" },
+    catalogue: { name: "Catalogue", price: 164, meta: "5 pages" },
+    event: { name: "Event", price: 172, meta: "5 pages" },
+    directory: { name: "Directory", price: 179, meta: "5 pages" },
+    business: { name: "Business", price: 187, meta: "6 pages" },
+    video: { name: "Video", price: 202, meta: "6 pages" },
+    audio: { name: "Audio", price: 209, meta: "7 pages" },
+    timeline: { name: "Timeline", price: 217, meta: "7 pages" },
+    multilingual: { name: "Multilingual", price: 224, meta: "8 pages" },
+    lookbook: { name: "Lookbook", price: 239, meta: "8 pages" },
+    studio: { name: "Studio", price: 247, meta: "9 pages" },
+    motion: { name: "Motion", price: 262, meta: "9 pages" },
+    press: { name: "Press", price: 269, meta: "10 pages" },
+    prime: { name: "Prime", price: 277, meta: "10 pages" },
+    compare: { name: "Compare", price: 284, meta: "11 pages" },
+    premium: { name: "Premium", price: 299, meta: "12 pages" },
+    signature: { name: "Signature", price: 337, meta: "14 pages" },
+    signaturepro: { name: "Signature Pro", price: 374, meta: "16 pages" },
     custom: { name: "Custom order", price: 0, meta: "your own mix", note: "custom price" }
   };
 

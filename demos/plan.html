@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo — WebNex</title>
+  <meta name="description" content="A demo site for one WebNex package.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="plan.css">
+</head>
+<body>
+  <div class="demo-bar">
+    <strong>WebNex demo</strong>
+    <span id="demo-meta">Loading…</span>
+    <div class="demo-bar-links">
+      <a id="demo-choose" href="../packages.html">Choose this plan</a>
+      <a href="../packages.html#packages">All packages</a>
+      <a href="../index.html">WebNex</a>
+    </div>
+  </div>
+
+  <div class="demo-site" id="demo-root"></div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" type="button" data-close>Close</button>
+    <div class="lightbox__art" id="lb-art"></div>
+    <p class="lightbox__cap" id="lb-cap"></p>
+  </div>
+
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif">This demo needs JavaScript. <a href="../packages.html">See the packages</a>.</p>
+  </noscript>
+
+  <script src="../assets/plans.js?v=4"></script>
+  <script src="demo-a.js?v=1"></script>
+  <script src="demo-b.js?v=1"></script>
+  <script src="demo-c.js?v=1"></script>
+  <script src="demo-d.js?v=1"></script>
+  <script src="demo-e.js?v=1"></script>
+  <script src="plan.js?v=1"></script>
+</body>
+</html>
